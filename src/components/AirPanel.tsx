@@ -9,8 +9,10 @@ function time(value:string) {
 export function AirPanel({locality,resetVersion}:{locality:string;resetVersion:number}) {
   const [evidence,setEvidence]=useState<AirEvidence|null>(null);
   const [loading,setLoading]=useState(false);
+  const [clock,setClock]=useState(Date.now);
   const [message,setMessage]=useState('Choose an area, then check when you want fresh information.');
   const busy=useRef(false);const sequence=useRef(0);const controller=useRef<AbortController|null>(null);
+  useEffect(()=>{const timer=window.setInterval(()=>setClock(Date.now()),60_000);return()=>window.clearInterval(timer);},[]);
   useEffect(()=>{
     sequence.current++;controller.current?.abort();busy.current=false;setLoading(false);setEvidence(null);
     setMessage('Choose an area, then check when you want fresh information.');
@@ -29,20 +31,24 @@ export function AirPanel({locality,resetVersion}:{locality:string;resetVersion:n
       const body=await response.json();
       if(attempt!==sequence.current)return;
       setEvidence(body.result);
-      setMessage(body.result.forecast.status==='stale'?'Showing older regional evidence. A fresh check was unavailable.':'Regional forecast loaded. Station measurements remain unavailable.');
+      setMessage(body.result.forecast.status==='stale'||Date.now()-Date.parse(body.result.forecast.retrievedAt)>3*3_600_000
+        ?'Showing older regional evidence. Check again when fresh information is available.':'Regional forecast loaded. Station measurements remain unavailable.');
     } catch {
       if(attempt===sequence.current)setMessage('Could not load local air information. Your choices are kept.');
     } finally {if(attempt===sequence.current){busy.current=false;setLoading(false);}}
   }
   const area=localities.find(item=>item.id===evidence?.locality)?.name;
-  const sample=evidence?.forecast.samples.find(item=>Date.parse(item.time)>=Date.now() && item.value!==null)
+  const age=evidence?Math.max(0,clock-Date.parse(evidence.forecast.retrievedAt)):0;
+  const stale=evidence?.forecast.status==='stale'||age>3*3_600_000;
+  const expired=age>86_400_000;
+  const sample=evidence?.forecast.samples.find(item=>Date.parse(item.time)>=clock && item.value!==null)
     ?? evidence?.forecast.samples.filter(item=>item.value!==null).at(-1);
   return <aside className="air" aria-label="Environmental information">
     <h2>Your local air</h2>
     {evidence && <p className="evidence-context"><strong>{area}{evidence.locality!==locality?' · previous selection':''}</strong></p>}
     <div className="evidence"><span className="observation" aria-hidden="true"/><div><strong>Station observation</strong><p>Station measurements unavailable. No measured AQI is supplied.</p></div></div>
     <div className="evidence"><span className="forecast" aria-hidden="true"/><div><strong>Regional forecast</strong>
-      {evidence && sample ? <><p><strong>Modeled PM2.5: {String(sample.value)} {evidence.forecast.unit}</strong></p><p>Sample: {time(sample.time)}</p><p>{evidence.forecast.status==='stale'?'Stale evidence · ':''}CAMS global · approximately 45 km grid</p></> : <p>Check for available model estimates. This is separate from a station measurement.</p>}
+      {evidence && sample && !expired ? <><p><strong>Modeled PM2.5: {String(sample.value)} {evidence.forecast.unit}</strong></p><p>Sample: {time(sample.time)}</p><p>{stale?'Stale evidence · ':''}CAMS global · approximately 45 km grid</p><p>Retrieved {time(evidence.forecast.retrievedAt)}</p></> : <p>{expired?'Earlier evidence is over a day old. Check again for usable information.':'Check for available model estimates. This is separate from a station measurement.'}</p>}
     </div></div>
     {evidence && <details><summary>Sources and forecast limits</summary>
       <p>Retrieved {time(evidence.forecast.retrievedAt)}. Valid sample range: {time(evidence.forecast.validFrom)} to {time(evidence.forecast.validUntil)}.</p>

@@ -23,3 +23,5 @@ Run `node scripts/validate-forecast.ts --live` only for an intentional additiona
 ## Actual result
 
 The one reserved live check returned HTTP 200 at 2026-11-28T12:02:10.501Z (17:32 IST). Source retrieval: 2026-11-28T12:02:10.463Z. It returned 25 hourly samples from 2026-11-28T12:00Z through 2026-11-29T12:00Z, grid center 19.099998,72.8; initial modeled PM2.5 was 61.7 µg/m³. This is a regional estimate, not a station observation or Indian AQI. Full non-secret normalized evidence is committed. The isolated validation DB kill switch was restored off. Two Worker/D1 tests verify normalization, cache isolation/fresh/stale/expired states, invalid input, units, negative/missing values, timestamps, oversized response and retained quota/no retry after failures.
+
+Hardening: returned grid centers over 80 km from the checked area anchor are conservatively rejected as spatial mismatches. This is an ingestion guard, not a claim of 80 km source resolution or a health boundary. Its Worker fixture failed before implementation and passes afterward.

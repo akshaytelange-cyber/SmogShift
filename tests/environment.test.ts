@@ -54,7 +54,7 @@ test('malformed units, negative data, broken timestamps and oversized sources fa
     const DB=await runtime.getD1Database('DB');for(const name of ['0001-foundation.sql','0002-reservations.sql','0003-source-cache.sql']) await DB.exec(readFileSync(`migrations/${name}`,'utf8').replaceAll('\n',' '));
     await DB.prepare("UPDATE app_settings SET value='true' WHERE key='external_api_enabled'").run();
     let now=Date.UTC(2026,10,28,0,30);let calls=0;
-    const fixtures=[{...raw,hourly_units:{time:'unixtime',pm2_5:'index'}},{...raw,hourly:{...raw.hourly,pm2_5:[-1,2,3]}},{...raw,hourly:{...raw.hourly,time:[1795824000,1795824000,1795831200]}}, {...raw,hourly:{...raw.hourly,time:[0,3600,7200]}}];
+    const fixtures=[{...raw,hourly_units:{time:'unixtime',pm2_5:'index'}},{...raw,hourly:{...raw.hourly,pm2_5:[-1,2,3]}},{...raw,hourly:{...raw.hourly,time:[1795824000,1795824000,1795831200]}}, {...raw,latitude:19.99,longitude:73.99}];
     const app=createWorker({now:()=>now,providers:{air:createForecastProvider({now:()=>now,transport:async()=>{const index=calls++;return index<fixtures.length?Response.json(fixtures[index]):new Response('x'.repeat(70_000));}})}});
     const env={DB,SESSION_SECRET:secret,EXTERNAL_API_ENABLED:'true'};
     const cookie=(await app.fetch(new Request(`${origin}/api/session`,{method:'POST',headers:{Origin:origin}}),env)).headers.get('Set-Cookie')!.split(';')[0];

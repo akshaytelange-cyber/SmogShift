@@ -1,7 +1,7 @@
 # 09: Connect Home location and explicit environmental loading
 
-Status: ready-for-agent
-Implementation: functional local UI; controlled permission/zoom/browser regression coverage outstanding
+Status: needs-info
+Implementation: functional UI and controlled browser regressions pass; confirmed zoom/device evidence outstanding
 Priority: P0
 Blocked by: 01, 06
 Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
@@ -51,3 +51,5 @@ Created as a reviewable draft. Implementation has not started. Blocking edges ar
 Actual browser validation: disabled-source recovery preserves all entries; selected locality survives reload without air refresh; reset while device-location request pending cannot restore old selection; keyboard area selection and Tab access work. One guarded live workerd forecast rendered with times/source/model resolution. Changing Bandra to Dadar while the request completed displayed Bandra previous selection. Source disclosure and 320 px/desktop rendering checked. Browser back retained evidence without new source call. Found/fixed workerd rejecting redirect:error: use manual redirects and reject non-OK status. Boundary regression first failed then passed. All failed external attempts remain reserved. Both local dispatch gates restored off and server stopped.
 
 Not complete: controlled denial/unsupported/out-of-coverage geolocation browser cases and confirmed 200% zoom need browser/device support; keyboard zoom shortcuts did not establish zoom state. Stale/expiry/source isolation tested at Worker/D1 seam; controlled stale/limited UI browser regression remains outstanding. Acceptance boxes remain open until the complete required browser suite is evidenced. No private location captured or permission granted.
+
+Further browser checkpoint: loopback-only scripts/browser-fixture.ts serves the real UI/Worker with actual local D1, a visible synthetic banner and upstream fixtures only. Policy-denied geolocation/manual recovery, previous-selection label, stale evidence, quota-limited response, navigation/history and reset passed browser automation assertions. Final synthetic dispatch count was exactly two successful explicit checks; limited/selection/navigation/reset dispatched none. The rebuilt UI now keeps retrieval time visible, updates local age without upstream calls, labels stale evidence and suppresses values older than 24 hours. Final 320 px rebuilt fixture check passed for the aged warning. See docs/BROWSER_VALIDATION.md. Needs-info is only for verified 200% zoom and actual-device/unsupported/out-of-area geolocation coverage; IAB exposes no zoom or device-position controls.

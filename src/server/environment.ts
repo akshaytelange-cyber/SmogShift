@@ -1,4 +1,5 @@
 import { localities } from '../domain/localities.ts';
+import { straightLineDistanceKm } from '../domain/places.ts';
 import type { Provider } from './gateway.ts';
 
 function record(value:unknown):Record<string,unknown> {
@@ -12,6 +13,9 @@ function normalize(raw:unknown,locality:string,now:number) {
     || typeof data.longitude!=='number' || !Number.isFinite(data.longitude) || data.longitude<72 || data.longitude>74
     || !Array.isArray(hourly.time) || !Array.isArray(hourly.pm2_5) || hourly.time.length!==hourly.pm2_5.length
     || hourly.time.length<2 || hourly.time.length>49) throw new Error('Invalid source');
+  const anchor=localities.find(item=>item.id===locality);
+  // Conservative spatial mismatch rejection, not a precision or health threshold.
+  if(!anchor||straightLineDistanceKm(anchor,{latitude:data.latitude,longitude:data.longitude})>80)throw new Error('Wrong source region');
   const values:unknown[]=hourly.pm2_5;
   const times:unknown[]=hourly.time;
   const samples=times.map((time:unknown,index:number)=>{

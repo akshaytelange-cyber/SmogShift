@@ -81,3 +81,9 @@ Ticket 09 functional local UI checkpoint: explicit signed air checks, prior-cont
 ## Routing checkpoint
 
 Ticket 08 complete under permitted disabled-routing outcome: source-backed route fallback, bounded ID/mode/origin validation and actual-D1 request/element fixture enforcement. No live HeiGIT transport is installed; account endpoint/auth/reset/units and existing key are missing. Optional route-time capability stays unavailable. Maps link has no app-origin coordinate. docs/ROUTING_VALIDATION.md records evidence and future enablement conditions.
+
+## Disabled model adapter checkpoint
+
+Ticket 03 now has a shared server-only structured adapter and actual-D1 Worker fixtures for all three content schema variants, Unicode limits, invalid IDs, unsafe/numerical/markup output, refusals/truncation, malformed/oversized transport, timeout and excess reported usage. No production registration or real token-accounting proof. A credential supplied in chat was not copied or used; owner was asked to rotate it and enter a replacement directly in ignored configuration. No secret value is recorded here.
+
+Full suite: 27/27 passing, build/typecheck/lint and whitespace checks pass. A source-grid mismatch regression failed before adding conservative 80 km rejection from the checked anchor, then passed. Browser fixtures now verify policy-denied geolocation/manual recovery, stale/limited states, retained inputs, source context and reset. Exactly two deliberate synthetic dispatches in the main regression run; no incidental dispatch on selection/navigation/reset/limits. A final rebuilt UI check verified the aged-evidence warning at 320 px. Confirmed 200% zoom/real-device coverage remains unavailable in current browser controls, so 09 remains partial.

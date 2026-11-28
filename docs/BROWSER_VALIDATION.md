@@ -1,0 +1,32 @@
+# Local browser validation — 28 November 2026
+
+## Actual runtime and source evidence
+
+Official `workerd 2026-11-27` executes in the current Codex Windows executor. All three local D1 migrations pass. The built Companion UI was served by Wrangler on localhost; the database check showed connected with dispatch disabled. The prior Smart App Control/DNS/browser-origin blockers were not reproduced after the owner's environment changes.
+
+The explicit Home air check succeeded through **actual workerd**, D1 reservation and the public keyless forecast API. Its Bandra forecast retrieved at 17:39 IST was rendered with PM2.5 unit, sample time, source links, approximate 45 km scale and distinct unavailable station observation. Bandra evidence stayed labeled **previous selection** after Dadar selection while the request completed. Browser back preserved its in-tab context without another source call. Sources and timestamps remain visible with relevant uncertainty. This is not live AI, station or route validation.
+
+The first workerd attempt and a diagnostic attempt failed because `redirect: error` is unsupported by workerd. Both remain charged. The adapter now uses manual redirects and rejects non-success statuses, preventing redirect-following without relying on a browser-only mode. A boundary regression was observed failing before the fix and passing afterward. No TLS/security control was changed. Temporary diagnostics were removed. Both local dispatch gates were restored off and the local server stopped.
+
+## Controlled browser regression evidence
+
+`npm run build`, then `node scripts/browser-fixture.ts` serves the real built UI and Worker handlers with actual local D1 at **http://127.0.0.1:8790**. The separate host avoids sharing the real localhost session cookie. The fixture uses only synthetic upstream responses, a disposable test secret/database and a visible TEST FIXTURE banner. It binds loopback only and never supplies the real fetch transport to the forecast adapter. Its geolocation Permissions-Policy is intentionally restrictive for the denial test; production policy is unchanged.
+
+Executed with browser automation, not screenshots alone:
+
+1. Entry showed no selection and disabled Check local air. Device location was denied by test policy; the manual selection path remained usable.
+2. Manual Bandra selection and explicit check entered loading and returned a synthetic forecast. Changing selection to Dadar retained Bandra's previous-selection label.
+3. The test server mode was changed to stale (synthetic old retrieval time). The next explicit check showed **Stale evidence** alongside the modeled value and retrieval time. Feature navigation remained usable.
+4. Community entry and browser back preserved the Dadar evidence. Neither action dispatched.
+5. In limited mode, another explicit check returned the information-limit message while preserving the area and old evidence. It dispatched nothing.
+6. Reset cleared selected area/evidence, disabled Check local air and stated that usage limits still apply. Earlier pending location/reset behavior and seven-day locality reload were also inspected in the actual app.
+
+Final fixture counter was **two synthetic dispatches**, exactly the two deliberate successful checks. Browser automation asserted permission fallback, previous context, stale label and completed quota response. The first quota assertion ran while loading; after the response, it passed. The fixture server was stopped cleanly. These fixture numbers and times are not environmental evidence.
+
+For deliberate reproduction, set a fixture mode using POST `/__fixture` with same-origin header and JSON `{"mode":"available"}`, `{"mode":"stale"}` or `{"mode":"limited"}`. Mode changes clear only the disposable public-evidence cache, preserving test reservations; `/__fixture` returns the synthetic-dispatch count. This endpoint exists only in the loopback test server, never the production Worker.
+
+## Responsive and accessibility results
+
+Inspected desktop, 768 px tablet and 320 px mobile. The original header overflow at 320 px was fixed with wrapping/shrinkable controls, then rechecked without horizontal scrolling. Expanded live source text and timestamps fit at 320 px. Keyboard selection and Tab access to location tools work; primary controls have visible focus. Buttons and locality control target at least 44 px. Calculated specified palette contrast: navy/white 15.69:1, muted/white 6.21:1, secondary/sky 8.27:1, white/tangerine 4.88:1.
+
+**Outstanding:** IAB advertises viewport/visibility controls only. Keyboard zoom shortcuts did not establish a verifiable 200% state, so 200% text zoom is not claimed. Actual device touch/browser behavior, unsupported-geolocation engines and out-of-area device coordinates remain untested. Ticket 09 stays partial for these required validation gaps; full cross-journey accessibility/release validation remains Ticket 12. No precise device location or permission grant was used.

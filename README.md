@@ -4,7 +4,7 @@ Mumbai air-quality decision support using the approved Companion design.
 
 ## Local development
 
-Use Node 26 and npm. Run npm ci with install scripts disabled, then npm run build and npm run db:migrate. Start npm run dev:worker in one terminal and npm run dev in another. Open the Vite address printed by the terminal. The Worker serves API requests on localhost port 8787. All external APIs are disabled initially.
+Use Node 26 and npm. Run `npm ci --ignore-scripts`, `node scripts/init-local.mjs`, `npm run build` and `npm run db:migrate`. The initializer creates a private random signing secret without printing it and preserves any existing `.dev.vars`. Start `npm run dev:worker` and open http://localhost:8787 for built assets and API. For UI hot reload, also start `npm run dev` and use its printed Vite address. All external APIs are disabled initially. Restart Wrangler after changing `.dev.vars`; its bindings may not reload automatically.
 
 Run npm run typecheck, npm run lint and npm test for validation. Local D1 uses Wrangler/Miniflare and persists under ignored .wrangler state. The configured database ID is a local placeholder. It does not identify a cloud database.
 
@@ -24,6 +24,10 @@ After approval, the owner authenticates Wrangler with Cloudflare, creates one D1
 
 ## Current capabilities
 
-The foundation displays the approved home shell and feature entry points. Provider measurements and feature recommendations are unavailable until integrations pass. The local development status control checks the database explicitly.
+Home preserves a checked Mumbai area for seven days, supports an explicit device-location suggestion/manual fallback, and checks regional air information only on request. A guarded real CAMS-global PM2.5 forecast has been validated locally; station observations, live AI journeys and in-app route estimates remain unavailable. Dispatch gates default off, so a fresh checkout shows a useful unavailable state until deliberately enabled after validation. Previous evidence stays tied to its submitted area, and reset clears device choices without resetting persistent usage limits.
+
+The 17-place source-backed subset and ODbL notices are available under `public/data`. `/api/routes` provides labeled straight-line/Maps fallback; no Matrix transport is enabled. Gemini's disabled structured adapter has fixture coverage but no production registration. See [implementation progress](.scratch/smogshift-mvp/IMPLEMENTATION_PROGRESS.md), [environment validation](docs/ENVIRONMENT_VALIDATION.md), [routing outcome](docs/ROUTING_VALIDATION.md) and [browser validation](docs/BROWSER_VALIDATION.md) for actual capability limits.
+
+For synthetic browser regression only, run `node scripts/browser-fixture.ts` after building and open its loopback address. A visible test banner distinguishes fixtures from real environmental evidence. Do not deploy this test server. The local development status control checks the database explicitly.
 
 Fonts currently load from Google Fonts and fall back to system sans. Source font notices are retained in the design documentation. Illustrations come from the approved exported Companion artwork.
