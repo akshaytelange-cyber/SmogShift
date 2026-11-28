@@ -1,0 +1,95 @@
+{
+  "checkedAt": "2026-11-28T14:43:04.909Z",
+  "runtime": "actual local Wrangler/workerd",
+  "externalApis": "disabled",
+  "home": [
+    {
+      "activity": "airing-out",
+      "httpStatus": 200,
+      "generation": "general-guidance",
+      "actions": 2
+    },
+    {
+      "activity": "cooking",
+      "httpStatus": 200,
+      "generation": "general-guidance",
+      "actions": 1
+    },
+    {
+      "activity": "cleaning",
+      "httpStatus": 200,
+      "generation": "general-guidance",
+      "actions": 1
+    },
+    {
+      "activity": "purifier",
+      "httpStatus": 200,
+      "generation": "general-guidance",
+      "actions": 1
+    },
+    {
+      "activity": "general",
+      "httpStatus": 200,
+      "generation": "general-guidance",
+      "actions": 1
+    }
+  ],
+  "outdoor": [
+    {
+      "activity": "walking",
+      "httpStatus": 200,
+      "generation": "general-guidance",
+      "destinations": 4
+    },
+    {
+      "activity": "jogging",
+      "httpStatus": 200,
+      "generation": "general-guidance",
+      "destinations": 0
+    },
+    {
+      "activity": "children-play",
+      "httpStatus": 200,
+      "generation": "general-guidance",
+      "destinations": 1
+    },
+    {
+      "activity": "sports",
+      "httpStatus": 200,
+      "generation": "general-guidance",
+      "destinations": 1
+    },
+    {
+      "activity": "family-outing",
+      "httpStatus": 200,
+      "generation": "general-guidance",
+      "destinations": 5
+    }
+  ],
+  "community": [
+    {
+      "activity": "construction-dust",
+      "httpStatus": 200,
+      "generation": "general-guidance",
+      "actions": 1
+    },
+    {
+      "activity": "waste-burning",
+      "httpStatus": 200,
+      "generation": "general-guidance",
+      "actions": 2
+    },
+    {
+      "activity": "vehicle-idling",
+      "httpStatus": 200,
+      "generation": "general-guidance",
+      "actions": 2
+    },
+    {
+      "activity": "cleaning-dust",
+      "httpStatus": 200,
+      "generation": "general-guidance",
+      "actions": 1
+    }
+  ]
+}
