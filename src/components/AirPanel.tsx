@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { localities } from '../domain/localities.ts';
 import type { AirEvidence } from '../server/environment.ts';
+import { regionalWindow } from '../domain/forecast.ts';
 
 function time(value:string) {
   return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}).format(new Date(value))+' IST';
+}
+function clockTime(value:string) {
+  return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',timeStyle:'short'}).format(new Date(value))+' IST';
 }
 
 export function AirPanel({locality,resetVersion}:{locality:string;resetVersion:number}) {
@@ -30,9 +34,9 @@ export function AirPanel({locality,resetVersion}:{locality:string;resetVersion:n
       if(!response.ok){setMessage(response.status===429?'The information limit has been reached. Your choices are kept; try again later.':'Local air information is unavailable. Your choices are kept; you can still explore every feature.');return;}
       const body=await response.json();
       if(attempt!==sequence.current)return;
-      setEvidence(body.result);
+      setEvidence(body.result);setClock(Date.now());
       setMessage(body.result.forecast.status==='stale'||Date.now()-Date.parse(body.result.forecast.retrievedAt)>3*3_600_000
-        ?'Showing older regional evidence. Check again when fresh information is available.':'Regional forecast loaded. Station measurements remain unavailable.');
+        ?'Showing older regional evidence. Check again when fresh information is available.':'Regional forecast loaded.');
     } catch {
       if(attempt===sequence.current)setMessage('Could not load local air information. Your choices are kept.');
     } finally {if(attempt===sequence.current){busy.current=false;setLoading(false);}}
@@ -43,16 +47,19 @@ export function AirPanel({locality,resetVersion}:{locality:string;resetVersion:n
   const expired=age>86_400_000;
   const sample=evidence?.forecast.samples.find(item=>Date.parse(item.time)>=clock && item.value!==null)
     ?? evidence?.forecast.samples.filter(item=>item.value!==null).at(-1);
+  const nextWindow=evidence&&!stale&&evidence.locality===locality?regionalWindow(evidence.forecast,{start:new Date(clock).toISOString(),end:new Date(clock+12*3_600_000).toISOString(),now:new Date(clock).toISOString()}):undefined;
   return <aside className="air" aria-label="Environmental information">
     <h2>Your local air</h2>
     {evidence && <p className="evidence-context"><strong>{area}{evidence.locality!==locality?' · previous selection':''}</strong></p>}
-    <div className="evidence"><span className="observation" aria-hidden="true"/><div><strong>Station observation</strong><p>Station measurements unavailable. No measured AQI is supplied.</p></div></div>
     <div className="evidence"><span className="forecast" aria-hidden="true"/><div><strong>Regional forecast</strong>
-      {evidence && sample && !expired ? <><p><strong>Modeled PM2.5: {String(sample.value)} {evidence.forecast.unit}</strong></p><p>Sample: {time(sample.time)}</p><p>{stale?'Stale evidence · ':''}CAMS global · approximately 45 km grid</p><p>Retrieved {time(evidence.forecast.retrievedAt)}</p></> : <p>{expired?'Earlier evidence is over a day old. Check again for usable information.':'Check for available model estimates. This is separate from a station measurement.'}</p>}
+      {evidence && sample && !expired ? <><p><strong>Modeled PM2.5: {String(sample.value)} {evidence.forecast.unit}</strong></p><p>Sample: {time(sample.time)}</p><p>{stale?'Stale evidence · ':''}CAMS global · approximately 45 km grid</p><p>Retrieved {time(evidence.forecast.retrievedAt)}</p></> : <p>{expired?'Earlier evidence is over a day old. Check again for usable information.':'Model estimates for your area, on request.'}</p>}
     </div></div>
+    {nextWindow?.kind==='comparative-window'&&<p className="air-window"><strong>Comparatively lower next: around {clockTime(nextWindow.step)}</strong> <span>Regional estimate over the next 12 hours, not a local reading.</span></p>}
+    {nextWindow?.kind==='similar'&&<p className="air-window"><strong>Little change expected over the next 12 hours</strong> <span>Regional estimates stay similar.</span></p>}
+    <p className="station-note">No station readings are connected yet, so no measured AQI is shown.</p>
     {evidence && <details><summary>Sources and forecast limits</summary>
       <p>Retrieved {time(evidence.forecast.retrievedAt)}. Valid sample range: {time(evidence.forecast.validFrom)} to {time(evidence.forecast.validUntil)}.</p>
-      <p>Instantaneous model estimates. Hourly output may be interpolated from three-hour model data. Comparative time windows are unavailable.</p>
+      <p>Instantaneous model estimates. Hourly output may be interpolated, so time comparisons use only model time steps (every three hours).</p>
       <p>No park-specific or indoor AQI. These estimates do not establish safe exposure.</p>
       <p>The selected area uses a checked map anchor, not your precise position or a station location.</p>
       <p>Data: <a href={evidence.forecast.sourceUrl} target="_blank" rel="noreferrer">Open-Meteo</a> / <a href={evidence.forecast.attributionUrl} target="_blank" rel="noreferrer">Copernicus CAMS</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.</p>

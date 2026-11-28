@@ -11,4 +11,6 @@ const costs={ 'no-purchase':'No purchase needed','existing-equipment':'Uses exis
 export function ActionList({actions,selectedIds,showActor=false}:{actions:Action[];selectedIds?:string[];showActor?:boolean}){
  return <ol className="action-list">{actions.filter(action=>!selectedIds||selectedIds.includes(action.id)).slice(0,3).map(action=><li key={action.id}><h3>{action.title}</h3>{showActor&&<p className="action-actor">Who can act: {action.actor==='you'?'You':action.actor}</p>}<p>{action.reason}</p><p className="action-condition">{action.condition}</p><div className="action-support"><span>{costs[action.cost]}</span><a aria-label={"Guidance source: "+action.title} href={sources[action.source]} target="_blank" rel="noreferrer">Guidance source</a></div></li>)}</ol>;
 }
+/** Validated Gemini text, visibly marked so AI output is never confused with reviewed guidance. */
+export function AiExplanation({text}:{text:string}){return <div className="contextual-explanation"><p className="ai-label">AI explanation for your choices</p><p>{text}</p></div>;}
 export function EmptyAdvice({children}:{children:ReactNode}){return <aside className="journey-empty"><h2>A practical next step</h2><p>{children}</p><p className="muted">Your choices stay in this tab. Nothing is sent until you ask.</p></aside>;}

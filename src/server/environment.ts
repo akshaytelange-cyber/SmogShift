@@ -51,7 +51,7 @@ export function environmentalContext(evidence:AirEvidence|undefined,now:number) 
 }
 
 const windowUnavailable={kind:'unavailable' as const,reason:'No current regional forecast is available, so times are not compared.'};
-const windowTooShort={kind:'unavailable' as const,reason:'Your time range covers too few forecast time steps to compare. A longer range (up to a day ahead) allows a comparison.'};
+const windowTooShort={kind:'unavailable' as const,reason:'Your time range covers too few forecast time steps to compare. Choose a longer range under Time and travel (up to a day ahead) to compare times.'};
 /** Comparative window from fresh validated evidence only; stale or missing evidence never yields a time claim. */
 export function forecastWindow(evidence:AirEvidence|undefined,range:{start:string;end:string},now:number){
   const forecast=evidence?.forecast;
