@@ -1,5 +1,7 @@
 # Implementation progress
 
+Latest application checkpoint: e0e3762. Controlled Claude Code handover documentation is at repository HEAD (git log -1). See CLAUDE_HANDOVER.md and the final handover section below before resuming.
+
 Updated 28 November 2026. This is the current authoritative checkpoint. Earlier blocked-runtime notes and chronological validation history are preserved in [IMPLEMENTATION_HISTORY.md](IMPLEMENTATION_HISTORY.md). Owner approved autonomous local implementation; public deployment, repository publication and submission remain unauthorised.
 
 ## Executor and network checks

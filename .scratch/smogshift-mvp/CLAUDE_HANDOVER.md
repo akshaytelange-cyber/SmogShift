@@ -2,7 +2,7 @@
 
 Prepared 28 November 2026 at the owner's request to conserve Codex usage. Development stopped; no new implementation task is in progress.
 
-Application checkpoint: pending local commit below. Parent: 0ff6f1f. Handover documentation checkpoint: repository HEAD (git log -1).
+Application checkpoint: e0e3762 (UI changes and initial handover). Parent: 0ff6f1f. Handover documentation checkpoint: repository HEAD (git log -1).
 
 ## Start here
 
