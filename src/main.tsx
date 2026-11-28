@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import { Outdoor } from './components/Outdoor.tsx';
 import { HomeAdvisor } from './components/HomeAdvisor.tsx';
 import { Community } from './components/Community.tsx';
@@ -6,6 +7,9 @@ import { createRoot } from 'react-dom/client';
 import park from '../docs/design/assets/outdoor-park-desktop.svg';
 import kitchen from '../docs/design/assets/home-kitchen-desktop.svg';
 import community from '../docs/design/assets/community-noticeboard-desktop.svg';
+import parkMobile from '../docs/design/assets/outdoor-park-mobile.svg';
+import kitchenMobile from '../docs/design/assets/home-kitchen-mobile.svg';
+import communityMobile from '../docs/design/assets/community-noticeboard-mobile.svg';
 import './style.css';
 import { localities } from './domain/localities.ts';
 import { AirPanel } from './components/AirPanel.tsx';
@@ -21,14 +25,16 @@ function savedLocality() {
 }
 
 const features = [
-  { route: '/outdoor', title: 'Plan time outside', description: 'Find nearby places and consider a better time to go.', action: 'Plan an outing', image: park },
-  { route: '/home-air', title: 'Breathe easier at home', description: 'Practical steps for airing out, cooking, cleaning and purifier use.', action: 'See today’s steps', image: kitchen },
-  { route: '/community', title: 'Clean up your street', description: 'Turn a local concern into a plan and an advisory you can edit and share.', action: 'Start a plan', image: community }
+  { route: '/outdoor', title: 'Plan time outside', description: 'Find nearby places and consider a better time to go.', action: 'Plan an outing', image: park, mobileImage:parkMobile },
+  { route: '/home-air', title: 'Breathe easier at home', description: 'Practical steps for airing out, cooking, cleaning and purifier use.', action: 'See today’s steps', image: kitchen, mobileImage:kitchenMobile },
+  { route: '/community', title: 'Clean up your street', description: 'Turn a local concern into a plan and an advisory you can edit and share.', action: 'Start a plan', image: community, mobileImage:communityMobile }
 ];
 
 function App() {
   const [route, setRoute] = useState(window.location.pathname);
   const [locality, setLocality] = useState(savedLocality);
+  const priorRoute=useRef(route);
+  useEffect(()=>{if(priorRoute.current!==route){document.getElementById('main')?.focus({preventScroll:true});priorRoute.current=route;}},[route]);
   const [locationMessage,setLocationMessage]=useState('');
   const [resetVersion,setResetVersion]=useState(0);
   const locationSequence=useRef(0);
@@ -88,8 +94,8 @@ function App() {
         </select>
       </label>
     </header>
-    <main id="main">
-      <div className="location-tools"><button type="button" onClick={locate}>Use device location</button><button type="button" onClick={reset}>Reset device choices</button><p role="status">{locationMessage}</p></div>
+    <main id="main" tabIndex={-1}>
+      <div className="location-tools"><details><summary>Location options</summary><div className="button-row"><button type="button" onClick={locate}>Use device location</button><button type="button" onClick={reset}>Reset device choices</button></div></details><p role="status">{locationMessage}</p></div>
       {route !== '/' && <a href="/" className="back" onClick={event => navigate(event, '/')}>← Back to home</a>}
       <div hidden={route!=='/'}>
         <section className="intro">
@@ -97,7 +103,7 @@ function App() {
           <AirPanel locality={locality} resetVersion={resetVersion}/>
         </section>
         <section className="features" aria-label="Choose a feature">{features.map(feature => <article key={feature.route}>
-          <img src={feature.image} alt="" />
+          <picture><source media="(max-width:680px)" srcSet={feature.mobileImage}/><img src={feature.image} alt="" width="380" height="190"/></picture>
           <div className="card-body"><h2>{feature.title}</h2><p>{feature.description}</p><a className="primary" href={feature.route} onClick={event => navigate(event, feature.route)}>{feature.action}<span aria-hidden="true">↗</span></a></div>
         </article>)}</section>
       </div>
@@ -105,7 +111,7 @@ function App() {
       <div hidden={route!=='/home-air'}><HomeAdvisor resetVersion={resetVersion} locality={locality}/></div>
       <div hidden={route!=='/outdoor'}><Outdoor resetVersion={resetVersion} locality={locality}/></div>
       {route!=='/' && route!=='/community' && route!=='/home-air' && route!=='/outdoor' && (selected ? <section className="feature-intro"><img src={selected.image} alt="" /><h1>{selected.title}</h1><p>This journey is being implemented. Recommendations are not available yet.</p></section> : <section><h1>Page not found</h1><p>Choose a feature from Home to continue.</p></section>)}
-      <details className="local-status"><summary>Local development status</summary><p role="status">{health}</p><button type="button" onClick={checkDatabase}>Check database connection</button></details>
+      {import.meta.env.DEV&&<details className="local-status"><summary>Local development status</summary><p role="status">{health}</p><button type="button" onClick={checkDatabase}>Check database connection</button></details>}
     </main>
     <footer>SmogShift · Mumbai working prototype</footer>
   </div>;

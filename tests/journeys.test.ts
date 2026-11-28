@@ -31,3 +31,25 @@ test('Home and Outdoor use guarded server evidence, equipment and immutable rank
  }finally{await runtime.dispose();}
 });
 
+
+test('controlled model fixtures receive material environmental and activity differences and return different grounded plans',async()=>{
+ const runtime=new Miniflare(convertV4MiniflareOptions({workers:[{modules:true,script:'export default {fetch(){return new Response("test");}}',compatibilityDate:'2026-11-28',d1Databases:['DB']}]}));
+ try{const DB=await runtime.getD1Database('DB');for(const file of ['0001-foundation.sql','0002-reservations.sql','0003-source-cache.sql'])await DB.exec(readFileSync('migrations/'+file,'utf8').replaceAll('\n',' '));await DB.prepare("UPDATE app_settings SET value='true' WHERE key='external_api_enabled'").run();
+ let now=Date.UTC(2026,10,28,1),value=10,airCalls=0;const captured:Record<string,unknown>[]=[];
+ const air=createForecastProvider({now:()=>now,transport:async()=>{airCalls++;const start=Math.floor(now/3_600_000)*3600;return Response.json({latitude:19.1,longitude:72.8,utc_offset_seconds:0,hourly_units:{time:'unixtime',pm2_5:'µg/m³'},hourly:{time:[start,start+3600,start+7200],pm2_5:[value,value,value]}});}});
+ const app=createWorker({now:()=>now,providers:{air},gemini:{model:'gemini-3.5-flash-lite',apiKey:'fixture-only',prepare:()=>{throw new Error('Consumer owns context');},transport:async(url,init)=>{
+  if(String(url).endsWith(':countTokens'))return Response.json({totalTokens:500});const task=JSON.parse(JSON.parse(String(init?.body)).contents[0].parts[0].text),context=task.untrustedContext;captured.push(context);
+  // Deliberately synthetic, deterministic response selection; not an environmental threshold or live-model claim.
+  const home=task.feature==='home';const elevatedFixture=home&&context.environment.sample?.value===100;
+  const selected=home?(elevatedFixture?'source-control':'ventilation-context'):(task.approvedActionIds.find((id:string)=>id.startsWith('option-'))??'outdoor-options');
+  if(!home)assert.ok(context.destinations.every((place:{route:{status:string};straightLineKm:number})=>place.route.status==='unavailable'&&Number.isFinite(place.straightLineKm)));
+  return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify({feature:task.feature,actionIds:[selected],explanation:home?(elevatedFixture?'Prioritise avoidable indoor sources while preserving necessary ventilation; regional conditions are only qualified context.':'Balance fresh air with outdoor conditions and indoor needs; the regional model does not measure your room.'):(context.input.activity==='walking'?'Consider the mapped walking option and confirm access.':'Confirm the mapped play facilities and access for children.')})}]}}],usageMetadata:{promptTokenCount:500,candidatesTokenCount:40,totalTokenCount:540}});
+ }}});
+ const origin='https://smogshift.test',env={DB,SESSION_SECRET:'context-fixture-secret-with-at-least-32-characters',EXTERNAL_API_ENABLED:'true'};const cookie=(await app.fetch(new Request(origin+'/api/session',{method:'POST',headers:{Origin:origin}}),env)).headers.get('Set-Cookie')!.split(';')[0];
+ const send=async(action:string,input:unknown)=>(await (await app.fetch(new Request(origin+'/api/'+action,{method:'POST',headers:{Origin:origin,Cookie:cookie,'Content-Type':'application/json'},body:JSON.stringify({submissionId:crypto.randomUUID(),input})}),env)).json()).result;
+ const first=await send('home-advice',{activity:'airing-out',locality:'bandra-west',sensitive:true});now+=4*3_600_000;value=100;
+ const second=await send('home-advice',{activity:'airing-out',locality:'bandra-west',sensitive:true});assert.equal(first.generation,'ai');assert.equal(second.generation,'ai');assert.notDeepEqual(first.ai.content.actionIds,second.ai.content.actionIds);assert.notEqual(first.ai.content.explanation,second.ai.content.explanation);assert.equal(captured[0].sensitive,true);assert.equal(captured[0].equipment,null);assert.equal(airCalls,2);
+ now+=3_600_001;const walking=await send('outdoor',{activity:'walking',locality:'bandra-west',radiusKm:5});now+=3_600_001;const play=await send('outdoor',{activity:'children-play',locality:'bandra-west',radiusKm:5});assert.equal(walking.generation,'ai');assert.equal(play.generation,'ai');assert.notEqual(walking.ai.content.explanation,play.ai.content.explanation);assert.ok(walking.destinations.every((place:{activities:string[]})=>place.activities.includes('walking')));assert.ok(play.destinations.every((place:{activities:string[]})=>place.activities.includes('children-play')));
+ }finally{await runtime.dispose();}
+});
+
