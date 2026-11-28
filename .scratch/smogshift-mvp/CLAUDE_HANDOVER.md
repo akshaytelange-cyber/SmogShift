@@ -1,0 +1,52 @@
+# Claude Code handover
+
+Prepared 28 November 2026 at the owner's request to conserve Codex usage. Development stopped; no new implementation task is in progress.
+
+Application checkpoint: pending local commit below. Parent: 0ff6f1f. Handover documentation checkpoint: repository HEAD (git log -1).
+
+## Start here
+
+Read AGENTS.md, IMPLEMENTATION_PROGRESS.md's final handover section and only the relevant outstanding ticket. Do not repeat credential checks, model selection, architecture decisions or completed Ticket 03. Keep normal EXTERNAL_API_ENABLED=false. No billing, paid fallback, public deployment/push, native Impeccable engine/hooks or quota bypass.
+
+First run the existing regression suite once against the saved UI diff; inspect saved screenshots for remaining usability/accessibility issues. Use the existing read-only live headroom check before any protected live validation. No new feature rebuild is needed.
+
+## Implemented vs incomplete
+
+- Complete locally: 01/02/03/04/06/07/08/09. Station/hosted routing capabilities are accepted disabled outcomes, not live successes.
+- 05: all four scenarios, guarded API, UI, retained input, editable/protected advisory, clipboard and responsive browser flow work. Construction live accepted; waste schema/accounting passed but practical-message quality failed; prompt corrected, guarded recheck pending. Vehicle-idling and cleaning-dust accepted live examples pending.
+- 10: five activities, optional equipment/sensitivity, real cached regional model context, guarded Gemini and reviewed fallback work. One live response passed accounting and equipment awareness (input636/output111/thinking0/total747); stronger material environmental influence/comparison remains unverified.
+- 11: five activities, deterministic real OSM shortlist (17 places), optional preferences, three-first/five-max display, safety/context, truthful straight-line/unknown-time Maps handoff work. Actual live attempt returned unavailable/general guidance; cause unproven, accepted live option/preference explanation pending.
+- 12 partial: non-live functionality and visual refinement implemented; remaining live, accessibility and release checks prevent closure. 13/14 blocked by validation plus explicit public deployment/publication approval.
+
+## Latest approved UI decisions and current implementation
+
+Entire home cards are single clickable native links; separate orange buttons removed. Small directional arrows, 180 ms CSS hover lift/shadow/arrow movement, visible keyboard focus and reduced-motion CSS implemented. No heavy parallax/3D/animation library. Compact feature-page artwork (56/40 px), essential interactions above the fold, compact existing activity/scenario chips, header location selector with disclosure actions, retained locality and collapsed optional preferences implemented. All three input/results screens exist; Community editor is functional. DESIGN.md updated. Further polish must preserve this direction, safety and working functionality.
+
+Before editing, ordinary Worker/browser confirmed the three journeys already worked and had no placeholder or TEST FIXTURE banner. Fixture banner belongs to scripts/browser-fixture.ts; exact reported old build cannot be identified without metadata. Removed an unreachable old placeholder branch and added a compiled production UI guard. Do not reconstruct already implemented features.
+
+Changed application files: src/main.tsx, src/style.css, src/components/Journey.tsx, src/components/AirPanel.tsx, package.json, scripts/verify-ui-build.mjs, DESIGN.md. Documentation: progress, relevant issue comments and this handover. No dependencies added. User-owned untracked .agents/ and .claude/ were not changed/staged.
+
+## Validation and evidence
+
+Current UI pass: build/typecheck/lint passed; final targeted typecheck/lint/artifact guard/whitespace checks passed. Parent checkpoint's full suite was 39/39; NOT rerun after this UI diff. Build rejects fixture banner, obsolete placeholder and dev status text in production artifacts. Browser desktop/mobile inspected, three single card links/no nested controls, keyboard Enter/focus, hover movement, area retention, location menu at320 px and actual clipboard readback passed. OS reduced motion and fresh zoom not exercised this pass; previous native200% zoom evidence remains valid only for its earlier checkpoint. Actual screen-reader speech/device GPS remain unverified. No failures observed in the completed final targeted checks.
+
+Screenshots (ordinary built Worker, reviewed guidance, NOT live AI evidence):
+C:/Users/ADMIN/.codex/visualizations/2026/11/28/01a221f5-6c27-7262-a762-90c4337f65ee/smogshift-ui-review
+
+Required pairs use -desktop.jpg / -mobile.jpg suffixes: home, outdoor-input, outdoor-results, home-advisor-input, home-advisor-results, community-input, community-results, community-editor (16 files). Extra before-community-desktop.jpg, home-keyboard-focus-desktop.jpg, home-hover-desktop.jpg; capture-manifest.json lists viewports. Community input/editor explicitly label example text. Screenshots are local outside Git to preserve repository size; retain/copy locally if moving machines. No synthetic data is presented as live environmental evidence.
+
+See docs/BROWSER_VALIDATION.md, docs/FUNCTIONAL_AI_VALIDATION.md, docs/QUALITY_VALIDATION.md and existing evidence JSON for earlier tests and exact live responses. Do not call fixture results live. No secret values belong in handover/evidence/logs.
+
+## Quotas, provider restrictions and safe restart
+
+Keep the same .wrangler/community-validation-cookie and persistent .wrangler/gemini-validation D1 state. Never rotate/delete/reset to evade limits. Gemini model already verified: gemini-3.5-flash-lite; Ticket03 accounting complete. Separate count and generation attempts each reserve persistent quota; no automatic retry.
+
+Session caps:5/hour,10/rolling24h,50/month; global/provider safeguards also apply. Nine session requests already charged, including failures; one remaining request cannot cover count + inference. Latest preflight deferred with no upstream call. Earlier saved audit21:00 IST28Nov: hour4/rollingDay9, isolated switchfalse. Approximate rolling relief29Nov19:32 IST then20:32 IST derives from saved event timing, NOT an exact newly verified provider reset. Hour reset alone is insufficient. Query ledger/preflight; do not promise reset time. Retain the same cookie until genuine lifecycle expiry, not early replacement.
+
+Existing scripts/live-headroom.ts is read-only; use the existing guarded validation harness (scripts/validate-advice.ts and Community harness documented in tickets/scripts), not raw provider calls. Complete failed waste review and pending Community cases without rerunning accepted construction. Then material Home environmental evidence and Outdoor live explanation. Every attempt, including failure, stays charged. Normal dispatch stays off; harness must restore isolated switch off.
+
+CPCB installed key does not establish station semantics/terms/quota: observations disabled. HeiGIT endpoint/account quota/reset/units unverified: hosted Matrix disabled, approved Maps fallback retained. Real CAMS/Open-Meteo PM2.5 is a coarse regional model (~45 km), not station/park/indoor AQI. Native time resolution alignment unverified, so comparative windows disabled. No invented AQI, route time, hours, medical or exposure claims.
+
+## Shutdown state
+
+Owned Worker session96161 stopped; no8787 listener found. No fixture server started this pass. Normal dispatch verified false without printing secrets. Isolated switch last verified false; deferred preflight did not enable it. No quota reset, paid service, public deployment, push or external publication. Source/evidence saved; final Git commits are the authoritative handover. Stop after producing this checkpoint per owner instruction.

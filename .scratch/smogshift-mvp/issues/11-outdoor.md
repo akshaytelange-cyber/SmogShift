@@ -52,3 +52,5 @@ Functional checkpoint: all five unselected activities, required area, optional f
 
 
 28 November continuation: Branded minimal form and results refined; selected area/default preferences reused. Context-sensitive activity fixtures pass and server facts/ranks remain fixed. Actual 20:32 IST live attempt returned guidance with aiStatus=unavailable; no live GenAI success claimed. Retry only with legitimate persistent pair headroom.
+
+Controlled handover28November: current ordinary Worker/browser input/results captured and visually reviewed desktop/mobile after compact shared UI refinements. Protected live preflight deferred without upstream dispatch because only one rolling-day request remains; accepted live option/preference explanation still pending. See CLAUDE_HANDOVER.md. Implementation remains partial.

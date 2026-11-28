@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { Action } from '../domain/guidance.ts';
 import { sources } from '../domain/guidance.ts';
 export function Journey({title,description,image,children}:{title:string;description:string;image:string;children:ReactNode}){
- return <section className="community-flow journey"><div className="journey-heading"><div><h1>{title}</h1><p>{description}</p></div><img src={image} alt="" width="144" height="144"/></div><div className="journey-grid">{children}</div></section>;
+ return <section className="community-flow journey"><div className="journey-heading"><div><h1>{title}</h1><p>{description}</p></div><img src={image} alt="" width="56" height="56"/></div><div className="journey-grid">{children}</div></section>;
 }
 export function ResultHeader({title,generation,aiStatus,preparedAt}:{title:string;generation:string;aiStatus?:string;preparedAt?:string}){
  return <><div className="result-meta"><span className={'result-kind '+(generation==='ai'?'is-ai':'')}>{generation==='ai'?'AI-generated advice':'Reviewed general guidance'}</span>{generation!=='ai'&&<span>{aiStatus==='limited'?'AI request limit reached':'AI currently unavailable'}</span>}{preparedAt&&<time dateTime={preparedAt}>Prepared {new Date(preparedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})} IST</time>}</div><h2>{title}</h2></>;

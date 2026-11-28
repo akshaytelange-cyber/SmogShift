@@ -54,3 +54,5 @@ Environmental integration checkpoint: selected optional locality obtains guarded
 
 
 28 November continuation: Activity-specific optional equipment now preserves each activity’s choices independently. Context-sensitive controlled integration tests pass. Actual 20:32 IST Home inference selected existing exhaust/necessary ventilation with input count=reserved=actual 636, output111/thinking0/total747. Environmental reasoning remains general; stronger material environmental influence/comparison is still unverified.
+
+Controlled handover28November: current ordinary Worker/browser input/results captured and visually reviewed desktop/mobile after compact shared UI refinements. No additional live validation; material environmental influence gate remains open. See CLAUDE_HANDOVER.md. Implementation remains partial.

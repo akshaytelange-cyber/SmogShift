@@ -10,12 +10,12 @@ export function AirPanel({locality,resetVersion}:{locality:string;resetVersion:n
   const [evidence,setEvidence]=useState<AirEvidence|null>(null);
   const [loading,setLoading]=useState(false);
   const [clock,setClock]=useState(Date.now);
-  const [message,setMessage]=useState('Choose an area, then check when you want fresh information.');
+  const [message,setMessage]=useState('Regional information loads only when you ask.');
   const busy=useRef(false);const sequence=useRef(0);const controller=useRef<AbortController|null>(null);
   useEffect(()=>{const timer=window.setInterval(()=>setClock(Date.now()),60_000);return()=>window.clearInterval(timer);},[]);
   useEffect(()=>{
     sequence.current++;controller.current?.abort();busy.current=false;setLoading(false);setEvidence(null);
-    setMessage('Choose an area, then check when you want fresh information.');
+    setMessage('Regional information loads only when you ask.');
   },[resetVersion]);
   async function check() {
     if(!locality || busy.current)return;

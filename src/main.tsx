@@ -25,24 +25,27 @@ function savedLocality() {
 }
 
 const features = [
-  { route: '/outdoor', title: 'Plan time outside', description: 'Find nearby places and consider a better time to go.', action: 'Plan an outing', image: park, mobileImage:parkMobile },
-  { route: '/home-air', title: 'Breathe easier at home', description: 'Practical steps for airing out, cooking, cleaning and purifier use.', action: 'See today’s steps', image: kitchen, mobileImage:kitchenMobile },
-  { route: '/community', title: 'Clean up your street', description: 'Turn a local concern into a plan and an advisory you can edit and share.', action: 'Start a plan', image: community, mobileImage:communityMobile }
+  { route: '/outdoor', title: 'Plan time outside', description: 'Find mapped places for your chosen activity.', action: 'Plan an outing', image: park, mobileImage:parkMobile },
+  { route: '/home-air', title: 'Breathe easier at home', description: 'Practical steps for everyday household activities.', action: 'See today’s steps', image: kitchen, mobileImage:kitchenMobile },
+  { route: '/community', title: 'Clean up your street', description: 'Practical actions and an editable community advisory.', action: 'Start a plan', image: community, mobileImage:communityMobile }
 ];
 
 function App() {
   const [route, setRoute] = useState(window.location.pathname);
   const [locality, setLocality] = useState(savedLocality);
   const priorRoute=useRef(route);
-  useEffect(()=>{if(priorRoute.current!==route){document.getElementById('main')?.focus({preventScroll:true});priorRoute.current=route;}},[route]);
+  useEffect(()=>{if(priorRoute.current!==route){const screen=document.querySelector('main>div:not([hidden])');const heading=screen?.querySelector<HTMLElement>('h1')??document.querySelector<HTMLElement>('main>section h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}priorRoute.current=route;}},[route]);
   const [locationMessage,setLocationMessage]=useState('');
   const [resetVersion,setResetVersion]=useState(0);
   const locationSequence=useRef(0);
+  const locationOptions=useRef<HTMLDetailsElement>(null);
+  function closeLocationOptions(){if(locationOptions.current)locationOptions.current.open=false;document.getElementById('locality')?.focus({preventScroll:true});}
   function chooseLocality(id:string) {
     setLocality(id);
     try {if(id)localStorage.setItem(preferenceKey,JSON.stringify({id,expiresAt:Date.now()+7*86_400_000}));else localStorage.removeItem(preferenceKey);}catch { /* In-tab selection remains usable. */ }
   }
   function locate() {
+    closeLocationOptions();
     const attempt=++locationSequence.current;
     if(!navigator.geolocation){setLocationMessage('Device location is unavailable. Choose a Mumbai area manually.');return;}
     setLocationMessage('Waiting for device permission. Precise coordinates stay in this tab.');
@@ -55,6 +58,7 @@ function App() {
     },()=>{if(attempt===locationSequence.current)setLocationMessage('Device location was not available. Choose a Mumbai area manually.');},{enableHighAccuracy:false,timeout:10_000,maximumAge:0});
   }
   function reset() {
+    closeLocationOptions();
     locationSequence.current++;
     chooseLocality('');setResetVersion(value=>value+1);setLocationMessage('Device choices cleared. Usage limits still apply.');
     void fetch('/api/reset',{method:'POST'}).catch(()=>{});
@@ -82,35 +86,34 @@ function App() {
       setHealth('Local database unavailable. Start the Worker and apply local migrations.');
     }
   }
-  const selected = features.find(feature => feature.route === route);
   return <div className="app">
     <a className="skip" href="#main">Skip to content</a>
     <header>
       <a href="/" className="wordmark" aria-label="SmogShift home" onClick={event => navigate(event, '/')}>smog<span>shift</span></a>
-      <label className="location"><span>Location</span>
-        <select value={locality} onChange={event => {locationSequence.current++;chooseLocality(event.target.value);setLocationMessage('Area updated. It will be used when you request advice or a plan.');}}>
-          <option value="">Choose Mumbai area</option>
+      <div className="location-controls"><label className="location"><span>Location</span>
+        <select id="locality" value={locality} onChange={event => {locationSequence.current++;chooseLocality(event.target.value);setLocationMessage('Area updated. It will be used when you request advice or a plan.');}}>
+          <option value="">Choose area</option>
           {localities.map(item=><option value={item.id} key={item.id}>{item.name}</option>)}
         </select>
-      </label>
+      </label><details className="location-actions" ref={locationOptions} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))event.currentTarget.open=false;}} onKeyDown={event=>{if(event.key==='Escape'){event.preventDefault();closeLocationOptions();}}}><summary aria-label="More location options" title="Location options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></summary><div className="location-menu"><button type="button" onClick={locate}>Use device location</button><button type="button" onClick={reset}>Reset device choices</button></div></details></div>
     </header>
     <main id="main" tabIndex={-1}>
-      <div className="location-tools"><details><summary>Location options</summary><div className="button-row"><button type="button" onClick={locate}>Use device location</button><button type="button" onClick={reset}>Reset device choices</button></div></details><p role="status">{locationMessage}</p></div>
+      <p className="location-message" role="status">{locationMessage}</p>
       {route !== '/' && <a href="/" className="back" onClick={event => navigate(event, '/')}>← Back to home</a>}
       <div hidden={route!=='/'}>
         <section className="intro">
           <div><p className="tagline">Better decisions. Cleaner surroundings.</p><h1>What would you like<br />to do today?</h1><p className="lead">Make a practical plan for your day, your home or your community.</p></div>
           <AirPanel locality={locality} resetVersion={resetVersion}/>
         </section>
-        <section className="features" aria-label="Choose a feature">{features.map(feature => <article key={feature.route}>
+        <section className="features" aria-label="Choose a feature">{features.map(feature => <a className="feature-card" href={feature.route} key={feature.route} aria-labelledby={"feature-title-"+feature.route.slice(1)} aria-describedby={"feature-description-"+feature.route.slice(1)} onClick={event=>navigate(event,feature.route)}>
           <picture><source media="(max-width:680px)" srcSet={feature.mobileImage}/><img src={feature.image} alt="" width="380" height="190"/></picture>
-          <div className="card-body"><h2>{feature.title}</h2><p>{feature.description}</p><a className="primary" href={feature.route} onClick={event => navigate(event, feature.route)}>{feature.action}<span aria-hidden="true">↗</span></a></div>
-        </article>)}</section>
+          <div className="card-body"><h2 id={"feature-title-"+feature.route.slice(1)}>{feature.title}</h2><p id={"feature-description-"+feature.route.slice(1)}>{feature.description}</p><span className="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+        </a>)}</section>
       </div>
       <div hidden={route!=='/community'}><Community resetVersion={resetVersion}/></div>
       <div hidden={route!=='/home-air'}><HomeAdvisor resetVersion={resetVersion} locality={locality}/></div>
       <div hidden={route!=='/outdoor'}><Outdoor resetVersion={resetVersion} locality={locality}/></div>
-      {route!=='/' && route!=='/community' && route!=='/home-air' && route!=='/outdoor' && (selected ? <section className="feature-intro"><img src={selected.image} alt="" /><h1>{selected.title}</h1><p>This journey is being implemented. Recommendations are not available yet.</p></section> : <section><h1>Page not found</h1><p>Choose a feature from Home to continue.</p></section>)}
+      {!['/','/community','/home-air','/outdoor'].includes(route)&&<section><h1>Page not found</h1><p>Choose a feature from Home to continue.</p></section>}
       {import.meta.env.DEV&&<details className="local-status"><summary>Local development status</summary><p role="status">{health}</p><button type="button" onClick={checkDatabase}>Check database connection</button></details>}
     </main>
     <footer>SmogShift · Mumbai working prototype</footer>
