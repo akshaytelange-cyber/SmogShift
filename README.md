@@ -8,7 +8,7 @@ Use Node 26 and npm. Run npm ci with install scripts disabled, then npm run buil
 
 Run npm run typecheck, npm run lint and npm test for validation. Local D1 uses Wrangler/Miniflare and persists under ignored .wrangler state. The configured database ID is a local placeholder. It does not identify a cloud database.
 
-Current machine limitation: Windows Application Control blocks the official Cloudflare workerd executable. The static build works, but local D1 migrations and its smoke test cannot run here. Do not bypass this policy or treat the test as passing. Use a development environment permitted to run the official runtime, then repeat the documented checks. Browser review of localhost also requires the app's local-origin permission. These remain incomplete foundation gates.
+Validated in the Codex Windows executor on 28 November 2026: official workerd 2026-11-27, local D1 migration, Worker HTTP smoke and browser-to-Worker database check all pass. The previous Application Control blocker is resolved. No cloud credentials or public deployment were used.
 
 The Vite build uses the official Rollup WebAssembly package because the native module was blocked. Dependencies are pinned by package-lock.json. Miniflare follows the runtime version used by Wrangler; it is development tooling, not application infrastructure.
 

@@ -1,7 +1,7 @@
 # 01: Run the Companion shell through Worker and D1
 
 Status: ready-for-agent
-Implementation: partial; blocked on local runtime and browser validation
+Implementation: complete; local runtime, D1 and browser validated
 Priority: P0
 Blocked by: None (can start immediately)
 Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
@@ -20,10 +20,10 @@ Shared navigation/location and architecture contracts. A01, A03, A15, A17. ADR-0
 
 ## Acceptance criteria
 
-- [ ] A fresh checkout can start the UI and Worker locally using documented commands, apply D1 migrations and display a successful database-backed response.
-- [ ] Home exposes all three approved entries without tabs or shortcut chips. Feature entry performs zero upstream calls.
-- [ ] Configuration defaults block external dispatch. Placeholder environment documentation and ignore rules prevent real credentials entering source control.
-- [ ] A Free Worker/D1 deployment procedure identifies account authentication and binding prerequisites without assuming resources exist.
+- [x] A fresh checkout can start the UI and Worker locally using documented commands, apply D1 migrations and display a successful database-backed response.
+- [x] Home exposes all three approved entries without tabs or shortcut chips. Feature entry performs zero upstream calls.
+- [x] Configuration defaults block external dispatch. Placeholder environment documentation and ignore rules prevent real credentials entering source control.
+- [x] A Free Worker/D1 deployment procedure identifies account authentication and binding prerequisites without assuming resources exist.
 
 ## Required tests
 
@@ -49,3 +49,5 @@ Created as a reviewable draft. Implementation has not started. Blocking edges ar
 
 Human action: supply a development environment permitted to run Cloudflare's official local runtime, or have the responsible administrator review that specific executable against the machine's policy. Do not disable security controls. Then run `npm run db:migrate`, `npm test`, `npm run dev:worker` and `npm run dev`. Allow the local preview origin for the UI review, or manually inspect mobile/desktop and report results. Cloud credentials are not needed for these local checks. No public deployment or cloud resource creation is authorised yet.
 
+
+28 November resumed checkpoint: owner resolved Smart App Control. Official workerd executes in this Codex executor (2026-11-27). Local migration succeeds; all 13 tests pass including actual local D1 and missing binding. Build/typecheck/lint pass. Wrangler local HTTP and browser database control return database ready with external APIs disabled. Browser inspected desktop, 768 px tablet and 320 px mobile; fixed header overflow by allowing wrapping and shrinking flex children, then rechecked without horizontal scrolling. All three entries, logo, explicit return and browser back preserve in-tab Dadar selection; feature screens disclose incomplete implementation. No feature provider dispatch exists. Broader keyboard, text zoom and real-device coverage remain Ticket 12 checks. README fresh-start and Free-only deployment prerequisites updated. Ticket 01 complete; Ticket 02 unblocked.
