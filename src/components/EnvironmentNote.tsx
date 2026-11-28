@@ -1,9 +1,9 @@
 import type { environmentalContext, forecastWindow } from '../server/environment.ts';
-const ist=(iso:string)=>new Date(iso).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'});
+const ist=(iso:string)=>new Date(iso).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
 /** Server-computed comparison; numbers shown here are the regional model's own estimates. */
 export function WindowNote({window,heading,better,similar}:{window:ReturnType<typeof forecastWindow>;heading:string;better:string;similar:string}){
  return <div className={'window-note'+(window.kind==='comparative-window'?' window-found':'')}><h3>{heading}</h3>
- {window.kind==='comparative-window'?<><p className="window-time">Around {ist(window.step)} IST <span>(model time step)</span></p><p>{better}</p><p className="form-note">Regional PM2.5 estimates across your range: about {Math.round(window.lowest)}–{Math.round(window.highest)} {window.unit}, lowest at this time. Whole-region model, not a park or room measurement.</p></>
+ {window.kind==='comparative-window'?<><p className="window-time">Around <time dateTime={window.step}>{ist(window.step)} IST</time> <span>(model time step)</span></p><p>{better}</p><p className="form-note">Regional PM2.5 estimates across your range: about {Math.round(window.lowest)}–{Math.round(window.highest)} {window.unit}, lowest at this time. Whole-region model, not a park or room measurement.</p></>
  :window.kind==='similar'?<><p>{similar}</p><p className="form-note">Regional PM2.5 estimates stay within about {Math.round(window.lowest)}–{Math.round(window.highest)} {window.unit} across your range.</p></>
  :<p>{window.reason}</p>}</div>;
 }

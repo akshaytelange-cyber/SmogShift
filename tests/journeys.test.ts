@@ -4,6 +4,28 @@ import { readFileSync } from 'node:fs';
 import { Miniflare,convertV4MiniflareOptions } from 'miniflare';
 import { createWorker } from '../src/worker.ts';
 import { createForecastProvider } from '../src/server/environment.ts';
+
+test('Outdoor keeps an accepted start time when forecast retrieval advances the validation clock',async()=>{
+ const runtime=new Miniflare(convertV4MiniflareOptions({workers:[{modules:true,script:'export default {fetch(){return new Response("test");}}',compatibilityDate:'2026-11-28',d1Databases:['DB']}]}));
+ try{
+  const DB=await runtime.getD1Database('DB');
+  for(const file of ['0001-foundation.sql','0002-reservations.sql','0003-source-cache.sql'])await DB.exec(readFileSync('migrations/'+file,'utf8').replaceAll('\n',' '));
+  await DB.prepare("UPDATE app_settings SET value='true' WHERE key='external_api_enabled'").run();
+  let now=Date.UTC(2026,10,29,4,0,59),calls=0;
+  const start=new Date(now-59_000).toISOString();
+  const app=createWorker({now:()=>now,providers:{air:createForecastProvider({now:()=>now,transport:async()=>{
+   calls++;now+=2_000;
+   const time=Array.from({length:25},(_,index)=>Date.UTC(2026,10,29,4)/1000+index*3600);
+   return Response.json({latitude:19.1,longitude:72.8,utc_offset_seconds:0,hourly_units:{time:'unixtime',pm2_5:'µg/m³'},hourly:{time,pm2_5:time.map(()=>30)}});
+  }})}});
+  const origin='https://smogshift.test',env={DB,SESSION_SECRET:'outdoor-clock-fixture-secret-at-least-32-characters',EXTERNAL_API_ENABLED:'true'};
+  const cookie=(await app.fetch(new Request(origin+'/api/session',{method:'POST',headers:{Origin:origin}}),env)).headers.get('Set-Cookie')!.split(';')[0];
+  const response=await app.fetch(new Request(origin+'/api/outdoor',{method:'POST',headers:{Origin:origin,Cookie:cookie,'Content-Type':'application/json'},body:JSON.stringify({submissionId:crypto.randomUUID(),input:{locality:'bandra-west',activity:'walking',start}})}),env);
+  assert.equal(response.status,200);
+  const {result}=await response.json();
+  assert.equal(result.input.start,start);assert.equal(result.environment.status,'available');assert.ok(result.destinations.length);assert.equal(calls,1);
+ }finally{await runtime.dispose();}
+});
 test('Home and Outdoor use guarded server evidence, equipment and immutable ranks; malicious model facts fall back',async()=>{
  const runtime=new Miniflare(convertV4MiniflareOptions({workers:[{modules:true,script:'export default {fetch(){return new Response("test");}}',compatibilityDate:'2026-11-28',d1Databases:['DB']}]}));
  try{
