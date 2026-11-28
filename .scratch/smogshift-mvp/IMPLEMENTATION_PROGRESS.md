@@ -73,3 +73,7 @@ Ticket 07 complete: 17 attributed real OSM ways, checked maps/source pages in fo
 ## Environmental checkpoint
 
 Ticket 06 complete under permitted capability-disabled observation outcome: real guarded Free Open-Meteo Mumbai forecast verified, normalized and cached. Source evidence committed; 24/24 tests, build/typecheck/lint and migration pass. CPCB needs existing local key and verified station units/terms. Native timing alignment remains unverified and planning windows stay disabled. Ticket 09 is unblocked. Ticket 03 remains needs-info for absent Gemini key and verified token accounting, so 05/10/11 remain dependency-blocked. No live paid provider or public deployment.
+
+## Home interaction checkpoint
+
+Ticket 09 functional local UI checkpoint: explicit signed air checks, prior-context evidence, seven-day locality preference, optional geolocation/manual fallback, reset and in-tab navigation retention. Actual browser source response succeeds after fixing workerd-incompatible redirect:error (now manual, no redirect following). Desktop/320 px, source/timestamp disclosure, keyboard selection, location-switch completion, reset and browser back verified. Remaining controlled browser permission/zoom/stale/limited checks mean 09 is not yet marked complete. Both local external dispatch gates restored off and server stopped. No live AI/station/route call.

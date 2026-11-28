@@ -1,6 +1,7 @@
 # 09: Connect Home location and explicit environmental loading
 
 Status: ready-for-agent
+Implementation: functional local UI; controlled permission/zoom/browser regression coverage outstanding
 Priority: P0
 Blocked by: 01, 06
 Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
@@ -44,3 +45,9 @@ Acceptance criteria and relevant automated/manual tests have recorded outcomes. 
 
 Created as a reviewable draft. Implementation has not started. Blocking edges are execution dependencies, separate from the triage label.
 
+
+28 November checkpoint: shared checked locality choices persist for seven days (optional device storage), consent-triggered geolocation suggests a supported area without sending precise coordinates, manual selection remains independent, and reset clears local choices/evidence without quota reset. Explicit Check local air uses the signed same-origin gateway; duplicate work is suppressed and previous evidence remains tied to its submitted area across loading, route navigation and browser back.
+
+Actual browser validation: disabled-source recovery preserves all entries; selected locality survives reload without air refresh; reset while device-location request pending cannot restore old selection; keyboard area selection and Tab access work. One guarded live workerd forecast rendered with times/source/model resolution. Changing Bandra to Dadar while the request completed displayed Bandra previous selection. Source disclosure and 320 px/desktop rendering checked. Browser back retained evidence without new source call. Found/fixed workerd rejecting redirect:error: use manual redirects and reject non-OK status. Boundary regression first failed then passed. All failed external attempts remain reserved. Both local dispatch gates restored off and server stopped.
+
+Not complete: controlled denial/unsupported/out-of-coverage geolocation browser cases and confirmed 200% zoom need browser/device support; keyboard zoom shortcuts did not establish zoom state. Stale/expiry/source isolation tested at Worker/D1 seam; controlled stale/limited UI browser regression remains outstanding. Acceptance boxes remain open until the complete required browser suite is evidenced. No private location captured or permission granted.

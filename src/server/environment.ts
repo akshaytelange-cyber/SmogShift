@@ -32,6 +32,8 @@ function normalize(raw:unknown,locality:string,now:number) {
       grid:{latitude:data.latitude,longitude:data.longitude},samples}};
 }
 
+export type AirEvidence = ReturnType<typeof normalize>;
+
 export function createForecastProvider(options:{transport?:typeof fetch;now?:()=>number}={}):Provider {
   const now=options.now??Date.now;
   return {pool:'open-meteo',budgets:{requests:{global:{minute:2,day:30,month:300},session:{minute:2,day:5,month:20}}},
@@ -58,7 +60,7 @@ export function createForecastProvider(options:{transport?:typeof fetch;now?:()=
       const locality=localities.find(item=>item.id===input)!;
       const url=new URL('https://air-quality-api.open-meteo.com/v1/air-quality');
       for(const [key,value] of Object.entries({latitude:locality.latitude,longitude:locality.longitude,hourly:'pm2_5',domains:'cams_global',timeformat:'unixtime',timezone:'GMT',forecast_hours:25})) url.searchParams.set(key,String(value));
-      const response=await (options.transport??fetch)(url,{signal,redirect:'error',headers:{Accept:'application/json'}});
+      const response=await (options.transport??fetch)(url,{signal,redirect:'manual',headers:{Accept:'application/json'}});
       if(!response.ok) throw new Error('Source unavailable');
       const reader=response.body?.getReader();if(!reader) throw new Error('Missing source');
       const decoder=new TextDecoder('utf-8',{fatal:true});let size=0;let text='';

@@ -1,9 +1,21 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import park from '../docs/design/assets/outdoor-park-desktop.svg';
 import kitchen from '../docs/design/assets/home-kitchen-desktop.svg';
 import community from '../docs/design/assets/community-noticeboard-desktop.svg';
 import './style.css';
+import { localities } from './domain/localities.ts';
+import { AirPanel } from './components/AirPanel.tsx';
+
+const preferenceKey='smogshift-locality';
+function savedLocality() {
+  try {
+    const saved=JSON.parse(localStorage.getItem(preferenceKey)??'null');
+    if(saved && saved.expiresAt>Date.now() && saved.expiresAt<=Date.now()+7*86_400_000 && localities.some(item=>item.id===saved.id))return saved.id as string;
+    localStorage.removeItem(preferenceKey);
+  }catch { /* Device storage is optional. */ }
+  return '';
+}
 
 const features = [
   { route: '/outdoor', title: 'Plan time outside', description: 'Find nearby places and consider a better time to go.', action: 'Plan an outing', image: park },
@@ -13,7 +25,31 @@ const features = [
 
 function App() {
   const [route, setRoute] = useState(window.location.pathname);
-  const [locality, setLocality] = useState('');
+  const [locality, setLocality] = useState(savedLocality);
+  const [locationMessage,setLocationMessage]=useState('');
+  const [resetVersion,setResetVersion]=useState(0);
+  const locationSequence=useRef(0);
+  function chooseLocality(id:string) {
+    setLocality(id);
+    try {if(id)localStorage.setItem(preferenceKey,JSON.stringify({id,expiresAt:Date.now()+7*86_400_000}));else localStorage.removeItem(preferenceKey);}catch { /* In-tab selection remains usable. */ }
+  }
+  function locate() {
+    const attempt=++locationSequence.current;
+    if(!navigator.geolocation){setLocationMessage('Device location is unavailable. Choose a Mumbai area manually.');return;}
+    setLocationMessage('Waiting for device permission. Precise coordinates stay in this tab.');
+    navigator.geolocation.getCurrentPosition(position=>{
+      if(attempt!==locationSequence.current)return;
+      const {latitude,longitude}=position.coords;
+      if(!Number.isFinite(latitude)||!Number.isFinite(longitude)||latitude<18.89||latitude>19.15||longitude<72.79||longitude>72.90){setLocationMessage('Outside the supported Mumbai area. Choose an area manually.');return;}
+      const nearest=[...localities].sort((a,b)=>(a.latitude-latitude)**2+((a.longitude-longitude)*Math.cos(latitude*Math.PI/180))**2-((b.latitude-latitude)**2+((b.longitude-longitude)*Math.cos(latitude*Math.PI/180))**2))[0];
+      chooseLocality(nearest.id);setLocationMessage(`Suggested area: ${nearest.name}. You can change it. No air check was started.`);
+    },()=>{if(attempt===locationSequence.current)setLocationMessage('Device location was not available. Choose a Mumbai area manually.');},{enableHighAccuracy:false,timeout:10_000,maximumAge:0});
+  }
+  function reset() {
+    locationSequence.current++;
+    chooseLocality('');setResetVersion(value=>value+1);setLocationMessage('Device choices cleared. Usage limits still apply.');
+    void fetch('/api/reset',{method:'POST'}).catch(()=>{});
+  }
   const [health, setHealth] = useState('Check the local database connection when you are ready.');
   useEffect(() => {
     const change = () => setRoute(window.location.pathname);
@@ -32,7 +68,7 @@ function App() {
     try {
       const response = await fetch('/api/health');
       if (!response.ok) throw new Error('unavailable');
-      setHealth('Local database connected. External APIs are disabled.');
+      const body=await response.json();setHealth(`Local database connected. External APIs are ${body.externalApis}.`);
     } catch {
       setHealth('Local database unavailable. Start the Worker and apply local migrations.');
     }
@@ -43,29 +79,26 @@ function App() {
     <header>
       <a href="/" className="wordmark" aria-label="SmogShift home" onClick={event => navigate(event, '/')}>smog<span>shift</span></a>
       <label className="location"><span>Location</span>
-        <select value={locality} onChange={event => setLocality(event.target.value)}>
+        <select value={locality} onChange={event => {locationSequence.current++;chooseLocality(event.target.value);setLocationMessage('Area changed. Check local air when you are ready.');}}>
           <option value="">Choose Mumbai area</option>
-          <option>Bandra West</option><option>Andheri West</option><option>Dadar</option><option>Colaba</option>
+          {localities.map(item=><option value={item.id} key={item.id}>{item.name}</option>)}
         </select>
       </label>
     </header>
     <main id="main">
+      <div className="location-tools"><button type="button" onClick={locate}>Use device location</button><button type="button" onClick={reset}>Reset device choices</button><p role="status">{locationMessage}</p></div>
       {route !== '/' && <a href="/" className="back" onClick={event => navigate(event, '/')}>← Back to home</a>}
-      {route === '/' ? <>
+      <div hidden={route!=='/'}>
         <section className="intro">
           <div><p className="tagline">Better decisions. Cleaner surroundings.</p><h1>What would you like<br />to do today?</h1><p className="lead">Make a practical plan for your day, your home or your community.</p></div>
-          <aside className="air" aria-label="Environmental information">
-            <h2>Your local air</h2>
-            <div className="evidence"><span className="observation" aria-hidden="true" /><div><strong>Station observation</strong><p>Current measurement unavailable.</p></div></div>
-            <div className="evidence"><span className="forecast" aria-hidden="true" /><div><strong>Regional forecast</strong><p>Forecast integration is awaiting validation.</p></div></div>
-            <p className="muted">Sources and timestamps will accompany verified data.</p>
-          </aside>
+          <AirPanel locality={locality} resetVersion={resetVersion}/>
         </section>
         <section className="features" aria-label="Choose a feature">{features.map(feature => <article key={feature.route}>
           <img src={feature.image} alt="" />
           <div className="card-body"><h2>{feature.title}</h2><p>{feature.description}</p><a className="primary" href={feature.route} onClick={event => navigate(event, feature.route)}>{feature.action}<span aria-hidden="true">↗</span></a></div>
         </article>)}</section>
-      </> : selected ? <section className="feature-intro"><img src={selected.image} alt="" /><h1>{selected.title}</h1><p>This journey is being implemented. Recommendations are not available yet.</p></section> : <section><h1>Page not found</h1><p>Choose a feature from Home to continue.</p></section>}
+      </div>
+      {route!=='/' && (selected ? <section className="feature-intro"><img src={selected.image} alt="" /><h1>{selected.title}</h1><p>This journey is being implemented. Recommendations are not available yet.</p></section> : <section><h1>Page not found</h1><p>Choose a feature from Home to continue.</p></section>)}
       <details className="local-status"><summary>Local development status</summary><p role="status">{health}</p><button type="button" onClick={checkDatabase}>Check database connection</button></details>
     </main>
     <footer>SmogShift · Mumbai working prototype</footer>

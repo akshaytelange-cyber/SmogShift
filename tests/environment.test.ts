@@ -15,7 +15,8 @@ test('guarded forecast separates modeled regional evidence from unavailable stat
     for(const name of ['0001-foundation.sql','0002-reservations.sql','0003-source-cache.sql']) await DB.exec(readFileSync(`migrations/${name}`,'utf8').replaceAll('\n',' '));
     await DB.prepare("UPDATE app_settings SET value='true' WHERE key='external_api_enabled'").run();
     let calls=0; let now=Date.UTC(2026,10,28,0,30);
-    const transport:typeof fetch=async(input)=>{
+    const transport:typeof fetch=async(input,init)=>{
+      assert.equal(init?.redirect,'manual'); // workerd rejects the browser-only "error" mode
       const url=new URL(String(input));assert.equal(url.hostname,'air-quality-api.open-meteo.com');assert.equal(url.searchParams.get('domains'),'cams_global');
       calls++;return Response.json(raw);
     };
