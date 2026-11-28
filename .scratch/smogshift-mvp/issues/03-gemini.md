@@ -1,7 +1,7 @@
 # 03: Validate a guarded Gemini Free structured response
 
 Status: ready-for-agent
-Implementation: credentials present and model configured; guarded live accounting validation pending
+Implementation: complete; protected live structured inference and accounting verified
 Priority: P0
 Blocked by: 02
 Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
@@ -20,11 +20,11 @@ Provider validation, GenAI/safety and quotas. A10–A12, A14–A16. API_RESEARCH
 
 ## Acceptance criteria
 
-- [ ] A protected live request returns a validated structured result and non-secret evidence of exact model, date, Free eligibility and units. API key and payloads do not appear in client assets/logs.
-- [ ] Requests reserve and count usage before dispatch. Maximum output is 2,048 tokens or a lower validated bound. Input accounting and provider TPM semantics are documented.
-- [ ] Malformed, refused, truncated, adversarial or invalid-ID responses fail validation and produce a labeled failure/fallback without automatic retries.
-- [ ] Search/Maps grounding and all paid tools are absent. No model switch can bypass shared limits.
-- [ ] If Gemini Free fails, report the concrete failure and assess the approved deferred free replacement only then. A generic template cannot close the live-inference criterion.
+- [x] A protected live request returns a validated structured result and non-secret evidence of exact model, date, Free eligibility and units. API key and payloads do not appear in client assets/logs.
+- [x] Requests reserve and count usage before dispatch. Maximum output is 2,048 tokens or a lower validated bound. Input accounting and provider TPM semantics are documented.
+- [x] Malformed, refused, truncated, adversarial or invalid-ID responses fail validation and produce a labeled failure/fallback without automatic retries.
+- [x] Search/Maps grounding and all paid tools are absent. No model switch can bypass shared limits.
+- [x] If Gemini Free fails, report the concrete failure and assess the approved deferred free replacement only then. A generic template cannot close the live-inference criterion.
 
 ## Required tests
 
@@ -58,3 +58,11 @@ Credential resumption: all required private bindings verified present and exclud
 Added optional persistent rollingDay caps to the shared gateway so provider daily headroom can be protected across UTC/Pacific reset boundaries without guessing provider midnight. Actual-D1 Worker regression failed before implementation and passes after it; typecheck/lint pass. No live provider gate was enabled.
 
 Accounting research: https://discuss.ai.google.dev/t/gemini-3-5-flash-lite-counttokens-pricing-quota-schema-coverage-and-thinking-cap/189068 includes provider support clarification about schema counting and combined output bounds, but the exact countTokens-to-inference/TPM upper-bound follow-up remains unanswered. Do not certify that relation from a single observed sample or substitute characters/4. A separately reserved counting path and defensible full-input bound still need implementation/validation before live inference. Ticket 03 remains incomplete; no inference attempted.
+
+## Ticket 03 live completion — 28 November 2026
+
+The accounting ambiguity was removed by putting the output schema into counted text and using JSON MIME mode plus strict local validation. No responseJsonSchema/tools/grounding input remains outside the counted system/contents. The count endpoint receives the identical full generateContentRequest (including model); its returned input count is reserved before generation. Each network attempt has its own atomic D1 reservation, deduplication and kill recheck, sharing the Gemini request pool. Rolling 24-hour caps protect provider reset differences. Output reservation is 2,048 combined visible/thinking tokens, per the provider token-limit clarification; minimal thinking is not treated as zero.
+
+Two deliberate local protected validations succeeded; no automatic retry. Latest saved evidence: {"checkedAt":"2026-11-28T13:52:45.398Z","httpStatus":200,"upstreamStatuses":[200,200],"accounting":{"countedInputTokens":244,"reservedInputTokens":244,"reservedOutputThinkingTokens":2048},"usage":{"inputTokens":244,"outputTokens":74,"thinkingTokens":0,"totalTokens":318}}. Full validated synthetic-report response is in evidence/gemini-validation.json, without keys. Both isolated validation kill switch and normal .dev.vars dispatch remain off afterward. Official count reference: https://ai.google.dev/api/tokens; billing FAQ: https://ai.google.dev/gemini-api/docs/billing; model-specific provider clarification: https://discuss.ai.google.dev/t/gemini-3-5-flash-lite-counttokens-pricing-quota-schema-coverage-and-thinking-cap/189068. This is text-only counting; future tools/media require new validation.
+
+29/29 tests, strict typecheck, build and lint pass. Mandatory malformed/refused/truncated/unsafe/ID/Unicode/usage cases pass; separate count malformed/oversized-count, duplicate and kill-between-stages tests prevent generation. Live input usage matches the reserved tokenizer count; actual output plus thinking is below its bound. No private payload logging or paid fallback. Ticket 03 complete; Ticket 05 now unblocked.

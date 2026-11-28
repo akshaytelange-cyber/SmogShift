@@ -1,3 +1,4 @@
+import { createGeminiProvider, generateCounted, type CountedGeminiOptions } from './server/gemini.ts';
 import type { Env } from './env.ts';
 import { session, sameOrigin } from './server/session.ts';
 import { cleanupReservations, dispatchGuarded, type Provider } from './server/gateway.ts';
@@ -15,7 +16,7 @@ function json(body: unknown, status = 200): Response {
   });
 }
 
-export function createWorker(options: {providers?:Record<string,Provider>; now?:()=>number} = {}) { return {
+export function createWorker(options: {providers?:Record<string,Provider>; gemini?:CountedGeminiOptions; now?:()=>number} = {}) { return {
   async scheduled(_event: unknown, env: Env) {
     await cleanupReservations(env,(options.now ?? Date.now)());
   },
@@ -32,7 +33,7 @@ export function createWorker(options: {providers?:Record<string,Provider>; now?:
       return response;
     }
     const action = path.slice('/api/'.length);
-    const provider = path.startsWith('/api/') ? (options.providers?.[action] ?? (action==='air' ? createForecastProvider({now:options.now}) : action==='routes' ? createRoutingProvider() : undefined)) : undefined;
+    const provider = path.startsWith('/api/') ? (options.providers?.[action] ?? (action==='ai-check' && options.gemini ? createGeminiProvider({...options.gemini,accounting:{verified:false,inputTokenUpperBound:1,outputThinkingTokenUpperBound:2048,maxRequestBytes:16000},budgets:{}}) : action==='air' ? createForecastProvider({now:options.now}) : action==='routes' ? createRoutingProvider() : undefined)) : undefined;
     if (provider) {
       if (request.method !== 'POST') return json({outcome:'method_not_allowed'},405);
       if (!sameOrigin(request)) return json({outcome:'forbidden'},403);
@@ -58,7 +59,8 @@ export function createWorker(options: {providers?:Record<string,Provider>; now?:
         body = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
       } catch { return json({outcome:'invalid_input'},400); }
       if (!body || typeof body !== 'object' || typeof body.submissionId !== 'string' || !/^[a-f0-9-]{36}$/.test(body.submissionId)) return json({outcome:'invalid_input'},400);
-      const result = await dispatchGuarded(env,provider,{sessionId:visitor.id,action,submissionId:body.submissionId,
+      const dispatchContext={sessionId:visitor.id,action,submissionId:body.submissionId,ip:request.headers.get('CF-Connecting-IP')??'local-unknown',input:body.input,now};
+      const result = action==='ai-check' && options.gemini ? await generateCounted(env,options.gemini,dispatchContext,options.now??Date.now) : await dispatchGuarded(env,provider,{sessionId:visitor.id,action,submissionId:body.submissionId,
         ip:request.headers.get('CF-Connecting-IP') ?? 'local-unknown',input:body.input,now});
       if(action==='routes' && [429,503].includes(result.status)) {
         try {return json({status:200,outcome:'partial',result:routeFallback(body.input)});}
