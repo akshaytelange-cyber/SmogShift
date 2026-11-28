@@ -1,0 +1,225 @@
+{
+  "checkedAt": "2026-11-28T15:02:16.806Z",
+  "syntheticPersonalContext": true,
+  "httpStatus": 200,
+  "status": 200,
+  "outcome": "partial",
+  "result": {
+    "input": {
+      "locality": "bandra-west",
+      "activity": "family-outing",
+      "mode": "walking",
+      "radiusKm": 5,
+      "start": "2026-11-28T15:02:15.353Z",
+      "end": "2026-11-28T18:30:00.000Z"
+    },
+    "generation": "general-guidance",
+    "precautions": {
+      "kind": "general-guidance",
+      "actions": [
+        {
+          "id": "outdoor-options",
+          "title": "Consider a shorter outing, postponement or an appropriate indoor activity",
+          "reason": "You can adapt the activity when conditions or personal circumstances warrant caution.",
+          "actor": "you",
+          "cost": "no-purchase",
+          "source": "outdoor",
+          "condition": "Indoor spaces are not automatically cleaner or accessible. Avoid assuming safety from any air-quality number; consider heat and necessary ventilation."
+        }
+      ],
+      "limitation": "Numerical precaution thresholds are disabled pending provider-scale and averaging-period review. No safe-exposure or park-level claim is made."
+    },
+    "environment": {
+      "status": "available",
+      "locality": "bandra-west",
+      "source": "Open-Meteo / Copernicus CAMS",
+      "sourceUrl": "https://open-meteo.com/en/docs/air-quality-api",
+      "attributionUrl": "https://ads.atmosphere.copernicus.eu/",
+      "retrievedAt": "2026-11-28T15:02:06.347Z",
+      "sample": {
+        "time": "2026-11-28T16:00:00.000Z",
+        "value": 49.6,
+        "unit": "µg/m³"
+      },
+      "limitation": "Regional modeled PM2.5 context only; no station, indoor or park measurement. Comparative windows are unavailable because native model timing is unverified. Never treat this as a safe-exposure or window-opening instruction."
+    },
+    "window": {
+      "kind": "unavailable",
+      "reason": "Comparative activity windows unavailable: native regional model timing is unverified. Check opening hours before visiting."
+    },
+    "destinations": [
+      {
+        "id": "osm/way/31144254",
+        "name": "Joggers' Park",
+        "latitude": 19.0594624,
+        "longitude": 72.8213636,
+        "kind": "park",
+        "activities": [
+          "walking",
+          "family-outing"
+        ],
+        "activityEvidence": "type-heuristic",
+        "access": "unknown",
+        "hours": {
+          "status": "unknown",
+          "raw": null
+        },
+        "sourceUrl": "https://www.openstreetmap.org/way/31144254",
+        "retrievedAt": "2026-11-28T11:45:46.506Z",
+        "straightLineKm": 0,
+        "mode": "walking",
+        "distanceLabel": "Straight-line proximity to mapped center; not route distance or an entrance.",
+        "route": {
+          "status": "unavailable",
+          "distanceKm": null,
+          "durationMinutes": null,
+          "source": null,
+          "retrievedAt": null
+        },
+        "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=19.0594624%2C72.8213636&travelmode=walking",
+        "limitation": "Route time unavailable. Check access, bookings and the entrance in Maps; mapped centers are not verified entrances.",
+        "optionId": "option-a",
+        "fit": "Activity fit inferred from mapped place type; confirm facilities."
+      },
+      {
+        "id": "osm/way/192598441",
+        "name": "Rajwanti Modi Children's Park",
+        "latitude": 19.0675371,
+        "longitude": 72.8224619,
+        "kind": "playground",
+        "activities": [
+          "children-play",
+          "family-outing"
+        ],
+        "activityEvidence": "source-supported",
+        "access": "unknown",
+        "hours": {
+          "status": "unknown",
+          "raw": null
+        },
+        "sourceUrl": "https://www.openstreetmap.org/way/192598441",
+        "retrievedAt": "2026-11-28T11:45:46.506Z",
+        "straightLineKm": 0.9052548368633289,
+        "mode": "walking",
+        "distanceLabel": "Straight-line proximity to mapped center; not route distance or an entrance.",
+        "route": {
+          "status": "unavailable",
+          "distanceKm": null,
+          "durationMinutes": null,
+          "source": null,
+          "retrievedAt": null
+        },
+        "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=19.0675371%2C72.8224619&travelmode=walking",
+        "limitation": "Route time unavailable. Check access, bookings and the entrance in Maps; mapped centers are not verified entrances.",
+        "optionId": "option-b",
+        "fit": "Activity supported by mapped source information."
+      },
+      {
+        "id": "osm/way/151355179",
+        "name": "Union Park Eco Garden",
+        "latitude": 19.0718932,
+        "longitude": 72.8244714,
+        "kind": "park",
+        "activities": [
+          "walking",
+          "family-outing"
+        ],
+        "activityEvidence": "type-heuristic",
+        "access": "unknown",
+        "hours": {
+          "status": "unknown",
+          "raw": null
+        },
+        "sourceUrl": "https://www.openstreetmap.org/way/151355179",
+        "retrievedAt": "2026-11-28T11:45:46.506Z",
+        "straightLineKm": 1.4203063503500937,
+        "mode": "walking",
+        "distanceLabel": "Straight-line proximity to mapped center; not route distance or an entrance.",
+        "route": {
+          "status": "unavailable",
+          "distanceKm": null,
+          "durationMinutes": null,
+          "source": null,
+          "retrievedAt": null
+        },
+        "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=19.0718932%2C72.8244714&travelmode=walking",
+        "limitation": "Route time unavailable. Check access, bookings and the entrance in Maps; mapped centers are not verified entrances.",
+        "optionId": "option-c",
+        "fit": "Activity fit inferred from mapped place type; confirm facilities."
+      },
+      {
+        "id": "osm/way/202917754",
+        "name": "Patwardhan Park",
+        "latitude": 19.0643197,
+        "longitude": 72.8341143,
+        "kind": "park",
+        "activities": [
+          "walking",
+          "family-outing"
+        ],
+        "activityEvidence": "type-heuristic",
+        "access": "unknown",
+        "hours": {
+          "status": "unknown",
+          "raw": null
+        },
+        "sourceUrl": "https://www.openstreetmap.org/way/202917754",
+        "retrievedAt": "2026-11-28T11:45:46.506Z",
+        "straightLineKm": 1.4448187958470662,
+        "mode": "walking",
+        "distanceLabel": "Straight-line proximity to mapped center; not route distance or an entrance.",
+        "route": {
+          "status": "unavailable",
+          "distanceKm": null,
+          "durationMinutes": null,
+          "source": null,
+          "retrievedAt": null
+        },
+        "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=19.0643197%2C72.8341143&travelmode=walking",
+        "limitation": "Route time unavailable. Check access, bookings and the entrance in Maps; mapped centers are not verified entrances.",
+        "optionId": "option-d",
+        "fit": "Activity fit inferred from mapped place type; confirm facilities."
+      },
+      {
+        "id": "osm/way/39490158",
+        "name": "Bandra Fort",
+        "latitude": 19.0424621,
+        "longitude": 72.8189437,
+        "kind": "park",
+        "activities": [
+          "walking",
+          "family-outing"
+        ],
+        "activityEvidence": "type-heuristic",
+        "access": "unknown",
+        "hours": {
+          "status": "unknown",
+          "raw": null
+        },
+        "sourceUrl": "https://www.openstreetmap.org/way/39490158",
+        "retrievedAt": "2026-11-28T11:45:46.506Z",
+        "straightLineKm": 1.9073810326718867,
+        "mode": "walking",
+        "distanceLabel": "Straight-line proximity to mapped center; not route distance or an entrance.",
+        "route": {
+          "status": "unavailable",
+          "distanceKm": null,
+          "durationMinutes": null,
+          "source": null,
+          "retrievedAt": null
+        },
+        "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=19.0424621%2C72.8189437&travelmode=walking",
+        "limitation": "Route time unavailable. Check access, bookings and the entrance in Maps; mapped centers are not verified entrances.",
+        "optionId": "option-e",
+        "fit": "Activity fit inferred from mapped place type; confirm facilities."
+      }
+    ],
+    "limitation": "Limited source-backed Mumbai coverage. Ranking uses activity fit, usable hours and straight-line proximity from the selected area anchor, never park AQI. Route times and verified entrances are unavailable.",
+    "aiStatus": "unavailable"
+  },
+  "review": {
+    "acceptedAIResponse": false,
+    "failureCause": "Not identified from sanitized response; no cause inferred.",
+    "retryNotAttempted": true
+  }
+}

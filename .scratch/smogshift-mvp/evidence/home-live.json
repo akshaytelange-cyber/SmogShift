@@ -1,0 +1,88 @@
+{
+  "checkedAt": "2026-11-28T15:02:07.735Z",
+  "syntheticPersonalContext": true,
+  "httpStatus": 200,
+  "status": 200,
+  "outcome": "complete",
+  "result": {
+    "input": {
+      "activity": "cooking",
+      "equipment": [
+        "outdoor-exhaust"
+      ],
+      "sensitive": null,
+      "locality": "bandra-west"
+    },
+    "generation": "ai",
+    "environment": {
+      "status": "available",
+      "locality": "bandra-west",
+      "source": "Open-Meteo / Copernicus CAMS",
+      "sourceUrl": "https://open-meteo.com/en/docs/air-quality-api",
+      "attributionUrl": "https://ads.atmosphere.copernicus.eu/",
+      "retrievedAt": "2026-11-28T15:02:06.347Z",
+      "sample": {
+        "time": "2026-11-28T16:00:00.000Z",
+        "value": 49.6,
+        "unit": "µg/m³"
+      },
+      "limitation": "Regional modeled PM2.5 context only; no station, indoor or park measurement. Comparative windows are unavailable because native model timing is unverified. Never treat this as a safe-exposure or window-opening instruction."
+    },
+    "limitation": "Indoor air quality has not been measured. Ventilation depends on outdoor conditions, indoor sources and essential appliance needs.",
+    "guidance": {
+      "kind": "general-guidance",
+      "actions": [
+        {
+          "id": "cooking-exhaust",
+          "title": "Use the kitchen exhaust that vents outdoors",
+          "reason": "Removing emissions at the source can reduce cooking particles indoors.",
+          "actor": "you",
+          "cost": "existing-equipment",
+          "condition": "Use only as designed; a recirculating hood is not outdoor ventilation.",
+          "source": "cooking"
+        },
+        {
+          "id": "cooking-ventilation",
+          "title": "Keep necessary ventilation while cooking",
+          "reason": "Cooking can create particles and gases; ventilation helps remove indoor pollutants.",
+          "actor": "you",
+          "cost": "no-purchase",
+          "condition": "Consider outdoor conditions and safety; do not shut off essential appliance ventilation.",
+          "source": "indoor"
+        }
+      ],
+      "limitation": "Indoor air quality is not measured. This is reviewed general guidance, not live AI inference."
+    },
+    "aiStatus": "complete",
+    "ai": {
+      "generation": "ai",
+      "model": "gemini-3.5-flash-lite",
+      "generatedAt": "2026-11-28T15:02:07.733Z",
+      "content": {
+        "feature": "home",
+        "actionIds": [
+          "cooking-exhaust",
+          "cooking-ventilation"
+        ],
+        "explanation": "Regional modeled air quality context informs that outdoor conditions vary, though indoor measurements are unavailable. Because cooking generates particles, you can use the kitchen exhaust that vents outdoors, provided you use it only as designed since recirculating hoods differ from outdoor ventilation. You can also keep necessary ventilation while cooking, considering outdoor conditions and safety without shutting off essential appliance ventilation."
+      },
+      "usage": {
+        "inputTokens": 636,
+        "outputTokens": 111,
+        "thinkingTokens": 0,
+        "totalTokens": 747
+      },
+      "accounting": {
+        "countedInputTokens": 636,
+        "reservedInputTokens": 636,
+        "reservedOutputThinkingTokens": 2048
+      }
+    }
+  },
+  "review": {
+    "schemaAndAccountingPassed": true,
+    "reportedEquipmentReflected": true,
+    "concreteEnvironmentalInfluenceProven": false,
+    "materialLiveComparisonProven": false
+  }
+}

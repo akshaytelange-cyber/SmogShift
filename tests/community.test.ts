@@ -26,3 +26,9 @@ test('Community rejects invalid reports before counting and preserves safe input
  const third=(await (await send('Parked vehicles wait near pickup.')).json()).result;assert.equal(third.aiStatus,'limited');assert.equal(third.generation,'general-guidance');assert.equal(calls,5);assert.equal(airCalls,0);
  }finally{await runtime.dispose();}
 });
+
+test('Community optional role stays unknown instead of silently assuming a resident',async()=>{
+ const cookie=(await worker.fetch(new Request(origin+'/api/session',{method:'POST',headers:{Origin:origin}}),env)).headers.get('Set-Cookie')!.split(';')[0];
+ const response=await worker.fetch(new Request(origin+'/api/community',{method:'POST',headers:{Origin:origin,Cookie:cookie,'Content-Type':'application/json'},body:JSON.stringify({submissionId:crypto.randomUUID(),input:{scenario:'vehicle-idling',description:'Vehicles wait near pickup.'}})}),env);
+ assert.equal(response.status,200);assert.equal((await response.json()).result.input.role,null);
+});

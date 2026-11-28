@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-11-28T15:29:37.918Z",
+  "configuredSecretExactMatches": false,
+  "privateConfigIgnored": true,
+  "serverConfigurationInClient": false,
+  "trackedWorkingBytes": 756922,
+  "reachableHistoryBlobBytes": 3735363,
+  "reachableHistoryBlobCount": 300,
+  "scope": "Current configured secret exact matches in tracked working files, reachable Git blobs and built browser assets; not a claim to identify every possible unknown historical secret."
+}

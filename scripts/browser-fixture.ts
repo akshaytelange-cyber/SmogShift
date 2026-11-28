@@ -8,6 +8,9 @@ import { createForecastProvider } from '../src/server/environment.ts';
 
 const origin='http://127.0.0.1:8790';const root=resolve('dist');
 const syntheticAi=process.argv.includes('--gemini-fixture'),denyClipboard=process.argv.includes('--deny-clipboard');
+const geolocationFixture=process.argv.find(value=>value.startsWith('--geolocation='))?.split('=')[1];
+if(geolocationFixture&&!['unsupported','outside','supported'].includes(geolocationFixture))throw new Error('Invalid synthetic geolocation mode');
+const geolocationScript=geolocationFixture==='unsupported'?'Object.defineProperty(navigator,"geolocation",{value:undefined});':['outside','supported'].includes(geolocationFixture??'')?'Object.defineProperty(navigator,"geolocation",{value:{getCurrentPosition(success){queueMicrotask(()=>success({coords:{latitude:'+ (geolocationFixture==='supported'?'19.0595':'28.6')+',longitude:'+(geolocationFixture==='supported'?'72.8214':'77.2')+'}}))}}});':'';
 const runtime=new Miniflare(convertV4MiniflareOptions({workers:[{modules:true,script:'export default {fetch(){return new Response("fixture host");}}',compatibilityDate:'2026-11-28',d1Databases:['DB']}]}));
 const DB=await runtime.getD1Database('DB');
 for(const file of ['0001-foundation.sql','0002-reservations.sql','0003-source-cache.sql'])await DB.exec(readFileSync(`migrations/${file}`,'utf8').replaceAll('\n',' '));
@@ -47,7 +50,7 @@ const server=createServer(async(request,response)=>{
         if(path!==root&&!path.startsWith(root+'\\'))return new Response('not found',{status:404});
         const target=existsSync(path)&&path!==root?path:resolve(root,'index.html');
         const type=extname(target);let bytes:Uint8Array|string=readFileSync(target);
-        if(type==='.html')bytes=Buffer.from(bytes).toString('utf8').replace('<body>',`<body>${denyClipboard?'<script>Object.defineProperty(navigator,"clipboard",{value:{writeText:async()=>{throw new DOMException("Synthetic clipboard denial","NotAllowedError")}}});</script>':''}<p role="note" style="padding:12px;background:#fff1c8;color:#1b2140">TEST FIXTURE · Synthetic environmental data${syntheticAi?' and AI responses':''}${denyClipboard?' · Clipboard failure simulated':''} · Geolocation blocked by test policy · No real upstream calls</p>`);
+        if(type==='.html')bytes=Buffer.from(bytes).toString('utf8').replace('<body>',`<body>${geolocationScript?'<script>'+geolocationScript+'</script>':''}${denyClipboard?'<script>Object.defineProperty(navigator,"clipboard",{value:{writeText:async()=>{throw new DOMException("Synthetic clipboard denial","NotAllowedError")}}});</script>':''}<p role="note" style="padding:12px;background:#fff1c8;color:#1b2140">TEST FIXTURE · Synthetic environmental data${syntheticAi?' and AI responses':''}${denyClipboard?' · Clipboard failure simulated':''} · ${geolocationFixture?'Geolocation simulated: '+geolocationFixture:'Geolocation blocked by test policy'} · No real upstream calls</p>`);
         return new Response(bytes,{headers:{'Content-Type':({'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'} as Record<string,string>)[type]??'application/octet-stream'}});
       }}
     });

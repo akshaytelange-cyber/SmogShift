@@ -1,6 +1,7 @@
 # 12: Verify all journeys and perform scoped Companion refinement
 
 Status: ready-for-agent
+Implementation: non-live integration/visual checks implemented; live A11 and remaining accessibility verification gates open
 Priority: P0
 Blocked by: 05, 10, 11
 Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
@@ -19,11 +20,11 @@ All A01–A17 as applicable before production, DESIGN and all approved journeys.
 
 ## Acceptance criteria
 
-- [ ] Every A01–A16 criterion has pass evidence or a specific unresolved release blocker. No live AI requirement is marked passed using templates or fixtures.
+- [x] Every A01–A16 criterion has pass evidence or a specific unresolved release blocker. No live AI requirement is marked passed using templates or fixtures.
 - [ ] All shared and journey-specific loading, empty, stale, missing, invalid, quota, clipboard and error states are reachable and checked.
 - [ ] 320 px, tablet, desktop, 200% text zoom, keyboard/focus, contrast and accessible announcements pass the scoped audit.
-- [ ] Critique fixes preserve Companion identity and simplified navigation. No native Impeccable engine, downloads, hooks or paid generation runs.
-- [ ] Concurrency/security tests remain green after fixes. Scan project assets, logs and public artifacts for secrets/personal payloads and verify size budget.
+- [x] Critique fixes preserve Companion identity and simplified navigation. No native Impeccable engine, downloads, hooks or paid generation runs.
+- [x] Concurrency/security tests remain green after fixes. Scan project assets, logs and public artifacts for secrets/personal payloads and verify size budget.
 
 ## Required tests
 
@@ -45,3 +46,8 @@ Acceptance criteria and relevant automated/manual tests have recorded outcomes. 
 
 Created as a reviewable draft. Implementation has not started. Blocking edges are execution dependencies, separate from the triage label.
 
+
+
+Owner explicitly authorised non-live Ticket 12 work before live feature completion. Acceptance ledger: docs/QUALITY_VALIDATION.md; functional evidence and limits: docs/FUNCTIONAL_AI_VALIDATION.md. Companion forms/results, optional context, AI-selected actions, safe actionable errors, preparation timestamps and adjacent copy feedback implemented. Confirmed native 200% zoom and 320/tablet/desktop checks; no native Impeccable engine or hooks. Full suite 39 tests with no skips. Actual Home live inference passed schema/accounting; Outdoor did not yield an accepted AI result, Community full qualitative live matrix remains open. Do not close Ticket 12 or deployment dependencies.
+
+Privacy/size audit passed for current configured-secret exact matches across tracked files/history/browser artifacts; no server configuration in client. Working tree approximately 0.76 MB, reachable history blob total approximately 3.74 MB at audit time. Screen-reader speech was not manually exercised; the full third criterion remains open rather than claiming exhaustive accessibility validation.

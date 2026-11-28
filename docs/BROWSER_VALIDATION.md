@@ -55,3 +55,13 @@ Browser follow-up: Outdoor custom datetime values initially disappeared on anoth
 The built production Worker ran under Wrangler/workerd with normal external dispatch disabled. All 14 feature submissions (five Home, five Outdoor, four Community) returned HTTP 200 labeled general guidance. Outdoor returned real curated mapped candidates, including honest zero-result jogging coverage. Non-secret evidence: .scratch/smogshift-mvp/evidence/advice-workerd-smoke.json.
 
 Browser keyboard Home submit, Community submit/edit/actual clipboard readback, and Outdoor submit/local expansion also passed against actual workerd using fresh loopback host 127.0.0.2. Existing 127.0.0.1/localhost browser requests failed while fresh terminal sessions worked; the fixture's signed cookie definitely shares hostname scope across ports, and stale signing cookies may also exist from key rotation. Fresh isolated host worked without weakening cookie validation. Treat local hostname isolation as test setup; never reset the separate live-validation session/counters. Confirmed 200% text zoom and actual device behavior remain outstanding.
+
+## Refined journey and zoom continuation
+
+Native Chrome test window explicitly showed Zoom: 200%. Inspected reflow of Home cards and all three feature forms, and completed a Home submit/result at that zoom. Restored the original 125% for the test host and closed only the new test window. This supersedes the earlier unconfirmed-200% result. It is browser zoom evidence; actual screen-reader speech/physical-device behavior was not tested.
+
+Latest 320 px and 768 px layouts retain readable controls/results. At 320 px, document clientWidth and scrollWidth both measured 305 px (scrollbar excluded), with no horizontal overflow. Radio-label pointer activation and keyboard submit work; route changes focus main. Direct source/cost/Maps link names are meaningful.
+
+Supported/unsupported/outside geolocation stubs are clearly labeled fixtures and retain the native denial policy. Supported canned coordinates suggested Bandra West with zero environmental dispatch; unsupported/outside cases retained manual selection. Explicit Colaba lookup loaded separate regional/station states; changing area kept Colaba labeled previous selection.
+
+After the refinement, Community selected-action rendering, copy failure selection and adjacent status, timestamp retention, quota fallback/draft protection, and per-activity household memory were rechecked. An interrupted connection preserved both report and edited advisory. The actual Worker rejected a stale/mismatched local browser session with the new specific message; fresh signed actual-Worker requests succeeded for all three features and returned preparation timestamps. No cookie control was weakened.

@@ -51,3 +51,6 @@ Created as a reviewable draft. Implementation has not started. Blocking edges ar
 
 Environmental integration checkpoint: selected optional locality obtains guarded cached regional forecast; fresh/stale/unavailable context and timestamps are displayed and supplied to counted Gemini. Unknown equipment is preserved; existing exhaust materially changes reviewed actions. Integrated fixture regression covers equipment/context, malicious output and stale states. Full live context-sensitive evidence and keyboard/zoom/mobile matrix remain incomplete.
 
+
+
+28 November continuation: Activity-specific optional equipment now preserves each activity’s choices independently. Context-sensitive controlled integration tests pass. Actual 20:32 IST Home inference selected existing exhaust/necessary ventilation with input count=reserved=actual 636, output111/thinking0/total747. Environmental reasoning remains general; stronger material environmental influence/comparison is still unverified.

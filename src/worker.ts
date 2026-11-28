@@ -76,7 +76,7 @@ export function createWorker(options: {providers?:Record<string,Provider>; gemin
       }
       const result = (action==='ai-check'||advice) && gemini ? await generateCounted(env,gemini,dispatchContext,options.now??Date.now) : await dispatchGuarded(env,provider,{sessionId:visitor.id,action,submissionId:body.submissionId,
         ip:request.headers.get('CF-Connecting-IP') ?? 'local-unknown',input:body.input,now});
-      if(advice){const fallback=action==='community'?communityGuidance(body.input):action==='outdoor'?outdoorPlan(body.input,evidence,contextNow):homeGuidance(body.input,evidence,contextNow);return json({status:200,outcome:result.status===200?'complete':'partial',result:{...fallback,generation:result.status===200?'ai':'general-guidance',aiStatus:result.outcome,...(result.status===200?{ai:result.result}:{})}});}
+      if(advice){const fallback=action==='community'?communityGuidance(body.input):action==='outdoor'?outdoorPlan(body.input,evidence,contextNow):homeGuidance(body.input,evidence,contextNow);return json({status:200,outcome:result.status===200?'complete':'partial',result:{...fallback,preparedAt:new Date((options.now??Date.now)()).toISOString(),generation:result.status===200?'ai':'general-guidance',aiStatus:result.outcome,...(result.status===200?{ai:result.result}:{})}});}
       if(action==='routes' && [429,503].includes(result.status)) {
         try {return json({status:200,outcome:'partial',result:routeFallback(body.input)});}
         catch {return json({outcome:'invalid_input'},400);}

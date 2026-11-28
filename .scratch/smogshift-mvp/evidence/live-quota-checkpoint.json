@@ -1,0 +1,8 @@
+{
+  "checkedAt": "2026-11-28T15:30:39.689Z",
+  "hourRequests": 4,
+  "rollingDayRequests": 9,
+  "isolatedDispatchEnabled": "false",
+  "minimumPairRequests": 2,
+  "quotaCountersChanged": false
+}

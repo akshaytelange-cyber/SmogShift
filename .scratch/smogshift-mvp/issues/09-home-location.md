@@ -1,7 +1,7 @@
 # 09: Connect Home location and explicit environmental loading
 
-Status: needs-info
-Implementation: functional UI and controlled browser regressions pass; confirmed zoom/device evidence outstanding
+Status: complete
+Implementation: complete locally; supported/unsupported/outside fixtures, manual fallback, keyboard and confirmed 200% browser zoom verified
 Priority: P0
 Blocked by: 01, 06
 Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
@@ -20,10 +20,10 @@ Shared UX, privacy/cache defaults and approved home. A01–A03, A13, A16. Primar
 
 ## Acceptance criteria
 
-- [ ] No entry, idle, route return or location change triggers upstream refresh. Check local air submits once and displays sourced station and distinct regional forecast context.
-- [ ] Denied location permission and unsupported coverage retain a usable manual path. No mandatory precise location or registration.
-- [ ] Location persists across all screens as specified, reset clears device state without resetting server counters, and old evidence cannot appear current for a new locality.
-- [ ] Three equally prominent Companion entries remain available through data error, partial/stale response and quota exhaustion. Bricolage/Figtree notices and approved illustrations are preserved.
+- [x] No entry, idle, route return or location change triggers upstream refresh. Check local air submits once and displays sourced station and distinct regional forecast context.
+- [x] Denied location permission and unsupported coverage retain a usable manual path. No mandatory precise location or registration.
+- [x] Location persists across all screens as specified, reset clears device state without resetting server counters, and old evidence cannot appear current for a new locality.
+- [x] Three equally prominent Companion entries remain available through data error, partial/stale response and quota exhaustion. Bricolage/Figtree notices and approved illustrations are preserved.
 
 ## Required tests
 
@@ -55,3 +55,6 @@ Not complete: controlled denial/unsupported/out-of-coverage geolocation browser 
 Further browser checkpoint: loopback-only scripts/browser-fixture.ts serves the real UI/Worker with actual local D1, a visible synthetic banner and upstream fixtures only. Policy-denied geolocation/manual recovery, previous-selection label, stale evidence, quota-limited response, navigation/history and reset passed browser automation assertions. Final synthetic dispatch count was exactly two successful explicit checks; limited/selection/navigation/reset dispatched none. The rebuilt UI now keeps retrieval time visible, updates local age without upstream calls, labels stale evidence and suppresses values older than 24 hours. Final 320 px rebuilt fixture check passed for the aged warning. See docs/BROWSER_VALIDATION.md. Needs-info is only for verified 200% zoom and actual-device/unsupported/out-of-area geolocation coverage; IAB exposes no zoom or device-position controls.
 
 Native Chrome follow-up: confirmed 110% and 125% in a separate task tab. User activity returned to another tab before 200%; stopped native interaction and preserved the existing page state. Confirmed 200% remains outstanding. Test fixture server stopped; see browser validation log.
+
+
+28 November completion: supported canned geolocation selects the checked Bandra West area with zero environmental dispatch; unsupported/outside and prior denial retain manual selection. Explicit lookup/source/time, prior-area labeling, reset and route preservation pass. Native Chrome confirmed 200% browser zoom; responsive and keyboard checks pass. This does not claim actual GPS permission/hardware or screen-reader speech testing. Details: docs/BROWSER_VALIDATION.md and docs/QUALITY_VALIDATION.md.

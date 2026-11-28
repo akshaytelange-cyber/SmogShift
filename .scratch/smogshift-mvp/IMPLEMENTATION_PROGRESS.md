@@ -21,16 +21,16 @@ Updated 28 November 2026. This is the current authoritative checkpoint. Earlier 
 | 06 | Complete with permitted partial-source outcome: real guarded Free CAMS-global forecast normalized/cached. CPCB key is installed but station semantics/terms/quota remain unverified and disabled. Native timing remains unverified, so comparative windows stay disabled. |
 | 07 | Complete: 17 attributed OSM ways, four locality source/map checks, schema/discovery tests and explicit sparse coverage/access/hours/center limitations. Acquisition budget exhausted; no automatic refresh. |
 | 08 | Complete with permitted disabled-routing outcome: bounded request/element/ID fixtures and truthful straight-line/Maps fallback. No hosted Matrix transport or live route estimate enabled. Key/account endpoint/reset/units remain unverified. |
-| 09 | Functional UI and controlled browser regressions pass; needs-info for confirmed 200% zoom and real-device/unsupported/out-of-area geolocation coverage unavailable in IAB. Remains partial, with acceptance boxes open. |
-| 10 | Functional Home UI, all five activities, optional context, guarded regional forecast and counted Gemini path implemented. Fixture/browser tests pass; actual material-context live evidence and complete keyboard/zoom/device review remain outstanding. |
-| 11 | Functional Outdoor form, deterministic shortlist, precautions, source details, regional context and Maps fallback implemented. Browser/Worker tests pass; actual material-preference live explanation and complete accessibility/09 evidence remain outstanding. |
-| 12 | Blocked by complete feature journeys. Existing static/security/source/browser checks are recorded, not a competition-ready claim. |
+| 09 | Complete locally: shared location, controlled supported/unsupported/outside/denial/manual paths, prior-area disclosure, reset/history and confirmed native 200% browser zoom. No actual GPS/screen-reader speech claim. |
+| 10 | Functional/context-sensitive controlled tests and one actual Home AI response pass. Concrete live environmental influence/comparison and remaining acceptance remain open. |
+| 11 | Functional Outdoor flow and controlled activity-sensitive tests pass. Actual live attempt returned guidance/unavailable; accepted live preference/option explanation remains open. |
+| 12 | Non-live functional/visual work authorised and implemented; 39 tests and confirmed zoom. Ledger records open live A11 and remaining accessibility/release checks; incomplete. |
 | 13 | Blocked by 12 and explicit Cloudflare resource/deployment/publication approval. No cloud resource created. |
 | 14 | Blocked by 13 and explicit external publication/submission approval. |
 
 ## Verification evidence
 
-- 35/35 automated tests pass. Build (including strict typecheck), lint and whitespace checks pass. No test skipped or weakened.
+- 39/39 automated tests pass. Build (including strict typecheck), lint and whitespace checks pass. No test skipped or weakened.
 - Nine security tests exercise actual local D1: concurrent ceilings, multi-unit rollback, UTC midnight, rolling/IP limits across midnight, deduplication, reset, expiry/tampering, storage errors, real runtime disposal/restart, lost commit acknowledgement and kill-switch activation between reservation and dispatch.
 - One guarded live forecast check succeeded at 17:32 IST in the validation harness; actual browser/workerd check succeeded at 17:39 IST after the redirect fix. Public normalized source evidence is committed. Live Gemini accounting and structured responses are recorded below; CPCB and HeiGIT live capabilities remain unverified.
 - Browser validation covers permission denial/manual recovery, explicit loading, prior-selection/race labels, stale/limited states, preserved navigation/history, reset, mobile layout and source/time disclosure. Synthetic fixture run recorded exactly two explicit successful dispatches; limited/selection/navigation/reset dispatched none. A rebuilt final check confirmed the aged-evidence warning.
@@ -136,3 +136,19 @@ Actual local workerd follow-up: 14/14 Home/Outdoor/Community submissions returne
 Consumer UI now has branded activity chips, shared Companion feature heading/artwork, form/result hierarchy, AI-versus-guidance labels, visible environmental availability, concise actions/costs, expandable source detail and a protected advisory editor. Home equipment choices are activity-specific and optional, preserving each activity’s selection independently. Shared request handling distinguishes session, browser security, input, quota, service and connection failures without showing backend details. The earlier advice failure was reproduced with old/mismatched local signing cookies; a fresh loopback hostname succeeded without weakening validation. No automatic session/counter reset was added.
 
 Impeccable critique/audit/layout/clarify/adapt/polish text guidance was reviewed inline under the owner's text-only restriction; no native context/detector engine, hooks, downloads or formal dual-agent critique ran. Desktop and 320 px browser views inspected; Community selected-action rendering and current-text clipboard passed. Full responsive/zoom recheck and real live examples follow. Normal dispatch stays off.
+
+
+## Quality and live evidence checkpoint
+
+The controlled integration, consumer simplification and Companion refinement pass is recorded in docs/FUNCTIONAL_AI_VALIDATION.md and docs/QUALITY_VALIDATION.md. Ticket 09 is complete locally after confirmed 200% native browser zoom and supported/unsupported/outside location fixtures, including zero upstream calls on location suggestion. Actual screen-reader speech/device hardware was not exercised. All current advice results carry server preparation timestamps; input changes keep that time. Copy status is adjacent to the advisory and edits survive network/quota failure.
+
+Actual Home live inference at 20:32 IST succeeded using real cached regional context and existing outdoor-vented exhaust: counted/reserved/actual input636; output111, thinking0, total747, reserved output/thinking2048. Saved Home explanation is equipment-aware but its environmental wording is general; stronger material environmental comparison remains unverified. Outdoor live attempt did not yield accepted AI output (unavailable); its failure cause is not inferred. Existing Community qualitative gaps remain. Nine session requests are charged today/rolling day, including failed attempts. No complete request pair fits the remaining allowance. Read-only preflight now defers without upstream dispatch and does not replace the gateway. Same live session/ledger retained; no quota increase, reset or rotation.
+
+39/39 tests, build/typecheck/lint pass. Source/size/privacy audit follows before this checkpoint commit. All local test servers are stopped; normal dispatch and isolated validation switch remain off. No billing, paid fallback, unreviewed engine, hooks, public deployment, push or external publication.
+
+
+## Current stop gate and verified local checkpoint
+
+Privacy/size audit passed: no current configured secret matches in tracked files, reachable history or built browser artifacts; no server configuration/provider host in browser bundles; private config remains ignored. Tracked working files approximately 0.76 MB and reachable Git blob total approximately 3.74 MB at scan time. Exact-match scope and non-secret evidence are recorded in evidence/privacy-audit.json. Read-only live quota audit confirms hour4/rolling-day9 requests with isolated switch false, counters unchanged (evidence/live-quota-checkpoint.json). No two-request inference pair fits; no blocked provider retry was attempted.
+
+All available local functional/refinement checks in this pass are recorded. Ticket 09 complete locally. Tickets 05/10/11/12 remain incomplete for the documented live qualitative/material-context gates; actual screen-reader speech remains unverified. No unfinished validation is called successful. Resume only when the existing persistent quota/session legitimately permits the remaining live cases; never rotate/reset validation state or increase limits to finish sooner. Tests 39/39, build/typecheck/lint and whitespace checks pass. Both local test servers and the owned native zoom window are closed; previous zoom restored.

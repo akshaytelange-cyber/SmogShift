@@ -49,3 +49,6 @@ Created as a reviewable draft. Implementation has not started. Blocking edges ar
 
 Functional checkpoint: all five unselected activities, required area, optional future Mumbai interval/travel/radius, server-deterministic three-first/five-max mapped shortlist, precautions, truthful window/routing limitations, source details and Maps handoff implemented. Browser five-activity, no-result and local expansion checks pass in isolated synthetic fixture. Live material preference explanation and full browser/accessibility acceptance remain incomplete; Ticket 09 confirmed zoom evidence is also still outstanding. No release completion claimed.
 
+
+
+28 November continuation: Branded minimal form and results refined; selected area/default preferences reused. Context-sensitive activity fixtures pass and server facts/ranks remain fixed. Actual 20:32 IST live attempt returned guidance with aiStatus=unavailable; no live GenAI success claimed. Retry only with legitimate persistent pair headroom.

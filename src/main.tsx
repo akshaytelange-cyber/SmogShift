@@ -88,7 +88,7 @@ function App() {
     <header>
       <a href="/" className="wordmark" aria-label="SmogShift home" onClick={event => navigate(event, '/')}>smog<span>shift</span></a>
       <label className="location"><span>Location</span>
-        <select value={locality} onChange={event => {locationSequence.current++;chooseLocality(event.target.value);setLocationMessage('Area changed. Check local air when you are ready.');}}>
+        <select value={locality} onChange={event => {locationSequence.current++;chooseLocality(event.target.value);setLocationMessage('Area updated. It will be used when you request advice or a plan.');}}>
           <option value="">Choose Mumbai area</option>
           {localities.map(item=><option value={item.id} key={item.id}>{item.name}</option>)}
         </select>

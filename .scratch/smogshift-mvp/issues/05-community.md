@@ -61,3 +61,6 @@ Added all four unselected scenarios, LF/Unicode character counter, optional role
 Browser continuation: exact 499/500/501 supplementary-Unicode counters, draft/navigation persistence, accepted/declined replacement, pending-generation edits, actual current-text clipboard readback, simulated clipboard-denial selection and fixture quota fallback pass. See docs/BROWSER_VALIDATION.md. Live four-scenario requirement still incomplete; no fixture substitutes for live evidence.
 
 Live review found waste-burning advisory was warning-only, despite passing schema/accounting. Marked evidence review failed and corrected the Community consumer prompt (shared Ticket 03 adapter unchanged). Must revalidate this scenario after real quota expiry; do not count it as a complete live acceptance pass.
+
+
+28 November continuation: Refined consumer UI now applies AI-selected reviewed IDs, preserves optional role as unknown, records preparation time and keeps copy feedback beside the editor. Updated browser copy denial/quota/pending-draft cases pass. Full live qualitative matrix remains outstanding.
