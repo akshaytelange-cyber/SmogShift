@@ -4,7 +4,7 @@ Mumbai air-quality decision support using the approved Companion design.
 
 ## Local development
 
-Use Node 26 and npm. Run `npm ci --ignore-scripts`, `node scripts/init-local.mjs`, `npm run build` and `npm run db:migrate`. The initializer creates a private random signing secret without printing it and preserves any existing `.dev.vars`. Start `npm run dev:worker` and open http://localhost:8787 for built assets and API. For UI hot reload, also start `npm run dev` and use its printed Vite address. All external APIs are disabled initially. Restart Wrangler after changing `.dev.vars`; its bindings may not reload automatically.
+Use Node 26 and npm. Run `npm ci --ignore-scripts`, `node scripts/init-local.mjs`, `npm run build` and `npm run db:migrate`. The initializer creates a private random signing secret without printing it and preserves any existing `.dev.vars`. Start `npm run dev:worker` and open `http://localhost:8787` for built assets and API. For UI hot reload, also start `npm run dev` and use its printed Vite address. All external APIs are disabled initially. Restart Wrangler after changing `.dev.vars`; its bindings may not reload automatically.
 
 Run npm run typecheck, npm run lint and npm test for validation. Local D1 uses Wrangler/Miniflare and persists under ignored .wrangler state. The configured database ID is a local placeholder. It does not identify a cloud database.
 

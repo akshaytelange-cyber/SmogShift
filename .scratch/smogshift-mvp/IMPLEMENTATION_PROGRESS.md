@@ -1,89 +1,68 @@
 # Implementation progress
 
-Updated 28 November 2026. Owner approved the 14-ticket backlog and autonomous local implementation. Public deployment, repository publication and competition submission still require explicit approval.
+Updated 28 November 2026. This is the current authoritative checkpoint. Earlier blocked-runtime notes and chronological validation history are preserved in [IMPLEMENTATION_HISTORY.md](IMPLEMENTATION_HISTORY.md). Owner approved autonomous local implementation; public deployment, repository publication and submission remain unauthorised.
 
-## Current checkpoint
+## Executor and network checks
 
-- Tickets 01–14 changed from needs-triage to ready-for-agent.
-- Ticket 01 foundation implemented locally but incomplete: Windows Application Control blocks the official `workerd.exe`, including an explicitly permitted launch. Do not repeat blocked launches or bypass policy. Actual D1 and browser-to-Worker smoke validation remains required. Ticket 02 depends on this foundation proof.
-- Approved test seams are browser journeys and same-origin Worker HTTP behavior, with external providers stubbed only in automated tests. D1 concurrency uses the local Workers runtime where available.
-- Node 26.13.1/npm 11.20.0. Required packages installed with lifecycle scripts disabled. Vite 8 native module was blocked by Windows; Vite 7.3.8 uses official Rollup WASM instead. Build, strict typecheck and lint pass. Installation audit reports zero known vulnerabilities after aligning Miniflare with Wrangler.
-- Repository initially had no commits or Git author configuration. Use per-command local commit identity Codex <codex@local> without altering global settings.
+- Official Cloudflare runtime executes in the current Codex Windows executor: workerd 2026-11-27. Smart App Control blocker resolved by owner; no policy bypass performed.
+- Local D1 migrations 0001–0003 succeed. Real Worker HTTP, browser-to-D1 and local D1 concurrency/restart validation pass.
+- Previous DNS restriction was not reproduced: npm registry, bounded PowerShell Overpass acquisition, Node forecast request and actual workerd forecast request succeeded. An initial Overpass status probe timed out; this was not proof of a continuing general network block.
+- One workerd compatibility defect was found: redirect:error is unsupported. Manual redirects plus non-success rejection fixed it without following redirects or changing security controls. Failed attempts remain charged.
 
-## Completed tickets
+## Ticket state and dependency frontier
 
-- 04: reviewed environmental guidance, source/action traceability, conditional Community advisory templates, deterministic regional forecast comparison and ranking policy draft. Seven policy tests pass; no numerical health thresholds or provider capabilities claimed. Independent Standards/Spec reviews have no outstanding findings after fixes.
-
-## Validation and commits
-
-- Planning baseline: `01af8a5`.
-- Reviewed Ticket 04 commit: `7ec8298` (environmental guidance and forecast policy).
-- Foundation checkpoint: `b2e28e5` (Companion foundation; D1 smoke explicitly blocked, ticket incomplete).
-- Foundation missing-binding failure test passes; real local D1 test fails because the runtime cannot launch. No tests skipped or claims of D1 success. Static build/typecheck/lint pass.
-- Full-access UI change reported by owner; current executor still shows sandboxed npm DNS failure. A full-access setting cannot override Windows Application Control.
-- Current independent work: Ticket 04 source-backed policy catalog and deterministic rules. Public policy contract tests exercise guidance/forecast decisions with fixture data only; Worker/D1 integration still requires the runtime gate.
-- Ticket 04 complete; destination validation 07 partial and blocked. All eleven policy/discovery tests pass; strict typecheck, lint and build pass. The full suite remains failing at the unchanged D1 runtime smoke; no test is disabled or weakened. Browser inspection of localhost was denied by the browser origin approval gate; no alternate browser workaround attempted. Mobile/desktop inspection remains outstanding for 01. Local Vite preview was stopped cleanly after the denied inspection.
-- Ticket 07 has four passing discovery fixture tests, including explicit activity suitability (a walking-only park cannot become a jogging destination), restricted/closed/activity/radius filtering, known versus unknown hours, duplicate IDs, stable ties, five-result cap, invalid coordinates/search and no-result behavior. Independent Standards and Spec reviews have no outstanding findings after fixes. No real dataset was acquired: sandbox DNS failed, one scoped escalation request was aborted, and no further acquisition was attempted. `docs/DESTINATION_VALIDATION.md` preserves source policy/license findings and exact pending checks. Fixture-only logic cannot complete 07.
-- Partial 07 is saved as the local checkpoint commit titled `Checkpoint offline destination discovery; source acquisition blocked (07)`; consult `git log` for its ID.
-
-## Execution dependency checkpoint
-
-| Ticket | Current implementation state |
+| Ticket | State and next gate |
 | --- | --- |
-| 01 | Partial static foundation; blocked on OS runtime permission and local browser inspection. |
-| 02 | Blocked by actual 01 runtime/D1 proof; no live dispatch controls claimed. |
-| 03 | Blocked by 02; dedicated ignored Gemini credentials/model validation required later. |
-| 04 | Complete, reviewed, committed. |
-| 05 | Blocked by 03; first live GenAI vertical slice remains Community. |
-| 06 | Blocked by 02; secure CPCB configuration and live data semantics required later. |
-| 07 | Partial fixture-verified discovery; real acquisition/coverage blocked by denied network access. |
-| 08 | Blocked by 02 and 07; secure HeiGIT configuration/endpoint accounting required later. |
-| 09 | Blocked by 01 and 06. |
-| 10 | Blocked by 03 and 06 (04 complete). |
-| 11 | Blocked by 03, 06, 07, 08 and 09 (04 complete). |
-| 12 | Blocked by complete live feature journeys. |
-| 13 | Blocked by 12 and explicit cloud/deployment approval; no resource created. |
-| 14 | Blocked by 13 and publication/submission approval. |
+| 01 | Complete: documented fresh local setup, official runtime, migration, Worker/D1 and desktop/tablet/320 px shell smoke. |
+| 02 | Complete locally: signed sessions, exact-origin writes, bounded bodies, atomic all-or-none persistent usage events, shared pools, windows, deduplication, IP throttle, expiry/reset and persisted kill switch. Production D1 confirmation remains 13. |
+| 03 | Partial, needs-info: disabled shared structured adapter and adversarial fixtures implemented. No reusable private Gemini key installed; exact full-request input/output/thinking bounds and live inference remain unverified. |
+| 04 | Complete from prior checkpoint; no approved guidance/architecture decision reopened. |
+| 05 | Blocked by live 03; Community remains the first complete live GenAI journey to implement. |
+| 06 | Complete with permitted partial-source outcome: real guarded Free CAMS-global forecast normalized/cached. CPCB station capability disabled for missing key and unverified units/terms/quota. Native timing alignment unverified, so comparative windows stay disabled. |
+| 07 | Complete: 17 attributed OSM ways, four locality source/map checks, schema/discovery tests and explicit sparse coverage/access/hours/center limitations. Acquisition budget exhausted; no automatic refresh. |
+| 08 | Complete with permitted disabled-routing outcome: bounded request/element/ID fixtures and truthful straight-line/Maps fallback. No hosted Matrix transport or live route estimate enabled. Key/account endpoint/reset/units remain unverified. |
+| 09 | Functional UI and controlled browser regressions pass; needs-info for confirmed 200% zoom and real-device/unsupported/out-of-area geolocation coverage unavailable in IAB. Remains partial, with acceptance boxes open. |
+| 10 | Blocked by live 03; 04/06 ready with documented data limits. |
+| 11 | Blocked by 03 and complete 09; 04/06/07/08 ready under recorded capability limits. |
+| 12 | Blocked by complete feature journeys. Existing static/security/source/browser checks are recorded, not a competition-ready claim. |
+| 13 | Blocked by 12 and explicit Cloudflare resource/deployment/publication approval. No cloud resource created. |
+| 14 | Blocked by 13 and explicit external publication/submission approval. |
 
-## Human and release dependencies
+## Verification evidence
 
-- Existing Gemini, CPCB and HeiGIT credentials must be entered through local ignored configuration or Cloudflare secrets. Do not paste keys into this progress file or chat. No credential search outside this project.
-- Cloudflare account login, Free D1 creation/binding and public deployment require owner action/approval. Local development should proceed independently.
-- Model identifier, live structured output, Mumbai station data, forecast terms/output, OSM destinations, Matrix renewal/accounting and safety guidance remain unverified.
-- Public GitHub publication and final external submission remain unauthorised.
+- 27/27 automated tests pass. Build (including strict typecheck), lint and whitespace checks pass. No test skipped or weakened.
+- Eight security tests exercise actual local D1: concurrent ceilings, multi-unit rollback, UTC midnight, rolling/IP limits across midnight, deduplication, reset, expiry/tampering, storage errors, real runtime disposal/restart, lost commit acknowledgement and kill-switch activation between reservation and dispatch.
+- One guarded live forecast check succeeded at 17:32 IST in the validation harness; actual browser/workerd check succeeded at 17:39 IST after the redirect fix. Public normalized source evidence is committed. No live Gemini, CPCB or HeiGIT success is claimed.
+- Browser validation covers permission denial/manual recovery, explicit loading, prior-selection/race labels, stale/limited states, preserved navigation/history, reset, mobile layout and source/time disclosure. Synthetic fixture run recorded exactly two explicit successful dispatches; limited/selection/navigation/reset dispatched none. A rebuilt final check confirmed the aged-evidence warning.
+- Current tracked working files total about 0.56 MB before this final handoff document, below the 10 MB budget. Private .dev.vars is ignored/untracked. Signing secret absent from tracked files and client bundles; server-only Gemini host absent from browser JS. No request bodies, model output or raw IPs are logged or persisted in quota storage.
 
-## Next work
+## Checkpoint commits
 
-Finish independent guidance 04 and destination validation 07 while the runtime is blocked. Resume foundation 01 and then quota/security 02 only when actual local D1 validation is available. Owner needs an environment where the official Cloudflare runtime is permitted; do not disable Windows security policy on their behalf.
+- 2d2d05e — validated foundation 01.
+- 61a0f3a — persistent quota/session security 02.
+- a06eb25 — attributed real destination subset 07.
+- 7e21db5 — guarded forecast and disabled station outcome 06.
+- 5bee815 — functional Home/location 09 checkpoint.
+- e7e99f6 — disabled Matrix/local fallback outcome 08.
+- 322577e — disabled Gemini structured adapter 03 checkpoint.
+- 49f9048 — controlled browser/freshness hardening 09 checkpoint.
 
-Checkpoint stop: 04 is complete; 01 and 07 are incomplete with genuine environment/access blockers. No other ticket is unblocked in the approved dependency graph. Resume 01 first after the runtime/local-preview gates are available; acquire source-backed places for 07 only under explicitly permitted, conservatively budgeted network access. Keys, model validation, live inference for all three features and all deployment/submission gates remain outstanding. No cloud resources, public deployment, billing or paid provider were enabled.
+## Safe next steps and owner dependencies
 
-## Resumed executor checkpoint — 28 November 2026
+1. Owner must rotate the credential shared in chat and enter a replacement directly into ignored .dev.vars; never repeat it in chat/tickets. The shared value was not copied or used. Keep EXTERNAL_API_ENABLED=false. No credential search outside this project occurred.
+2. Resume 03 with proven full-input/output/thinking reservations, provider-aligned reset rules and one guarded Free structured live inference. Do not infer a numeric token bound from characters/4 or from minimal thinking. Then implement 05, followed by 10/11 in the approved graph.
+3. CPCB key/semantic validation and HeiGIT account-only endpoint/reset/unit details can restore optional disabled capabilities; no false observation/route claims while absent.
+4. Complete 09's outstanding zoom/device evidence in a capable browser/device; current IAB exposes viewport/visibility only. A native Chrome follow-up reached confirmed 125%, then stopped when user activity returned to another tab; do not interrupt that work. See docs/BROWSER_VALIDATION.md for reproduced controlled tests and limits.
+5. Continue 12–14 only after their dependencies and external-action approvals. All three live GenAI examples and deployed release evidence remain required.
 
-This section supersedes earlier environment blockers: workerd 2026-11-27 executes, local D1 migrations succeed and all 13 tests pass. Built Worker serves assets and health; actual browser database check succeeds. Ticket 01 is complete following desktop/tablet/320 px inspection and a header-overflow fix. Ticket 02 is now unblocked. npm registry network succeeds; Overpass status timed out after 15 seconds, so destination acquisition access remains unproven. No private provider configuration files exist in this project. No native design engine, live billable provider, cloud resource or public deployment executed.
+Both local dispatch gates are restored off. Validation servers are stopped. No billing, purchased credits, new subscription, paid fallback, public deploy, GitHub push or external submission occurred. No unreviewed native design engine executed; untracked .agents/ and .claude/ files were left untouched.
 
-## Persistent security checkpoint
+## Reproduction and handoff references
 
-Ticket 02 complete locally: eight actual-D1 Worker HTTP security tests; total 21/21 passing, strict build/typecheck/lint and migration pass. See docs/QUOTA_SECURITY.md. All production providers remain unregistered/disabled. Ignored .dev.vars now contains a generated local signing secret and empty provider placeholders (no values logged). Tickets 03 and 06 unblocked for adapter/validation work; missing Gemini/CPCB keys are genuine live-evidence dependencies. Ticket 07 acquisition succeeded on its final budgeted attempt: HTTP 200, 41,257 bytes, 160 capped elements, source base time 2026-11-28T11:43:51Z. Curation, truncation disclosure, source/map checks and coverage remain pending.
-
-## Destination checkpoint
-
-Ticket 07 complete: 17 attributed real OSM ways, checked maps/source pages in four representative localities, explicit coordinate/access/hours uncertainty and sparse activity coverage. Full small adapted dataset plus notices is served from public/data; offline script reproduces it from sanitized evidence. Final acquisition budget exhausted. Five place tests pass. Ticket 08 now unblocked but live HeiGIT credentials/account-only reset and charging details remain absent. See docs/DESTINATION_VALIDATION.md for exact evidence and sample coverage.
-
-## Environmental checkpoint
-
-Ticket 06 complete under permitted capability-disabled observation outcome: real guarded Free Open-Meteo Mumbai forecast verified, normalized and cached. Source evidence committed; 24/24 tests, build/typecheck/lint and migration pass. CPCB needs existing local key and verified station units/terms. Native timing alignment remains unverified and planning windows stay disabled. Ticket 09 is unblocked. Ticket 03 remains needs-info for absent Gemini key and verified token accounting, so 05/10/11 remain dependency-blocked. No live paid provider or public deployment.
-
-## Home interaction checkpoint
-
-Ticket 09 functional local UI checkpoint: explicit signed air checks, prior-context evidence, seven-day locality preference, optional geolocation/manual fallback, reset and in-tab navigation retention. Actual browser source response succeeds after fixing workerd-incompatible redirect:error (now manual, no redirect following). Desktop/320 px, source/timestamp disclosure, keyboard selection, location-switch completion, reset and browser back verified. Remaining controlled browser permission/zoom/stale/limited checks mean 09 is not yet marked complete. Both local external dispatch gates restored off and server stopped. No live AI/station/route call.
-
-## Routing checkpoint
-
-Ticket 08 complete under permitted disabled-routing outcome: source-backed route fallback, bounded ID/mode/origin validation and actual-D1 request/element fixture enforcement. No live HeiGIT transport is installed; account endpoint/auth/reset/units and existing key are missing. Optional route-time capability stays unavailable. Maps link has no app-origin coordinate. docs/ROUTING_VALIDATION.md records evidence and future enablement conditions.
-
-## Disabled model adapter checkpoint
-
-Ticket 03 now has a shared server-only structured adapter and actual-D1 Worker fixtures for all three content schema variants, Unicode limits, invalid IDs, unsafe/numerical/markup output, refusals/truncation, malformed/oversized transport, timeout and excess reported usage. No production registration or real token-accounting proof. A credential supplied in chat was not copied or used; owner was asked to rotate it and enter a replacement directly in ignored configuration. No secret value is recorded here.
-
-Full suite: 27/27 passing, build/typecheck/lint and whitespace checks pass. A source-grid mismatch regression failed before adding conservative 80 km rejection from the checked anchor, then passed. Browser fixtures now verify policy-denied geolocation/manual recovery, stale/limited states, retained inputs, source context and reset. Exactly two deliberate synthetic dispatches in the main regression run; no incidental dispatch on selection/navigation/reset/limits. A final rebuilt UI check verified the aged-evidence warning at 320 px. Confirmed 200% zoom/real-device coverage remains unavailable in current browser controls, so 09 remains partial.
+- README.md: fresh local setup, private initializer and dev commands.
+- docs/QUOTA_SECURITY.md: financial/security semantics and kill switch.
+- docs/ENVIRONMENT_VALIDATION.md and evidence/forecast-validation.json: actual regional source validation and station limitations.
+- docs/DESTINATION_VALIDATION.md and public/data/: ODbL provenance, coverage and complete small derived dataset.
+- docs/ROUTING_VALIDATION.md: disabled hosted routing and fixture-only Matrix contract.
+- docs/GEMINI_VALIDATION.md: official model/pricing findings, disabled adapter and outstanding live accounting.
+- docs/BROWSER_VALIDATION.md: actual browser outcomes, isolated synthetic fixture and remaining verification gaps.

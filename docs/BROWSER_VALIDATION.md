@@ -30,3 +30,7 @@ For deliberate reproduction, set a fixture mode using POST `/__fixture` with sam
 Inspected desktop, 768 px tablet and 320 px mobile. The original header overflow at 320 px was fixed with wrapping/shrinkable controls, then rechecked without horizontal scrolling. Expanded live source text and timestamps fit at 320 px. Keyboard selection and Tab access to location tools work; primary controls have visible focus. Buttons and locality control target at least 44 px. Calculated specified palette contrast: navy/white 15.69:1, muted/white 6.21:1, secondary/sky 8.27:1, white/tangerine 4.88:1.
 
 **Outstanding:** IAB advertises viewport/visibility controls only. Keyboard zoom shortcuts did not establish a verifiable 200% state, so 200% text zoom is not claimed. Actual device touch/browser behavior, unsupported-geolocation engines and out-of-area device coordinates remain untested. Ticket 09 stays partial for these required validation gaps; full cross-journey accessibility/release validation remains Ticket 12. No precise device location or permission grant was used.
+
+## Native Chrome follow-up
+
+A separate task tab was opened in existing native Chrome for the zoom check. Chrome reported 110% then 125%. User activity switched back to their other work before 200%; native interaction stopped immediately after observing the change, and the existing page remained at its prior 90% zoom. No existing tab content was changed. The task tab may remain open at its last test zoom. The fixture server was stopped. This follow-up does not close the confirmed-200% validation gap.
