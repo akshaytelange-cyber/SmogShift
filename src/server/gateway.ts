@@ -10,6 +10,7 @@ export interface Provider {
   validate(input: unknown): unknown;
   units(input: unknown): Record<string,number>;
   dispatch(input: unknown, signal: AbortSignal): Promise<unknown>;
+  cache?: {key(input:unknown):string;freshMs:number;validate(value:unknown):unknown;stale(value:unknown):unknown};
 }
 type Charge = {scope:string;unit:string;amount:number};
 type Rule = Charge & {start:number;cap:number};
@@ -25,11 +26,25 @@ function windowStart(period: Period, now: number) {
 export async function dispatchGuarded(env: Env, provider: Provider, context: {
   sessionId:string; action:string; submissionId:string; ip:string; input:unknown; now:number;
 }) {
-  if (!env.DB || env.EXTERNAL_API_ENABLED !== 'true' || !env.SESSION_SECRET) return {status:503,outcome:'unavailable'};
+  if (!env.DB || !env.SESSION_SECRET) return {status:503,outcome:'unavailable'};
   let input:unknown;
   let units:Record<string,number>;
   try { input = provider.validate(context.input); units = provider.units(input); }
   catch { return {status:400,outcome:'invalid_input'}; }
+  let cached:unknown;
+  const cacheKey=provider.cache?`${provider.pool}:${provider.cache.key(input)}`:null;
+  if(provider.cache && cacheKey) {
+    try {
+      const row=await env.DB.prepare('SELECT created_at,payload FROM source_cache WHERE key=? AND expires_at>?')
+        .bind(cacheKey,context.now).first<{created_at:number;payload:string}>();
+      if(row && row.created_at<=context.now) {
+        cached=provider.cache.validate(JSON.parse(row.payload));
+        if(context.now-row.created_at<=provider.cache.freshMs) return {status:200,outcome:'complete',result:cached};
+      }
+    } catch { return {status:503,outcome:'unavailable'}; }
+  }
+  const unavailable=()=>cached && provider.cache ? {status:200,outcome:'partial',result:provider.cache.stale(cached)} : {status:503,outcome:'unavailable'};
+  if(env.EXTERNAL_API_ENABLED!=='true') return unavailable();
   if (Object.keys(units).sort().join(',') !== Object.keys(provider.budgets).sort().join(',')) return {status:503,outcome:'unavailable'};
   if (units.requests !== 1 || !/^[a-z0-9-]{1,40}$/.test(provider.pool)) return {status:503,outcome:'unavailable'};
   const charges:Charge[] = [];
@@ -78,20 +93,23 @@ export async function dispatchGuarded(env: Env, provider: Provider, context: {
         .bind(context.sessionId,context.action,context.submissionId).first();
       if (duplicate) return {status:409,outcome:'duplicate'};
       const enabled = await env.DB.prepare("SELECT value FROM app_settings WHERE key='external_api_enabled'").first<string>('value');
-      return enabled === 'true' ? {status:429,outcome:'limited'} : {status:503,outcome:'unavailable'};
+      return enabled === 'true' ? (cached && provider.cache ? {status:200,outcome:'partial',result:provider.cache.stale(cached)} : {status:429,outcome:'limited'}) : unavailable();
     }
     const enabled = await env.DB.prepare("SELECT value FROM app_settings WHERE key='external_api_enabled'").first<string>('value');
-    if (enabled !== 'true' || env.EXTERNAL_API_ENABLED !== 'true') return {status:503,outcome:'unavailable'};
+    if (enabled !== 'true' || env.EXTERNAL_API_ENABLED !== 'true') return unavailable();
     // Never refund timeouts, ambiguous commits, or failed attempts. Never retry.
     const resultBody = await provider.dispatch(input,AbortSignal.timeout(12_000));
+    if(cacheKey) await env.DB.prepare('INSERT INTO source_cache(key,created_at,expires_at,payload) VALUES(?,?,?,?) ON CONFLICT(key) DO UPDATE SET created_at=excluded.created_at,expires_at=excluded.expires_at,payload=excluded.payload')
+      .bind(cacheKey,context.now,context.now+86_400_000,JSON.stringify(resultBody)).run();
     return {status:200,outcome:'complete',result:resultBody};
-  } catch { return {status:503,outcome:'unavailable'}; }
+  } catch { return unavailable(); }
 }
 
 export async function cleanupReservations(env: Env, now: number) {
   if (!env.DB) throw new Error('Quota store unavailable');
   await env.DB.batch([
     env.DB.prepare('UPDATE reservations SET ip_bucket=NULL WHERE ip_bucket IS NOT NULL AND created_at<=?').bind(now-60_000),
-    env.DB.prepare('DELETE FROM reservations WHERE expires_at<=?').bind(now)
+    env.DB.prepare('DELETE FROM reservations WHERE expires_at<=?').bind(now),
+    env.DB.prepare('DELETE FROM source_cache WHERE expires_at<=?').bind(now)
   ]);
 }

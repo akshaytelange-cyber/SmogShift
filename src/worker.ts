@@ -1,6 +1,7 @@
 import type { Env } from './env.ts';
 import { session, sameOrigin } from './server/session.ts';
 import { cleanupReservations, dispatchGuarded, type Provider } from './server/gateway.ts';
+import { createForecastProvider } from './server/environment.ts';
 
 function json(body: unknown, status = 200): Response {
   return Response.json(body, {
@@ -30,7 +31,7 @@ export function createWorker(options: {providers?:Record<string,Provider>; now?:
       return response;
     }
     const action = path.slice('/api/'.length);
-    const provider = path.startsWith('/api/') ? options.providers?.[action] : undefined;
+    const provider = path.startsWith('/api/') ? (options.providers?.[action] ?? (action==='air' ? createForecastProvider({now:options.now}) : undefined)) : undefined;
     if (provider) {
       if (request.method !== 'POST') return json({outcome:'method_not_allowed'},405);
       if (!sameOrigin(request)) return json({outcome:'forbidden'},403);
@@ -63,9 +64,9 @@ export function createWorker(options: {providers?:Record<string,Provider>; now?:
     if (path === '/api/health') {
       if (!env.DB) return json({ database: 'unavailable', externalApis: 'disabled' }, 503);
       try {
-        await env.DB.prepare('SELECT value FROM app_settings WHERE key = ?')
+        const enabled = await env.DB.prepare('SELECT value FROM app_settings WHERE key = ?')
           .bind('external_api_enabled').first<string>('value');
-        return json({ database: 'ready', externalApis: 'disabled' });
+        return json({ database: 'ready', externalApis: env.EXTERNAL_API_ENABLED==='true' && enabled==='true' ? 'enabled' : 'disabled' });
       } catch {
         return json({ database: 'unavailable', externalApis: 'disabled' }, 503);
       }

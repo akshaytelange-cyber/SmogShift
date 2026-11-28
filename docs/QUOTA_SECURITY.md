@@ -1,6 +1,6 @@
 # Persistent request security
 
-Validated locally on 28 November 2026. Production provider registry is empty: no external request can be made by the current build, even if an environment flag is changed. Provider installation requires completed validation tickets and server-owned unit accounting. Test providers exist only in automated tests.
+Validated locally on 28 November 2026. The validated keyless Open-Meteo adapter is installed behind both disabled dispatch gates. Gemini, CPCB and Matrix remain unregistered. Provider installation requires completed validation tickets and server-owned unit accounting. Test providers exist only in automated tests.
 
 POST `/api/session` creates an opaque HMAC-SHA256 signed cookie, expiring after 24 hours, with Secure, HttpOnly, SameSite=Strict and host-only Path=/. POST `/api/reset` retains the existing signed identity and expiry so resetting device preferences cannot reset budgets. Browser reset must clear its own preferences/drafts. Missing or tampered submit cookies are rejected. Writes require an exact Origin match and reject cross-site fetch metadata. Use localhost during development; deployed sessions require HTTPS.
 

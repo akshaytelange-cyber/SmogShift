@@ -1,0 +1,139 @@
+{
+  "checkedAt": "2026-11-28T12:02:10.501Z",
+  "httpStatus": 200,
+  "status": 200,
+  "outcome": "complete",
+  "result": {
+    "locality": "bandra-west",
+    "generatedAt": "2026-11-28T12:02:10.463Z",
+    "observation": {
+      "status": "unavailable",
+      "reason": "CPCB station validation requires a configured key and verified units/terms. No station measurement or aggregate AQI is supplied."
+    },
+    "forecast": {
+      "status": "available",
+      "kind": "regional-model",
+      "model": "CAMS global atmospheric composition",
+      "source": "Open-Meteo / Copernicus CAMS",
+      "sourceUrl": "https://open-meteo.com/en/docs/air-quality-api",
+      "attributionUrl": "https://ads.atmosphere.copernicus.eu/",
+      "retrievedAt": "2026-11-28T12:02:10.463Z",
+      "validFrom": "2026-11-28T12:00:00.000Z",
+      "validUntil": "2026-11-29T12:00:00.000Z",
+      "metric": "pm2_5",
+      "unit": "µg/m³",
+      "spatialResolutionKm": 45,
+      "nativeIntervalHours": 3,
+      "outputIntervalHours": 1,
+      "temporalMeaning": "Instantaneous modeled concentration; hourly output may be interpolated from three-hour model data.",
+      "planningWindowsAvailable": false,
+      "limitation": "Regional model estimate, not a station observation, indoor measurement or park-specific AQI. Comparative planning is disabled until native timing is verified.",
+      "grid": {
+        "latitude": 19.099998,
+        "longitude": 72.8
+      },
+      "samples": [
+        {
+          "time": "2026-11-28T12:00:00.000Z",
+          "value": 61.7
+        },
+        {
+          "time": "2026-11-28T13:00:00.000Z",
+          "value": 61.5
+        },
+        {
+          "time": "2026-11-28T14:00:00.000Z",
+          "value": 58.4
+        },
+        {
+          "time": "2026-11-28T15:00:00.000Z",
+          "value": 52.3
+        },
+        {
+          "time": "2026-11-28T16:00:00.000Z",
+          "value": 49.6
+        },
+        {
+          "time": "2026-11-28T17:00:00.000Z",
+          "value": 50.1
+        },
+        {
+          "time": "2026-11-28T18:00:00.000Z",
+          "value": 51.5
+        },
+        {
+          "time": "2026-11-28T19:00:00.000Z",
+          "value": 51.8
+        },
+        {
+          "time": "2026-11-28T20:00:00.000Z",
+          "value": 51.5
+        },
+        {
+          "time": "2026-11-28T21:00:00.000Z",
+          "value": 50.6
+        },
+        {
+          "time": "2026-11-28T22:00:00.000Z",
+          "value": 49.8
+        },
+        {
+          "time": "2026-11-28T23:00:00.000Z",
+          "value": 48.5
+        },
+        {
+          "time": "2026-11-29T00:00:00.000Z",
+          "value": 48.8
+        },
+        {
+          "time": "2026-11-29T01:00:00.000Z",
+          "value": 50.6
+        },
+        {
+          "time": "2026-11-29T02:00:00.000Z",
+          "value": 54.4
+        },
+        {
+          "time": "2026-11-29T03:00:00.000Z",
+          "value": 57.3
+        },
+        {
+          "time": "2026-11-29T04:00:00.000Z",
+          "value": 58.9
+        },
+        {
+          "time": "2026-11-29T05:00:00.000Z",
+          "value": 62.6
+        },
+        {
+          "time": "2026-11-29T06:00:00.000Z",
+          "value": 68.5
+        },
+        {
+          "time": "2026-11-29T07:00:00.000Z",
+          "value": 74.5
+        },
+        {
+          "time": "2026-11-29T08:00:00.000Z",
+          "value": 79.6
+        },
+        {
+          "time": "2026-11-29T09:00:00.000Z",
+          "value": 78.2
+        },
+        {
+          "time": "2026-11-29T10:00:00.000Z",
+          "value": 67.1
+        },
+        {
+          "time": "2026-11-29T11:00:00.000Z",
+          "value": 64.7
+        },
+        {
+          "time": "2026-11-29T12:00:00.000Z",
+          "value": 62.6
+        }
+      ]
+    }
+  }
+}

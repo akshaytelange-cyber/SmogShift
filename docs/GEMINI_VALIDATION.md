@@ -1,0 +1,11 @@
+# Gemini checkpoint — 28 November 2026
+
+Ticket 03 is incomplete. No project Gemini credential is installed in ignored `.dev.vars`. No live request, model latency, usage or feature-quality example is claimed. Missing credentials do not establish a Gemini outage and do not justify enabling an alternate AI provider.
+
+Official [model documentation](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite) confirms the exact identifier `gemini-3.5-flash-lite` and structured-output support. The [model's Standard price table](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite) lists Free input and output, including thinking. This corroborates the owner-reported Free project; it does not inspect the current private account.
+
+The [rate-limit documentation](https://ai.google.dev/gemini-api/docs/rate-limits) scopes limits to projects, with input TPM and Pacific-midnight request resets. Proposed UTC budgets alone therefore do not settle provider-aligned enforcement. Before enablement add a rolling 24-hour ceiling or Pacific reset rule no greater than verified account headroom. Keep all models in a single shared pool.
+
+The [token guide](https://ai.google.dev/gemini-api/docs/tokens) describes a counting API and response usage. Its approximate characters/token ratio is **not a proven upper bound**. Do not implement text.length/4 as a financial control. Reserve any counting request too, and verify output/thinking bounds using [thinking configuration](https://ai.google.dev/gemini-api/docs/thinking) and model-specific live evidence. The [REST generation contract](https://ai.google.dev/api/generate-content) and [JSON-schema guide](https://ai.google.dev/gemini-api/docs/structured-output) are available for the server-only adapter.
+
+Next independent implementation is a disabled shared adapter with strict plain-text/schema/action-ID validation through the Worker seam. Live completion still needs a securely supplied existing key, verified token accounting, one quota-reserved request, private latency/usage evidence and the three feature consumers. Search, Maps grounding, caching tools, automatic retries, model substitution and paid services remain prohibited. Keep `EXTERNAL_API_ENABLED=false` while entering the key locally; no key is needed in chat.

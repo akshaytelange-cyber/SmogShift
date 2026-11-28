@@ -69,3 +69,7 @@ Ticket 02 complete locally: eight actual-D1 Worker HTTP security tests; total 21
 ## Destination checkpoint
 
 Ticket 07 complete: 17 attributed real OSM ways, checked maps/source pages in four representative localities, explicit coordinate/access/hours uncertainty and sparse activity coverage. Full small adapted dataset plus notices is served from public/data; offline script reproduces it from sanitized evidence. Final acquisition budget exhausted. Five place tests pass. Ticket 08 now unblocked but live HeiGIT credentials/account-only reset and charging details remain absent. See docs/DESTINATION_VALIDATION.md for exact evidence and sample coverage.
+
+## Environmental checkpoint
+
+Ticket 06 complete under permitted capability-disabled observation outcome: real guarded Free Open-Meteo Mumbai forecast verified, normalized and cached. Source evidence committed; 24/24 tests, build/typecheck/lint and migration pass. CPCB needs existing local key and verified station units/terms. Native timing alignment remains unverified and planning windows stay disabled. Ticket 09 is unblocked. Ticket 03 remains needs-info for absent Gemini key and verified token accounting, so 05/10/11 remain dependency-blocked. No live paid provider or public deployment.

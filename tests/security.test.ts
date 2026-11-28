@@ -10,7 +10,7 @@ import type { Database } from '../src/env.ts';
 async function database(resourcePersistencePath?:string) {
   const runtime = new Miniflare({...convertV4MiniflareOptions({ workers:[{modules:true,script:'export default {fetch(){return new Response("test");}}',compatibilityDate:'2026-11-28',d1Databases:['DB']}] }),resourcePersistencePath});
   const DB = await runtime.getD1Database('DB');
-  for (const file of ['0001-foundation.sql','0002-reservations.sql']) await DB.exec(readFileSync(`migrations/${file}`,'utf8').replaceAll('\n',' '));
+  for (const file of ['0001-foundation.sql','0002-reservations.sql','0003-source-cache.sql']) await DB.exec(readFileSync(`migrations/${file}`,'utf8').replaceAll('\n',' '));
   await DB.prepare("UPDATE app_settings SET value='true' WHERE key='external_api_enabled'").run();
   return {runtime,DB};
 }
