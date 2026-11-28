@@ -2,7 +2,7 @@
 
 Prepared 28 November 2026 at the owner's request to conserve Codex usage. Development stopped; no new implementation task is in progress.
 
-Application checkpoint: e0e3762 (UI changes and initial handover). Parent: 0ff6f1f. Handover documentation checkpoint: repository HEAD (git log -1).
+Latest application checkpoint: fcd0761 (29 November continuation; parent 4f8eff0). Earlier UI handover: e0e3762, parent0ff6f1f. Read the final continuation section first. Handover documentation checkpoint: repository HEAD (git log -1).
 
 ## Start here
 
@@ -57,3 +57,9 @@ Owned Worker session96161 stopped; no8787 listener found. No fixture server star
 
 See IMPLEMENTATION_PROGRESS.md "Claude Code continuation" for commits d758e75..735f40b, the exact live-validation schedule for 29 November (first legitimate pair after 19:31 IST, session cookie expires then and the harness creates its successor), and the owner decisions on deployment and demo quota. Commits use the local placeholder identity Claude Code <claude-code@local>, mirroring Codex's.
 Deployment is prepared but not executed: follow docs/DEPLOYMENT_RUNBOOK.md only with owner approval.
+
+## Codex application continuation — 29 November
+
+Superseding application checkpoint fcd0761 (parent 4f8eff0): Outdoor arrival-clock regression fixed and44/44 full tests/build/typecheck/lint/UI guard pass. Forecast windows now show their IST date. All three current ordinary input/results flows visually reviewed with dispatch off;320px reflow and actual edited clipboard equality pass. Local signer rotated privately; validation cookie retains exactly its ID/expiry and ledger unchanged. No production config/deployment worktree changes.
+
+Live validation genuinely blocked until local ledger headroom returns; exact audit in evidence/resumption-quota-audit.json. Earliest five charge expiries29Nov19:31:49.706–19:31:52.494IST; four more20:32:05.506–20:32:15.660IST. Provider reset not independently queried. Existing live-cookie natural expiry19:31:49.700IST; no early replacement allowed. Protected Outdoor preflight deferred without provider call. Normal/isolated dispatch off. Resume existing guarded named cases after legitimate headroom, review content/accounting and leave incomplete tickets open until all mandatory evidence passes. Six pending pairs exceed five-pair daily allowance: no promise of complete release acceptance today, no cap increases/production quota borrowing. Code is ready for integration review; release gates remain open. See final IMPLEMENTATION_PROGRESS section.
