@@ -1,6 +1,7 @@
 # 07: Validate a usable attributed Mumbai destination set
 
 Status: ready-for-agent
+Implementation: partial; real dataset acquisition blocked
 Priority: P0
 Blocked by: None (can start immediately)
 Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
@@ -43,4 +44,10 @@ Acceptance criteria and relevant automated/manual tests have recorded outcomes. 
 ## Comments
 
 Created as a reviewable draft. Implementation has not started. Blocking edges are execution dependencies, separate from the triage label.
+
+28 November checkpoint: `src/domain/places.ts` and four fixture tests implement offline discovery with explicit curated activity suitability/evidence, access/hours filtering, unknown-field preservation, known-hours priority, 1/3/5 km radius validation, straight-line proximity, duplicate-ID handling, stable ordering and five-result cap. Fixtures are explicitly synthetic; they are not an application destination dataset. Source acquisition failed on sandbox DNS, and the one scoped escalation request was aborted; no retry or fallback host was used. No real destination IDs/coordinates/hours or locality coverage are claimed.
+
+`docs/DESTINATION_VALIDATION.md` records primary source policy/license review, the exact bounded acquisition query, conservative two-attempt accounting and pending source/map/coverage checks. No data file was created. The next acquisition requires an explicitly allowed network request and a renewed conservative acquisition-budget decision. Do not treat fixture tests as real-place validation. All completion boxes remain unchecked.
+
+Validation: all four discovery tests pass; typecheck, lint and build pass. Independent Standards review found no issues; Spec review identified generic parks being assumed jogging-compatible. Fixed with explicit activity lists and preserved activity-evidence qualifiers; walking-only-versus-jogging regression passes and re-review reports no outstanding findings. Real data acquisition, schema/provenance and manual map review remain blocking.
 

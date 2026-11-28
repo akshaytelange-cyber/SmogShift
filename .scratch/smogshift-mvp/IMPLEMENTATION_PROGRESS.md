@@ -17,12 +17,14 @@ Updated 28 November 2026. Owner approved the 14-ticket backlog and autonomous lo
 ## Validation and commits
 
 - Planning baseline: `01af8a5`.
-- Reviewed Ticket 04 commit: `7ec8298` (environmental guidance and forecast policy). Foundation files remain an explicitly partial working-tree checkpoint.
+- Reviewed Ticket 04 commit: `7ec8298` (environmental guidance and forecast policy).
+- Foundation checkpoint: `b2e28e5` (Companion foundation; D1 smoke explicitly blocked, ticket incomplete).
 - Foundation missing-binding failure test passes; real local D1 test fails because the runtime cannot launch. No tests skipped or claims of D1 success. Static build/typecheck/lint pass.
 - Full-access UI change reported by owner; current executor still shows sandboxed npm DNS failure. A full-access setting cannot override Windows Application Control.
 - Current independent work: Ticket 04 source-backed policy catalog and deterministic rules. Public policy contract tests exercise guidance/forecast decisions with fixture data only; Worker/D1 integration still requires the runtime gate.
-- Ticket 04 complete; destination validation 07 in progress. Policy tests pass, build/typecheck/lint pass. Browser inspection of localhost was denied by the browser origin approval gate; no alternate browser workaround attempted. Mobile/desktop inspection remains outstanding for 01.
-- Ticket 07 deterministic discovery contract and three fixture tests pass (restricted/closed/activity/radius filtering, known versus unknown hours, duplicate IDs, stable ties, five-result cap, invalid coordinates/search and no-result behavior). Real destination data/provenance review is still in progress; no live coverage claim yet.
+- Ticket 04 complete; destination validation 07 partial and blocked. All eleven policy/discovery tests pass; strict typecheck, lint and build pass. The full suite remains failing at the unchanged D1 runtime smoke; no test is disabled or weakened. Browser inspection of localhost was denied by the browser origin approval gate; no alternate browser workaround attempted. Mobile/desktop inspection remains outstanding for 01. Local Vite preview was stopped cleanly after the denied inspection.
+- Ticket 07 has four passing discovery fixture tests, including explicit activity suitability (a walking-only park cannot become a jogging destination), restricted/closed/activity/radius filtering, known versus unknown hours, duplicate IDs, stable ties, five-result cap, invalid coordinates/search and no-result behavior. Independent Standards and Spec reviews have no outstanding findings after fixes. No real dataset was acquired: sandbox DNS failed, one scoped escalation request was aborted, and no further acquisition was attempted. `docs/DESTINATION_VALIDATION.md` preserves source policy/license findings and exact pending checks. Fixture-only logic cannot complete 07.
+- Partial 07 is saved as the local checkpoint commit titled `Checkpoint offline destination discovery; source acquisition blocked (07)`; consult `git log` for its ID.
 
 ## Execution dependency checkpoint
 
@@ -34,7 +36,7 @@ Updated 28 November 2026. Owner approved the 14-ticket backlog and autonomous lo
 | 04 | Complete, reviewed, committed. |
 | 05 | Blocked by 03; first live GenAI vertical slice remains Community. |
 | 06 | Blocked by 02; secure CPCB configuration and live data semantics required later. |
-| 07 | In progress independently; source acquisition/coverage gate pending. |
+| 07 | Partial fixture-verified discovery; real acquisition/coverage blocked by denied network access. |
 | 08 | Blocked by 02 and 07; secure HeiGIT configuration/endpoint accounting required later. |
 | 09 | Blocked by 01 and 06. |
 | 10 | Blocked by 03 and 06 (04 complete). |
@@ -53,3 +55,5 @@ Updated 28 November 2026. Owner approved the 14-ticket backlog and autonomous lo
 ## Next work
 
 Finish independent guidance 04 and destination validation 07 while the runtime is blocked. Resume foundation 01 and then quota/security 02 only when actual local D1 validation is available. Owner needs an environment where the official Cloudflare runtime is permitted; do not disable Windows security policy on their behalf.
+
+Checkpoint stop: 04 is complete; 01 and 07 are incomplete with genuine environment/access blockers. No other ticket is unblocked in the approved dependency graph. Resume 01 first after the runtime/local-preview gates are available; acquire source-backed places for 07 only under explicitly permitted, conservatively budgeted network access. Keys, model validation, live inference for all three features and all deployment/submission gates remain outstanding. No cloud resources, public deployment, billing or paid provider were enabled.
