@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { Miniflare,convertV4MiniflareOptions } from 'miniflare';
+import { createWorker } from '../src/worker.ts';
+import { createForecastProvider } from '../src/server/environment.ts';
+test('Home and Outdoor use guarded server evidence, equipment and immutable ranks; malicious model facts fall back',async()=>{
+ const runtime=new Miniflare(convertV4MiniflareOptions({workers:[{modules:true,script:'export default {fetch(){return new Response("test");}}',compatibilityDate:'2026-11-28',d1Databases:['DB']}]}));
+ try{
+  const DB=await runtime.getD1Database('DB');for(const file of ['0001-foundation.sql','0002-reservations.sql','0003-source-cache.sql'])await DB.exec(readFileSync('migrations/'+file,'utf8').replaceAll('\n',' '));await DB.prepare("UPDATE app_settings SET value='true' WHERE key='external_api_enabled'").run();
+  let now=Date.UTC(2026,10,28,1,30),airCalls=0,modelCalls=0,malicious=false;const contexts:Record<string,unknown>[]=[];
+  const air=createForecastProvider({now:()=>now,transport:async()=>{airCalls++;now+=50;const start=Math.floor(now/3_600_000)*3600;return Response.json({latitude:19.1,longitude:72.8,utc_offset_seconds:0,hourly_units:{time:'unixtime',pm2_5:'µg/m³'},hourly:{time:[start,start+3600,start+7200],pm2_5:[20,30,40]}});}});
+  let counted:Record<string,unknown>;
+  const app=createWorker({now:()=>now,providers:{air},gemini:{model:'gemini-3.5-flash-lite',apiKey:'fixture-only',prepare:()=>{throw new Error('Consumer owns preparation');},transport:async(url,init)=>{modelCalls++;const body=JSON.parse(String(init?.body));if(String(url).endsWith(':countTokens')){counted=body.generateContentRequest;return Response.json({totalTokens:400});}const {model,...expected}=counted;assert.equal(model,'models/gemini-3.5-flash-lite');assert.deepEqual(body,expected);const task=JSON.parse(JSON.parse(String(init?.body)).contents[0].parts[0].text);contexts.push(task.untrustedContext);return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify({feature:task.feature,actionIds:[task.approvedActionIds[0]],explanation:malicious?'The park is pollution free and always open.':'Use the reviewed option conditionally and confirm local circumstances.'})}]}}],usageMetadata:{promptTokenCount:400,candidatesTokenCount:30,totalTokenCount:430}});}}});
+  const origin='https://smogshift.test',env={DB,SESSION_SECRET:'journey-test-secret-with-at-least-32-characters',EXTERNAL_API_ENABLED:'true'};
+  const cookie=(await app.fetch(new Request(origin+'/api/session',{method:'POST',headers:{Origin:origin}}),env)).headers.get('Set-Cookie')!.split(';')[0];
+  const send=(action:string,input:unknown)=>app.fetch(new Request(origin+'/api/'+action,{method:'POST',headers:{Origin:origin,Cookie:cookie,'Content-Type':'application/json'},body:JSON.stringify({submissionId:crypto.randomUUID(),input})}),env);
+  assert.equal((await send('home-advice',{activity:'cooking',locality:'invalid'})).status,400);assert.equal(airCalls,0);assert.equal(modelCalls,0);
+  const first=(await (await send('home-advice',{activity:'cooking',locality:'bandra-west',equipment:['outdoor-exhaust']})).json()).result;
+  assert.equal(first.generation,'ai');assert.equal(first.environment.status,'available');assert.equal(first.environment.sample.value,30);assert.ok(first.guidance.actions.some((action:{id:string})=>action.id==='cooking-exhaust'));
+  assert.deepEqual(contexts[0].equipment,['outdoor-exhaust']);assert.equal((contexts[0].environment as {status:string}).status,'available');
+  now+=3_600_001;
+  const second=(await (await send('home-advice',{activity:'cooking',locality:'bandra-west'})).json()).result;assert.equal(second.input.equipment,null);assert.ok(!second.guidance.actions.some((action:{id:string})=>action.id==='cooking-exhaust'));assert.equal(airCalls,1);
+  now+=3_600_001;malicious=true;
+  const outdoor=(await (await send('outdoor',{activity:'walking',locality:'bandra-west',radiusKm:5})).json()).result;
+  assert.equal(outdoor.generation,'general-guidance');assert.ok(outdoor.destinations.length>0);assert.equal(outdoor.window.kind,'unavailable');const ids=outdoor.destinations.map((item:{id:string})=>item.id);
+  await DB.prepare("UPDATE app_settings SET value='false' WHERE key='external_api_enabled'").run();
+  const fallback=(await (await send('outdoor',{activity:'walking',locality:'bandra-west',radiusKm:5})).json()).result;assert.deepEqual(fallback.destinations.map((item:{id:string})=>item.id),ids);assert.equal(airCalls,1);
+  now+=2*3_600_000;
+  const stale=(await (await send('home-advice',{activity:'airing-out',locality:'bandra-west'})).json()).result;assert.equal(stale.environment.status,'stale');assert.equal(stale.environment.sample,undefined);assert.equal(airCalls,1);
+ }finally{await runtime.dispose();}
+});
+

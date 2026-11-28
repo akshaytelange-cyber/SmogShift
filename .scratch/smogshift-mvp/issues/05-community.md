@@ -1,6 +1,7 @@
 # 05: Complete Community as the first live GenAI journey
 
 Status: ready-for-agent
+Implementation: partial; mandatory validation outstanding
 Priority: P0
 Blocked by: 03, 04
 Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
@@ -55,3 +56,4 @@ Ticket 05 started immediately after 03: signed same-origin /api/community valida
 Added all four unselected scenarios, LF/Unicode character counter, optional role, explicit submit/loading/error states, sourced actions, prior-input labels, editable advisory, protected replacement confirmation, clipboard success/manual-selection fallback and responsive Companion styles. Component remains mounted through route changes and reset clears drafts; edits made during pending generation are protected using current edit state. Build/typecheck/lint and existing Community Worker test pass. Ticket 05 remains incomplete: browser acceptance, clipboard/overwrite interaction tests and representative four-scenario live evidence still required. No new live calls or dispatch enablement.
 
 28 November checkpoint: two protected live scenarios passed (construction dust, waste burning); vehicle idling hit persistent session/hour quota and returned guidance, cleaning dust pending real quota expiry. Browser edit/declined replacement passed; copy feedback passed but clipboard readback mismatched and remains unverified. Four-scenario acceptance and complete browser matrix remain outstanding. Evidence and resumable harness are committed; no quota bypass or default dispatch enablement.
+

@@ -38,6 +38,17 @@ function normalize(raw:unknown,locality:string,now:number) {
 
 export type AirEvidence = ReturnType<typeof normalize>;
 
+/** Only accepts evidence obtained through the validated server provider. */
+export function environmentalContext(evidence:AirEvidence|undefined,now:number) {
+  if(!evidence)return {status:'unavailable',limitation:'Outdoor context unavailable. No station or indoor measurement is supplied.'} as const;
+  const forecast=evidence.forecast;
+  const fresh=forecast.status==='available'&&Date.parse(forecast.retrievedAt)<=now&&now-Date.parse(forecast.retrievedAt)<=3*3_600_000;
+  const sample=fresh?forecast.samples.find(item=>Date.parse(item.time)>=now&&item.value!==null):undefined;
+  return {status:sample?'available':'stale',locality:evidence.locality,source:forecast.source,sourceUrl:forecast.sourceUrl,attributionUrl:forecast.attributionUrl,
+    retrievedAt:forecast.retrievedAt,...(sample?{sample:{...sample,unit:forecast.unit}}:{}),
+    limitation:'Regional modeled PM2.5 context only; no station, indoor or park measurement. Comparative windows are unavailable because native model timing is unverified. Never treat this as a safe-exposure or window-opening instruction.'};
+}
+
 export function createForecastProvider(options:{transport?:typeof fetch;now?:()=>number}={}):Provider {
   const now=options.now??Date.now;
   return {pool:'open-meteo',budgets:{requests:{global:{minute:2,day:30,month:300},session:{minute:2,day:5,month:20}}},

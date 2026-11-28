@@ -1,6 +1,7 @@
 # 10: Complete contextual Smart Home Air Advisor
 
 Status: ready-for-agent
+Implementation: partial; mandatory validation outstanding
 Priority: P0
 Blocked by: 03, 04, 06
 Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
@@ -47,3 +48,6 @@ Created as a reviewable draft. Implementation has not started. Blocking edges ar
 
 
 28 November: functional Home UI and counted Worker endpoint implemented; five activities with optional inputs skipped pass Worker tests. Browser cooking/cleaning guidance, input change label and narrow form checked. Environmental context and live material difference evidence remain outstanding; this ticket is incomplete.
+
+Environmental integration checkpoint: selected optional locality obtains guarded cached regional forecast; fresh/stale/unavailable context and timestamps are displayed and supplied to counted Gemini. Unknown equipment is preserved; existing exhaust materially changes reviewed actions. Integrated fixture regression covers equipment/context, malicious output and stale states. Full live context-sensitive evidence and keyboard/zoom/mobile matrix remain incomplete.
+

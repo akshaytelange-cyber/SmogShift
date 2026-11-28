@@ -1,6 +1,7 @@
 # 11: Complete Outdoor planning, ranked results and Maps handoff
 
 Status: ready-for-agent
+Implementation: partial; mandatory validation outstanding
 Priority: P0
 Blocked by: 03, 04, 06, 07, 08, 09
 Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
@@ -44,4 +45,7 @@ Acceptance criteria and relevant automated/manual tests have recorded outcomes. 
 ## Comments
 
 Created as a reviewable draft. Implementation has not started. Blocking edges are execution dependencies, separate from the triage label.
+
+
+Functional checkpoint: all five unselected activities, required area, optional future Mumbai interval/travel/radius, server-deterministic three-first/five-max mapped shortlist, precautions, truthful window/routing limitations, source details and Maps handoff implemented. Browser five-activity, no-result and local expansion checks pass in isolated synthetic fixture. Live material preference explanation and full browser/accessibility acceptance remain incomplete; Ticket 09 confirmed zoom evidence is also still outstanding. No release completion claimed.
 

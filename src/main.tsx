@@ -1,3 +1,4 @@
+import { Outdoor } from './components/Outdoor.tsx';
 import { HomeAdvisor } from './components/HomeAdvisor.tsx';
 import { Community } from './components/Community.tsx';
 import React, { useState, useEffect, useRef } from 'react';
@@ -101,8 +102,9 @@ function App() {
         </article>)}</section>
       </div>
       <div hidden={route!=='/community'}><Community resetVersion={resetVersion}/></div>
-      <div hidden={route!=='/home-air'}><HomeAdvisor resetVersion={resetVersion}/></div>
-      {route!=='/' && route!=='/community' && route!=='/home-air' && (selected ? <section className="feature-intro"><img src={selected.image} alt="" /><h1>{selected.title}</h1><p>This journey is being implemented. Recommendations are not available yet.</p></section> : <section><h1>Page not found</h1><p>Choose a feature from Home to continue.</p></section>)}
+      <div hidden={route!=='/home-air'}><HomeAdvisor resetVersion={resetVersion} locality={locality}/></div>
+      <div hidden={route!=='/outdoor'}><Outdoor resetVersion={resetVersion} locality={locality}/></div>
+      {route!=='/' && route!=='/community' && route!=='/home-air' && route!=='/outdoor' && (selected ? <section className="feature-intro"><img src={selected.image} alt="" /><h1>{selected.title}</h1><p>This journey is being implemented. Recommendations are not available yet.</p></section> : <section><h1>Page not found</h1><p>Choose a feature from Home to continue.</p></section>)}
       <details className="local-status"><summary>Local development status</summary><p role="status">{health}</p><button type="button" onClick={checkDatabase}>Check database connection</button></details>
     </main>
     <footer>SmogShift · Mumbai working prototype</footer>
@@ -110,3 +112,4 @@ function App() {
 }
 
 createRoot(document.getElementById('root')!).render(<App />);
+

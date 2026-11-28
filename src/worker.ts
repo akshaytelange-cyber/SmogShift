@@ -1,10 +1,11 @@
 import { homeGuidance, homeInput, prepareHome } from './server/home-advisor.ts';
+import { outdoorInput, outdoorPlan, prepareOutdoor } from './server/outdoor.ts';
 import { communityGuidance, communityInput, prepareCommunity } from './server/community.ts';
 import { createGeminiProvider, generateCounted, type CountedGeminiOptions } from './server/gemini.ts';
 import type { Env } from './env.ts';
 import { session, sameOrigin } from './server/session.ts';
 import { cleanupReservations, dispatchGuarded, type Provider } from './server/gateway.ts';
-import { createForecastProvider } from './server/environment.ts';
+import { createForecastProvider, type AirEvidence } from './server/environment.ts';
 import { createRoutingProvider, routeFallback } from './server/routing.ts';
 
 function json(body: unknown, status = 200): Response {
@@ -35,8 +36,9 @@ export function createWorker(options: {providers?:Record<string,Provider>; gemin
       return response;
     }
     const action = path.slice('/api/'.length);
-    const gemini=['community','home-advice'].includes(action)?{...options.gemini,model:env.GEMINI_MODEL??options.gemini?.model??'',apiKey:env.GEMINI_API_KEY??options.gemini?.apiKey??'',prepare:action==='community'?prepareCommunity:prepareHome}:options.gemini;
-    const provider = path.startsWith('/api/') ? (options.providers?.[action] ?? (['ai-check','community','home-advice'].includes(action) && gemini ? createGeminiProvider({...gemini,accounting:{verified:false,inputTokenUpperBound:1,outputThinkingTokenUpperBound:2048,maxRequestBytes:16000},budgets:{}}) : action==='air' ? createForecastProvider({now:options.now}) : action==='routes' ? createRoutingProvider() : undefined)) : undefined;
+    const advice=['community','home-advice','outdoor'].includes(action);
+    let gemini=advice?{...options.gemini,model:env.GEMINI_MODEL??options.gemini?.model??'',apiKey:env.GEMINI_API_KEY??options.gemini?.apiKey??'',prepare:action==='community'?prepareCommunity:action==='outdoor'?prepareOutdoor:prepareHome}:options.gemini;
+    const provider = path.startsWith('/api/') ? (options.providers?.[action] ?? ((action==='ai-check'||advice) && gemini ? createGeminiProvider({...gemini,accounting:{verified:false,inputTokenUpperBound:1,outputThinkingTokenUpperBound:2048,maxRequestBytes:16000},budgets:{}}) : action==='air' ? createForecastProvider({now:options.now}) : action==='routes' ? createRoutingProvider() : undefined)) : undefined;
     if (provider) {
       if (request.method !== 'POST') return json({outcome:'method_not_allowed'},405);
       if (!sameOrigin(request)) return json({outcome:'forbidden'},403);
@@ -62,11 +64,19 @@ export function createWorker(options: {providers?:Record<string,Provider>; gemin
         body = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
       } catch { return json({outcome:'invalid_input'},400); }
       if (!body || typeof body !== 'object' || typeof body.submissionId !== 'string' || !/^[a-f0-9-]{36}$/.test(body.submissionId)) return json({outcome:'invalid_input'},400);
-      if(['community','home-advice'].includes(action)){try{if(action==='community')communityInput(body.input);else homeInput(body.input);}catch{return json({outcome:'invalid_input'},400);}}
+      if(advice){try{if(action==='community')communityInput(body.input);else if(action==='outdoor')outdoorInput(body.input,now);else homeInput(body.input);}catch{return json({outcome:'invalid_input'},400);}}
       const dispatchContext={sessionId:visitor.id,action,submissionId:body.submissionId,ip:request.headers.get('CF-Connecting-IP')??'local-unknown',input:body.input,now};
-      const result = ['ai-check','community','home-advice'].includes(action) && gemini ? await generateCounted(env,gemini,dispatchContext,options.now??Date.now) : await dispatchGuarded(env,provider,{sessionId:visitor.id,action,submissionId:body.submissionId,
+      let evidence:AirEvidence|undefined;let contextNow=now;
+      if(action==='home-advice'||action==='outdoor'){
+        const input=action==='outdoor'?outdoorInput(body.input,now):homeInput(body.input);
+        if(input.locality){const air=await dispatchGuarded(env,options.providers?.air??createForecastProvider({now:options.now}),{...dispatchContext,action:'air',input:{locality:input.locality}});if(air.status===200)evidence=air.result as AirEvidence;}
+        contextNow=(options.now??Date.now)();
+        const snapshot=action==='outdoor'?prepareOutdoor(body.input,evidence,contextNow):prepareHome(body.input,evidence,contextNow);
+        if(gemini)gemini={...gemini,prepare:()=>snapshot};
+      }
+      const result = (action==='ai-check'||advice) && gemini ? await generateCounted(env,gemini,dispatchContext,options.now??Date.now) : await dispatchGuarded(env,provider,{sessionId:visitor.id,action,submissionId:body.submissionId,
         ip:request.headers.get('CF-Connecting-IP') ?? 'local-unknown',input:body.input,now});
-      if(['community','home-advice'].includes(action)){const fallback=action==='community'?communityGuidance(body.input):homeGuidance(body.input);return json({status:200,outcome:result.status===200?'complete':'partial',result:{...fallback,generation:result.status===200?'ai':'general-guidance',aiStatus:result.outcome,...(result.status===200?{ai:result.result}:{})}});}
+      if(advice){const fallback=action==='community'?communityGuidance(body.input):action==='outdoor'?outdoorPlan(body.input,evidence,contextNow):homeGuidance(body.input,evidence,contextNow);return json({status:200,outcome:result.status===200?'complete':'partial',result:{...fallback,generation:result.status===200?'ai':'general-guidance',aiStatus:result.outcome,...(result.status===200?{ai:result.result}:{})}});}
       if(action==='routes' && [429,503].includes(result.status)) {
         try {return json({status:200,outcome:'partial',result:routeFallback(body.input)});}
         catch {return json({outcome:'invalid_input'},400);}
@@ -93,3 +103,4 @@ export function createWorker(options: {providers?:Record<string,Provider>; gemin
 }; }
 
 export default createWorker();
+
