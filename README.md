@@ -16,7 +16,7 @@ The Vite build uses the official Rollup WebAssembly package because the native m
 
 Copy .env.example to ignored .dev.vars and enter values locally. Never paste keys into chat, tickets, source or screenshots. Live providers stay disabled until their validation and persistent budget controls pass. Public deployment requires owner approval.
 
-Owner-only credential steps, when the relevant ticket is unblocked: open the ignored .dev.vars locally, paste each dedicated SmogShift provider key directly from its own dashboard, and provide a cryptographically random session-signing secret generated locally. Keep EXTERNAL_API_ENABLED=false. Exact Gemini model ID, Free eligibility and provider accounting still need validation; do not guess them or enable live access merely because keys exist. No key values are needed in chat. Persistent quota enforcement is not implemented yet, so no provider calls are authorised through this foundation.
+Owner-only credential steps, when the relevant ticket is unblocked: open the ignored .dev.vars locally, paste each dedicated SmogShift provider key directly from its own dashboard, and provide a cryptographically random session-signing secret generated locally. Keep EXTERNAL_API_ENABLED=false. Exact Gemini model ID, Free eligibility and provider accounting still need validation; do not guess them or enable live access merely because keys exist. No key values are needed in chat. Persistent quota enforcement is implemented and tested against local D1; provider validation still gates every live adapter. See [quota security](docs/QUOTA_SECURITY.md) for limits, session/reset semantics, retention and the operator kill switch.
 
 ## Future Free deployment
 

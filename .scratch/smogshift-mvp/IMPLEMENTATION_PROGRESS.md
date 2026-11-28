@@ -61,3 +61,7 @@ Checkpoint stop: 04 is complete; 01 and 07 are incomplete with genuine environme
 ## Resumed executor checkpoint — 28 November 2026
 
 This section supersedes earlier environment blockers: workerd 2026-11-27 executes, local D1 migrations succeed and all 13 tests pass. Built Worker serves assets and health; actual browser database check succeeds. Ticket 01 is complete following desktop/tablet/320 px inspection and a header-overflow fix. Ticket 02 is now unblocked. npm registry network succeeds; Overpass status timed out after 15 seconds, so destination acquisition access remains unproven. No private provider configuration files exist in this project. No native design engine, live billable provider, cloud resource or public deployment executed.
+
+## Persistent security checkpoint
+
+Ticket 02 complete locally: eight actual-D1 Worker HTTP security tests; total 21/21 passing, strict build/typecheck/lint and migration pass. See docs/QUOTA_SECURITY.md. All production providers remain unregistered/disabled. Ignored .dev.vars now contains a generated local signing secret and empty provider placeholders (no values logged). Tickets 03 and 06 unblocked for adapter/validation work; missing Gemini/CPCB keys are genuine live-evidence dependencies. Ticket 07 acquisition succeeded on its final budgeted attempt: HTTP 200, 41,257 bytes, 160 capped elements, source base time 2026-11-28T11:43:51Z. Curation, truncation disclosure, source/map checks and coverage remain pending.

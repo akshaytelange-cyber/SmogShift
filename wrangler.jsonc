@@ -8,5 +8,6 @@
   "d1_databases": [{ "binding": "DB", "database_name": "smogshift-local", "database_id": "00000000-0000-0000-0000-000000000001", "migrations_dir": "migrations" }],
   "vars": { "EXTERNAL_API_ENABLED": "false" },
   "observability": { "enabled": false },
-  "send_metrics": false
+  "send_metrics": false,
+  "triggers": { "crons": ["0 * * * *"] }
 }

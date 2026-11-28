@@ -1,4 +1,6 @@
 import type { Env } from './env.ts';
+import { session, sameOrigin } from './server/session.ts';
+import { cleanupReservations, dispatchGuarded, type Provider } from './server/gateway.ts';
 
 function json(body: unknown, status = 200): Response {
   return Response.json(body, {
@@ -11,9 +13,53 @@ function json(body: unknown, status = 200): Response {
   });
 }
 
-export default {
+export function createWorker(options: {providers?:Record<string,Provider>; now?:()=>number} = {}) { return {
+  async scheduled(_event: unknown, env: Env) {
+    await cleanupReservations(env,(options.now ?? Date.now)());
+  },
   async fetch(request: Request, env: Env): Promise<Response> {
     const path = new URL(request.url).pathname;
+    if (path === '/api/session' || path === '/api/reset') {
+      if (request.method !== 'POST') return json({status:'method_not_allowed'},405);
+      if (!sameOrigin(request)) return json({status:'forbidden'},403);
+      if (!env.SESSION_SECRET || env.SESSION_SECRET.length < 32) return json({status:'unavailable'},503);
+      const visitor = await session(request, env.SESSION_SECRET, (options.now ?? Date.now)());
+      if (!visitor) return json({status:'invalid_session'},401);
+      const response = json({status:'ready'});
+      response.headers.set('Set-Cookie',visitor.cookie);
+      return response;
+    }
+    const action = path.slice('/api/'.length);
+    const provider = path.startsWith('/api/') ? options.providers?.[action] : undefined;
+    if (provider) {
+      if (request.method !== 'POST') return json({outcome:'method_not_allowed'},405);
+      if (!sameOrigin(request)) return json({outcome:'forbidden'},403);
+      if (!env.SESSION_SECRET || env.SESSION_SECRET.length < 32) return json({outcome:'unavailable'},503);
+      if (!request.headers.get('Cookie')) return json({outcome:'invalid_session'},401);
+      const now = (options.now ?? Date.now)();
+      const visitor = await session(request,env.SESSION_SECRET,now);
+      if (!visitor?.existing) return json({outcome:'invalid_session'},401);
+      if (!(request.headers.get('Content-Type') ?? '').startsWith('application/json')) return json({outcome:'invalid_input'},400);
+      let body;
+      try {
+        const reader = request.body?.getReader();
+        if (!reader) return json({outcome:'invalid_input'},400);
+        const chunks:Uint8Array[] = []; let size = 0;
+        while (true) {
+          const chunk = await reader.read(); if (chunk.done) break;
+          size += chunk.value.byteLength;
+          if (size > 8192) { await reader.cancel(); return json({outcome:'invalid_input'},413); }
+          chunks.push(chunk.value);
+        }
+        const bytes = new Uint8Array(size); let offset=0;
+        for (const chunk of chunks) { bytes.set(chunk,offset); offset+=chunk.length; }
+        body = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+      } catch { return json({outcome:'invalid_input'},400); }
+      if (!body || typeof body !== 'object' || typeof body.submissionId !== 'string' || !/^[a-f0-9-]{36}$/.test(body.submissionId)) return json({outcome:'invalid_input'},400);
+      const result = await dispatchGuarded(env,provider,{sessionId:visitor.id,action,submissionId:body.submissionId,
+        ip:request.headers.get('CF-Connecting-IP') ?? 'local-unknown',input:body.input,now});
+      return json(result,result.status);
+    }
     if (path === '/api/health') {
       if (!env.DB) return json({ database: 'unavailable', externalApis: 'disabled' }, 503);
       try {
@@ -29,4 +75,6 @@ export default {
     }
     return env.ASSETS ? env.ASSETS.fetch(request) : json({ status: 'not_found' }, 404);
   }
-};
+}; }
+
+export default createWorker();
