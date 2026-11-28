@@ -1,0 +1,47 @@
+# 03: Validate a guarded Gemini Free structured response
+
+Status: ready-for-agent
+Priority: P0
+Blocked by: 02
+Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
+
+## What to build
+
+Prove a real Free inference path before any feature relies on GenAI.
+
+## Scope and deliverables
+
+Verify exact API identifier for the preferred display model, free eligibility, structured output support and accounting. Implement a shared server-only model adapter using the quota gateway and allowlisted configuration. Exercise one bounded response through the UI/server boundary, with validated plain text and explicit failure status. Establish minimal schemas for the three feature consumers.
+
+## Specification requirements
+
+Provider validation, GenAI/safety and quotas. A10–A12, A14–A16. API_RESEARCH owner-reported Gemini allowances. Primary source is the SmogShift MVP implementation specification. Confirmed requirements remain binding. Proposed defaults are reversible and provider capabilities require live evidence.
+
+## Acceptance criteria
+
+- [ ] A protected live request returns a validated structured result and non-secret evidence of exact model, date, Free eligibility and units. API key and payloads do not appear in client assets/logs.
+- [ ] Requests reserve and count usage before dispatch. Maximum output is 2,048 tokens or a lower validated bound. Input accounting and provider TPM semantics are documented.
+- [ ] Malformed, refused, truncated, adversarial or invalid-ID responses fail validation and produce a labeled failure/fallback without automatic retries.
+- [ ] Search/Maps grounding and all paid tools are absent. No model switch can bypass shared limits.
+- [ ] If Gemini Free fails, report the concrete failure and assess the approved deferred free replacement only then. A generic template cannot close the live-inference criterion.
+
+## Required tests
+
+Automated schema/ID/length validation, prompt-injection fixtures and transport failures. Manual one quota-reserved live inference, structured-output capability, latency and usage evidence review.
+
+## Dependencies and blockers
+
+Complete the listed blocking tickets first. A validation ticket may complete with a documented capability-disabled result and the approved fallback, except where the specification requires actual live evidence for release. Request provider enablement only with verified free terms and configured budgets. Never bypass persistent controls for live integration tests.
+
+## Human intervention
+
+Owner supplies the existing key through approved local secrets or platform secret entry, never chat/ticket values. Free project access may need owner intervention.
+
+## Definition of done
+
+Acceptance criteria and relevant automated/manual tests have recorded outcomes. Deliver an independently verifiable slice, document any capability limitations and keep the app runnable. No credentials in source, logs or evidence. Preserve the approved Companion identity and registration-free flows. Record actual provider validations separately from fixtures. Zero expenditure, no paid fallback, and no automatic retries apply. At implementation completion update tracker status and append non-secret evidence/handoff notes under Comments. Draft publication approval alone never means implementation is complete.
+
+## Comments
+
+Created as a reviewable draft. Implementation has not started. Blocking edges are execution dependencies, separate from the triage label.
+

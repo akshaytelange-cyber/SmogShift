@@ -1,0 +1,47 @@
+# 05: Complete Community as the first live GenAI journey
+
+Status: ready-for-agent
+Priority: P0
+Blocked by: 03, 04
+Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
+
+## What to build
+
+Let residents and administrators create practical actions and an editable advisory from a short scenario description.
+
+## Scope and deliverables
+
+Deliver all four scenarios, no default choice, optional role/context, visible 500-character counter and scenario placeholders. Enforce LF-normalised Unicode code-point count in browser and Worker. Return up to three actions with actor roles, alternatives and qualitative impact, plus advisory. Protect edited drafts, local copying and manual-copy fallback. Implement full loading/invalid/AI-failure/limited states and bounded necessary clarification.
+
+## Specification requirements
+
+Community implementation and approved journey. A03, A08–A09, A11–A13, A16. Primary source is the SmogShift MVP implementation specification. Confirmed requirements remain binding. Proposed defaults are reversible and provider capabilities require live evidence.
+
+## Acceptance criteria
+
+- [ ] Each scenario produces meaningful validated live GenAI actions/advisory tailored to submitted circumstances and role. Record representative evidence without personal data.
+- [ ] Whitespace-only, 499/500/501 code points, supplementary Unicode and multiline inputs agree across browser and server. Invalid input sends zero provider calls.
+- [ ] Edited drafts survive input changes, regeneration and declined replacement. Successful copying uses current edited text and produces no external request.
+- [ ] Clarification occurs only when material for safety/usefulness, requires explicit continuation and is bounded as specified.
+- [ ] Provider failure/quota preserves input and draft with labeled general guidance. Community causes zero environmental dispatch and adds no messaging, export or complaint submission.
+
+## Required tests
+
+Automated browser/Worker journey cases, Unicode boundaries, role-sensitive schemas, malicious descriptions, clarification, overwrite confirmation, clipboard success/failure and quota states. Manual four-scenario review including budgeted live inference and keyboard/mobile use.
+
+## Dependencies and blockers
+
+Complete the listed blocking tickets first. A validation ticket may complete with a documented capability-disabled result and the approved fallback, except where the specification requires actual live evidence for release. Request provider enablement only with verified free terms and configured budgets. Never bypass persistent controls for live integration tests.
+
+## Human intervention
+
+Existing Gemini key setup from 03 must be available. No further account integration required.
+
+## Definition of done
+
+Acceptance criteria and relevant automated/manual tests have recorded outcomes. Deliver an independently verifiable slice, document any capability limitations and keep the app runnable. No credentials in source, logs or evidence. Preserve the approved Companion identity and registration-free flows. Record actual provider validations separately from fixtures. Zero expenditure, no paid fallback, and no automatic retries apply. At implementation completion update tracker status and append non-secret evidence/handoff notes under Comments. Draft publication approval alone never means implementation is complete.
+
+## Comments
+
+Created as a reviewable draft. Implementation has not started. Blocking edges are execution dependencies, separate from the triage label.
+

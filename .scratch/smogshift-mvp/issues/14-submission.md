@@ -1,0 +1,47 @@
+# 14: Complete competition evidence and submission package
+
+Status: ready-for-agent
+Priority: P0
+Blocked by: 13
+Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
+
+## What to build
+
+Make the deployed MVP reviewable and submit all required competition materials by the deadline.
+
+## Scope and deliverables
+
+Prepare accessible video, architecture/thought-process/AI-usage LinkedIn copy, deployment/repository links and evidence index. Record deadline checklist and handoff for another coding agent. Present claims at actual verified scope and explain free-resource limitations.
+
+## Specification requirements
+
+Submission framing, business objectives and A17. Primary source is the SmogShift MVP implementation specification. Confirmed requirements remain binding. Proposed defaults are reversible and provider capabilities require live evidence.
+
+## Acceptance criteria
+
+- [ ] Video shows all three deployed journeys, meaningful GenAI, evidence/forecast distinction, draft copy and practical outcomes, with readable captions or transcript.
+- [ ] All links are accessible to intended reviewers. LinkedIn material explains architecture, choices and AI contribution accurately.
+- [ ] Document live AI and cost-control evidence separately from illustrative failure demos. Unresolved release blockers remain visible.
+- [ ] Public repository is below 10 MB and contains non-secret setup/test/handoff information. Submission is completed by 29 November 2026, 11:59 PM IST or a concrete missed requirement is reported.
+- [ ] Any external publication or final submission has explicit owner authorisation and recorded result. Preparation alone is not reported as submitted.
+
+## Required tests
+
+Automated link/build/artifact checks where available. Manual video accessibility, reviewer-permission and deployed link check, final competition requirement reconciliation and submission receipt review.
+
+## Dependencies and blockers
+
+Complete the listed blocking tickets first. A validation ticket may complete with a documented capability-disabled result and the approved fallback, except where the specification requires actual live evidence for release. Request provider enablement only with verified free terms and configured budgets. Never bypass persistent controls for live integration tests.
+
+## Human intervention
+
+Yes. Owner controls LinkedIn publication, competition portal submission and any recording/account steps. Prepare everything reviewable before requesting final external-action approval.
+
+## Definition of done
+
+Acceptance criteria and relevant automated/manual tests have recorded outcomes. Deliver an independently verifiable slice, document any capability limitations and keep the app runnable. No credentials in source, logs or evidence. Preserve the approved Companion identity and registration-free flows. Record actual provider validations separately from fixtures. Zero expenditure, no paid fallback, and no automatic retries apply. At implementation completion update tracker status and append non-secret evidence/handoff notes under Comments. Draft publication approval alone never means implementation is complete.
+
+## Comments
+
+Created as a reviewable draft. Implementation has not started. Blocking edges are execution dependencies, separate from the triage label.
+

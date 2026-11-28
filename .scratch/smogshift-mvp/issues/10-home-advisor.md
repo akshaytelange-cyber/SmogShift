@@ -1,0 +1,47 @@
+# 10: Complete contextual Smart Home Air Advisor
+
+Status: ready-for-agent
+Priority: P0
+Blocked by: 03, 04, 06
+Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
+
+## What to build
+
+Help households choose practical steps for the selected activity with meaningful contextual GenAI.
+
+## Scope and deliverables
+
+Deliver five activities with no default, optional location and relevant equipment/sensitivity disclosure. Use verified evidence and reviewed actions for up to three initial actions, concise contextual explanations/cost qualifiers, conditional ventilation windows and expandable support. Reuse shared navigation/location and preserve all missing-data/error/limit states.
+
+## Specification requirements
+
+Home implementation, evidence/safety and approved journey. A03, A07, A11–A13, A16. Primary source is the SmogShift MVP implementation specification. Confirmed requirements remain binding. Proposed defaults are reversible and provider capabilities require live evidence.
+
+## Acceptance criteria
+
+- [ ] All five activities submit and return useful advice with optional inputs skipped. Unknown equipment/sensitivities never silently become none.
+- [ ] A live Free response reflects a material environmental/equipment difference. With reliable outdoor data, explain its actual influence on advice.
+- [ ] Ventilation windows use compatible regional evidence and reviewed conditional rules. No universal window instruction, indoor AQI, invented device settings or unverified health benefit.
+- [ ] Up to three initial actions prioritise practical low-cost steps. Missing location, stale/unavailable data or AI failure gives clearly labeled general guidance without claiming GenAI success.
+- [ ] Edits mark prior results stale for current inputs. Entry/disclosure/selection makes no provider call, and explicit update/retry uses persistent budgets.
+
+## Required tests
+
+Automated five-activity browser/Worker cases, conditional equipment/forecast fixtures, missing/stale/AI-limited states and safety boundaries. Manual live context-sensitive generation, keyboard/zoom and mobile action hierarchy review.
+
+## Dependencies and blockers
+
+Complete the listed blocking tickets first. A validation ticket may complete with a documented capability-disabled result and the approved fallback, except where the specification requires actual live evidence for release. Request provider enablement only with verified free terms and configured budgets. Never bypass persistent controls for live integration tests.
+
+## Human intervention
+
+Requires verified Gemini and environmental setup. Human action only for outstanding provider credentials.
+
+## Definition of done
+
+Acceptance criteria and relevant automated/manual tests have recorded outcomes. Deliver an independently verifiable slice, document any capability limitations and keep the app runnable. No credentials in source, logs or evidence. Preserve the approved Companion identity and registration-free flows. Record actual provider validations separately from fixtures. Zero expenditure, no paid fallback, and no automatic retries apply. At implementation completion update tracker status and append non-secret evidence/handoff notes under Comments. Draft publication approval alone never means implementation is complete.
+
+## Comments
+
+Created as a reviewable draft. Implementation has not started. Blocking edges are execution dependencies, separate from the triage label.
+

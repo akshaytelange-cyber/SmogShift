@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="A kitchen window with a pot on the stove" style="display: block; border-radius: 12px">
+          <rect width="96" height="96" fill="#EAF1FA"></rect>
+          <rect x="18" y="12" width="44" height="40" fill="#FFFFFF" stroke="#1B2140" stroke-width="3"></rect>
+          <path d="M40 12v40M18 32h44" stroke="#1B2140" stroke-width="3"></path>
+          <path d="M66 10 C 74 20, 74 40, 68 54" stroke="#F2A57E" stroke-width="6" fill="none" stroke-linecap="round"></path>
+          <rect x="0" y="70" width="96" height="26" fill="#1B2140"></rect>
+          <path d="M30 60h34l-3 10H33z" fill="#C9431D"></path>
+          <path d="M40 54c-3-4 3-6 0-10M50 54c-3-4 3-6 0-10" stroke="#3E4A7A" stroke-width="2" fill="none" stroke-linecap="round"></path>
+        </svg>

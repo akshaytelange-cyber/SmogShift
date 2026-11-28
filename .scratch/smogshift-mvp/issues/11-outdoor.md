@@ -1,0 +1,47 @@
+# 11: Complete Outdoor planning, ranked results and Maps handoff
+
+Status: ready-for-agent
+Priority: P0
+Blocked by: 03, 04, 06, 07, 08, 09
+Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
+
+## What to build
+
+Help Mumbai users choose a suitable destination and supported activity window with a concise grounded explanation.
+
+## Scope and deliverables
+
+Deliver five activities, optional travel/time/radius preferences, deterministic filtering/ranking/window logic, three-first/five-max shortlist, integrated GenAI option explanations, prominent precautions and expandable evidence. Consume routing capability result including approved fallback. Support all missing hours, forecast, observation and routing states.
+
+## Specification requirements
+
+Outdoor implementation and approved journey. A03–A06, A10–A13, A16. Primary source is the SmogShift MVP implementation specification. Confirmed requirements remain binding. Proposed defaults are reversible and provider capabilities require live evidence.
+
+## Acceptance criteria
+
+- [ ] Explicit submission with required inputs returns action-first results in the approved order. No preselected activity, no automatic request on input change and no evidence wall before actions.
+- [ ] Five candidates maximum are selected/ranked deterministically by suitability, usable hours and comparable effort. Reveal incurs zero upstream calls and no unsupported AQI differences appear.
+- [ ] Window tests cover missing/tied/incompatible intervals and known hours. Reviewed precautions lead before destinations and never promise safe exposure.
+- [ ] Valid Matrix capability supplies estimates. Failed routing validation is a completed dependency with documented fallback, allowing honest straight-line/unknown-time display and correct Maps destination.
+- [ ] Live validated Free GenAI explains material activity/preference trade-offs and individual option fit without changing facts/ranks or inventing hours, measurements or benefits.
+
+## Required tests
+
+Automated full browser/Worker flow, ranking/forecast/access fixtures, no-result and partial-data matrix, provider prompt injection, expansion and Maps link checks. Manual live Mumbai plan, unsuitable-condition fixture, keyboard and mobile/desktop review.
+
+## Dependencies and blockers
+
+Complete the listed blocking tickets first. A validation ticket may complete with a documented capability-disabled result and the approved fallback, except where the specification requires actual live evidence for release. Request provider enablement only with verified free terms and configured budgets. Never bypass persistent controls for live integration tests.
+
+## Human intervention
+
+Uses existing provider secrets and source validations. If no actual environmental/place evidence supports the required journey, report the release gap.
+
+## Definition of done
+
+Acceptance criteria and relevant automated/manual tests have recorded outcomes. Deliver an independently verifiable slice, document any capability limitations and keep the app runnable. No credentials in source, logs or evidence. Preserve the approved Companion identity and registration-free flows. Record actual provider validations separately from fixtures. Zero expenditure, no paid fallback, and no automatic retries apply. At implementation completion update tracker status and append non-secret evidence/handoff notes under Comments. Draft publication approval alone never means implementation is complete.
+
+## Comments
+
+Created as a reviewable draft. Implementation has not started. Blocking edges are execution dependencies, separate from the triage label.
+

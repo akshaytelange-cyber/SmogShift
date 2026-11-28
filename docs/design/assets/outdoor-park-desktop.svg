@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="190" viewBox="0 0 380 190" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A park path at dusk" style="display: block">
+          <rect width="380" height="190" fill="#F6E3D5"></rect>
+          <circle cx="270" cy="70" r="30" fill="#F2A57E"></circle>
+          <path d="M0 128 C 80 100, 170 108, 250 124 S 350 132, 380 120 V190 H0z" fill="#3E4A7A"></path>
+          <path d="M0 158 C 100 140, 200 146, 290 160 S 360 162, 380 156 V190 H0z" fill="#1B2140"></path>
+          <rect x="70" y="86" width="5" height="46" fill="#1B2140"></rect><circle cx="72.5" cy="78" r="22" fill="#1B2140"></circle>
+          <rect x="116" y="102" width="4" height="32" fill="#1B2140"></rect><circle cx="118" cy="96" r="14" fill="#1B2140"></circle>
+          <path d="M170 190 Q 210 160 280 152" stroke="#F6E3D5" stroke-width="2.5" fill="none" stroke-dasharray="7 7"></path>
+        </svg>
