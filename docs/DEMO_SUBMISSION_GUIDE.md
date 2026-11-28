@@ -35,6 +35,8 @@ Verified live so far: Home cooking with outdoor-vented exhaust (AI selected exha
 
 ## Quota plan for the recording (no cap changes)
 
+**Owner decision (29 November 2026): record in hourly takes with the current caps. No cap change is approved.** The three takes span about two clock hours (Outdoor at T, Home at T+1 h, Community at T+2 h), so the first live take must start by about 20:30 IST on 29 November, after deployment and with time left to edit, upload and check playback before 23:59 IST.
+
 Current application ceilings for Gemini (`src/server/gemini.ts`): per session 5 requests/hour, 10/rolling 24 h, 50/month; global 5/minute, 100/day. Each AI result uses **two** counted requests (token count + generation). Provider allowance (owner-verified): Flash Lite Free 15 RPM, 500 RPD.
 
 - One browser session can therefore produce **at most 2 AI results per hour and 5 per rolling 24 hours**. The scenarios above use 5 AI results (Outdoor ×2, Home ×2, Community ×1) = 10 requests: exactly one session's rolling-day allowance, spread over at least 3 clock hours.

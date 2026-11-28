@@ -200,7 +200,7 @@ Review each response qualitatively before marking acceptance; failures stay char
 ### Owner decisions needed
 
 - Approve Ticket 13 deployment (Cloudflare Free D1/Worker, workers.dev address, secrets, enabling dispatch under existing caps) early enough to record the demo; the production ledger is separate from the validation ledger.
-- Demo recording quota: with current caps one browser session yields 2 AI results/hour, 5/rolling day (see docs/DEMO_SUBMISSION_GUIDE.md). Either record in hourly takes, or explicitly approve a temporary documented cap change.
+- ~~Demo recording quota~~ **Decided 29 November: hourly takes in one browser session, current caps unchanged** (2 AI results/hour, 5/rolling day). First live take by about 20:30 IST; see docs/DEMO_SUBMISSION_GUIDE.md.
 
 ### Deployment prepared (owner approved preparation, 28 November ~23:00 IST)
 
