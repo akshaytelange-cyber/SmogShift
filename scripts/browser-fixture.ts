@@ -7,6 +7,7 @@ import { createWorker } from '../src/worker.ts';
 import { createForecastProvider } from '../src/server/environment.ts';
 
 const origin='http://127.0.0.1:8790';const root=resolve('dist');
+const syntheticAi=process.argv.includes('--gemini-fixture'),denyClipboard=process.argv.includes('--deny-clipboard');
 const runtime=new Miniflare(convertV4MiniflareOptions({workers:[{modules:true,script:'export default {fetch(){return new Response("fixture host");}}',compatibilityDate:'2026-11-28',d1Databases:['DB']}]}));
 const DB=await runtime.getD1Database('DB');
 for(const file of ['0001-foundation.sql','0002-reservations.sql','0003-source-cache.sql'])await DB.exec(readFileSync(`migrations/${file}`,'utf8').replaceAll('\n',' '));
@@ -33,18 +34,24 @@ const server=createServer(async(request,response)=>{
       return Response.json({latitude:19.1,longitude:72.8,utc_offset_seconds:0,hourly_units:{time:'unixtime',pm2_5:'μg/m³'},hourly:{time:Array.from({length:25},(_,index)=>start+index*3600),pm2_5:Array.from({length:25},(_,index)=>20+index)}});
     }});
     if(mode==='limited')provider.budgets={requests:{global:{minute:1,day:1,month:1},session:{minute:1,day:1,month:1}}};
-    const worker=createWorker({providers:{air:provider}});
+    const worker=createWorker({providers:{air:provider},...(syntheticAi?{gemini:{model:'gemini-3.5-flash-lite',apiKey:'synthetic-fixture-only',prepare(){throw new Error('Consumer must prepare');},transport:async(url,init)=>{
+      if(String(url).endsWith(':countTokens'))return Response.json({totalTokens:400});
+      await new Promise(resolve=>setTimeout(resolve,700));
+      const task=JSON.parse(JSON.parse(String(init?.body)).contents[0].parts[0].text);
+      const content={feature:task.feature,actionIds:[task.approvedActionIds[0]],explanation:'Synthetic test explanation: consider the reviewed action and confirm local circumstances.',...(task.feature==='community'?{advisory:'Synthetic test advisory: please coordinate the reviewed action with the responsible team.'}:{})};
+      return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(content)}]}}],usageMetadata:{promptTokenCount:400,candidatesTokenCount:40,totalTokenCount:440}});
+    }}}:{})});
     const result=await worker.fetch(new Request(url,{method:request.method,headers:new Headers(Object.entries(request.headers).flatMap(([key,value])=>typeof value==='string'?[[key,value]]:[])),...(request.method==='GET'||request.method==='HEAD'?{}:{body})}),{
       DB,SESSION_SECRET:'synthetic-browser-fixture-secret-32-characters',EXTERNAL_API_ENABLED:'true',ASSETS:{async fetch(assetRequest){
         const path=resolve(root,'.'+decodeURIComponent(new URL(assetRequest.url).pathname));
         if(path!==root&&!path.startsWith(root+'\\'))return new Response('not found',{status:404});
         const target=existsSync(path)&&path!==root?path:resolve(root,'index.html');
         const type=extname(target);let bytes:Uint8Array|string=readFileSync(target);
-        if(type==='.html')bytes=Buffer.from(bytes).toString('utf8').replace('<body>','<body><p role="note" style="padding:12px;background:#fff1c8;color:#1b2140">TEST FIXTURE · Synthetic environmental data · Geolocation blocked by test policy · No real upstream calls</p>');
+        if(type==='.html')bytes=Buffer.from(bytes).toString('utf8').replace('<body>',`<body>${denyClipboard?'<script>Object.defineProperty(navigator,"clipboard",{value:{writeText:async()=>{throw new DOMException("Synthetic clipboard denial","NotAllowedError")}}});</script>':''}<p role="note" style="padding:12px;background:#fff1c8;color:#1b2140">TEST FIXTURE · Synthetic environmental data${syntheticAi?' and AI responses':''}${denyClipboard?' · Clipboard failure simulated':''} · Geolocation blocked by test policy · No real upstream calls</p>`);
         return new Response(bytes,{headers:{'Content-Type':({'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'} as Record<string,string>)[type]??'application/octet-stream'}});
       }}
     });
-    response.writeHead(result.status,{...Object.fromEntries(result.headers),'Permissions-Policy':'geolocation=()'});
+    response.writeHead(result.status,{...Object.fromEntries(result.headers),'Permissions-Policy':'geolocation=()'+(denyClipboard?', clipboard-write=()':'')});
     response.end(Buffer.from(await result.arrayBuffer()));
   }catch{response.writeHead(500).end('Fixture unavailable');}
 });

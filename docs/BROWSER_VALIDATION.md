@@ -34,3 +34,16 @@ Inspected desktop, 768 px tablet and 320 px mobile. The original header overflow
 ## Native Chrome follow-up
 
 A separate task tab was opened in existing native Chrome for the zoom check. Chrome reported 110% then 125%. User activity switched back to their other work before 200%; native interaction stopped immediately after observing the change, and the existing page remained at its prior 90% zoom. No existing tab content was changed. The task tab may remain open at its last test zoom. The fixture server was stopped. This follow-up does not close the confirmed-200% validation gap.
+
+## Community and advice journeys — 28 November continuation
+
+All checks below used the loopback fixture with a visible synthetic-data banner. They do not establish live Gemini success.
+
+- Community: required/no-default scenario, scenario placeholders, exact 499/500/501 supplementary-Unicode counters, rejection above 500, multiline text, edit persistence through SPA navigation, declined and accepted replacement passed. Current edited text matched actual clipboard readback after Copy (superseding the earlier mismatched readback). Regeneration during an edit preserved the latest draft. Real persistent fixture quotas produced the visible AI-limit/general-guidance state without discarding the edited advisory.
+- Clipboard denial: this IAB ignored the fixture's clipboard-write Permissions-Policy restriction, so that restriction alone did not test failure. Explicit fixture-only synthetic rejection (`--deny-clipboard`) then produced the manual-copy message and selectionStart=0/selectionEnd=value.length. No production clipboard API or permissions were changed.
+- Home: all five activities submitted with locality/equipment/sensitivity omitted and displayed the appropriate reviewed action. Specifying existing outdoor exhaust selected its action under a synthetic validated model response. Fresh regional source/time text displayed correctly after the retrieval-clock fix. Changing inputs marked prior output; missing evidence and limited AI stayed labeled. Expanded support and 320 px/768 px rendering fit; visible keyboard focus reached the next disclosure.
+- Outdoor: all five activities, unselected initial state, missing-activity validation, jogging no-result state, mapped child/sports/family options, three-first/local expansion, correct destination/mode Maps URLs, source/hour/access uncertainty and precautions-first order passed. No real route time or comparative activity window was claimed.
+
+Reproduce ordinary no-AI fallback with `node scripts/browser-fixture.ts`; use `--gemini-fixture` for clearly labeled synthetic structured responses and persistent disposable test quotas, and `--deny-clipboard` for explicit clipboard failure injection. These switches are confined to the loopback script, not the production Worker. Disposable fixture restarts are not live quota resets. The actual live-validation DB/session is separate and never reset.
+
+Remaining: Community four-scenario live evidence (two successful, two pending), Home/Outdoor material-context live evidence, confirmed 200% text zoom, full keyboard/device matrix and remaining release acceptance. No fixture is used to mark live requirements complete.

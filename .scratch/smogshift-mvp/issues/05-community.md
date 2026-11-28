@@ -57,3 +57,5 @@ Added all four unselected scenarios, LF/Unicode character counter, optional role
 
 28 November checkpoint: two protected live scenarios passed (construction dust, waste burning); vehicle idling hit persistent session/hour quota and returned guidance, cleaning dust pending real quota expiry. Browser edit/declined replacement passed; copy feedback passed but clipboard readback mismatched and remains unverified. Four-scenario acceptance and complete browser matrix remain outstanding. Evidence and resumable harness are committed; no quota bypass or default dispatch enablement.
 
+
+Browser continuation: exact 499/500/501 supplementary-Unicode counters, draft/navigation persistence, accepted/declined replacement, pending-generation edits, actual current-text clipboard readback, simulated clipboard-denial selection and fixture quota fallback pass. See docs/BROWSER_VALIDATION.md. Live four-scenario requirement still incomplete; no fixture substitutes for live evidence.
