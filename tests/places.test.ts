@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { parseDestinationDataset } from '../src/domain/places.ts';
 import { discoverDestinations, type Destination } from '../src/domain/places.ts';
 
 // Synthetic fixtures only. Coordinates here do not establish actual destinations.
@@ -24,6 +26,20 @@ test('nearby discovery excludes restricted and incompatible destinations and pre
   assert.equal(result[0].access, 'unknown');
   assert.equal(result[0].straightLineKm, 0);
   assert.ok(!('aqi' in result[0]));
+});
+
+test('source-backed Mumbai dataset preserves provenance and unknown access/hours without fabricated AQI',()=>{
+  const dataset=JSON.parse(readFileSync('public/data/mumbai-places.json','utf8'));
+  const places=parseDestinationDataset(dataset);
+  assert.ok(places.length>=12);
+  assert.ok(places.some(place=>place.id==='osm/way/31144254' && place.name==="Joggers' Park"));
+  assert.ok(places.some(place=>place.id==='osm/way/113711205' && place.name==='Shivaji Park'));
+  assert.ok(places.every(place=>place.hours.status==='unknown' && place.access==='unknown'));
+  assert.throws(()=>parseDestinationDataset({...dataset,places:[{...dataset.places[0],latitude:NaN}]}));
+  assert.throws(()=>parseDestinationDataset({...dataset,places:[{...dataset.places[0],sourceUrl:'https://evil.test'}]}));
+  assert.throws(()=>parseDestinationDataset({...dataset,places:[dataset.places[0],dataset.places[0]]}));
+  assert.ok(discoverDestinations(places,{latitude:19.06,longitude:72.83,radiusKm:3,activity:'children-play'}).length>0);
+  assert.ok(discoverDestinations(places,{latitude:18.93,longitude:72.83,radiusKm:3,activity:'walking'}).length>0);
 });
 
 test('a walking-only park does not become a jogging destination merely from its mapped kind', () => {

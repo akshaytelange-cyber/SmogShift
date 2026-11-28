@@ -17,6 +17,33 @@ export interface Destination {
   retrievedAt: string;
 }
 
+export function parseDestinationDataset(value: unknown): Destination[] {
+  if (!value || typeof value !== 'object' || !('places' in value) || !Array.isArray(value.places)
+    || !('license' in value) || value.license !== 'ODbL-1.0') throw new Error('Invalid destination dataset');
+  const ids=new Set<string>();
+  const places:Destination[]=[];
+  for(const item of value.places) {
+    if(!item || typeof item!=='object') throw new Error('Invalid destination');
+    const place:Partial<Destination>=item;
+    if(typeof place.id!=='string' || !/^osm\/(node|way|relation)\/\d+$/.test(place.id) || ids.has(place.id)
+      || typeof place.name!=='string' || !place.name.trim() || place.name.length>200
+      || typeof place.latitude!=='number' || !Number.isFinite(place.latitude) || place.latitude<18.89 || place.latitude>19.15
+      || typeof place.longitude!=='number' || !Number.isFinite(place.longitude) || place.longitude<72.79 || place.longitude>72.90
+      || !place.kind || !['park','playground','recreation_ground','pitch','garden'].includes(place.kind)
+      || !Array.isArray(place.activities) || !place.activities.length || !place.activities.every(activity=>Object.hasOwn(activityKinds,activity))
+      || !place.activityEvidence || !['source-supported','type-heuristic'].includes(place.activityEvidence)
+      || !place.access || !['public','restricted','unknown'].includes(place.access)
+      || !place.hours || !['open','closed','unknown'].includes(place.hours.status)
+      || !(place.hours.raw===null || (typeof place.hours.raw==='string' && place.hours.raw.length<=500))
+      || place.sourceUrl!==`https://www.openstreetmap.org/${place.id.slice(4)}`
+      || typeof place.retrievedAt!=='string' || !Number.isFinite(Date.parse(place.retrievedAt))) throw new Error('Invalid destination');
+    ids.add(place.id);
+    places.push({id:place.id,name:place.name,latitude:place.latitude,longitude:place.longitude,kind:place.kind,
+      activities:place.activities,activityEvidence:place.activityEvidence,access:place.access,hours:place.hours,sourceUrl:place.sourceUrl,retrievedAt:place.retrievedAt});
+  }
+  return places;
+}
+
 const activityKinds: Record<OutdoorActivity, readonly PlaceKind[]> = {
   walking: ['park', 'garden', 'recreation_ground'],
   jogging: ['park', 'recreation_ground'],

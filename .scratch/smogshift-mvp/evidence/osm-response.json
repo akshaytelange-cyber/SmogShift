@@ -1,0 +1,1942 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-28T11:43:51Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 347197414,
+      "lat": 19.0608322,
+      "lon": 72.8229921,
+      "tags": {
+        "access": "yes",
+        "leisure": "playground",
+        "name": "Jamshedi Garden"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2930734687,
+      "lat": 18.9512251,
+      "lon": 72.8298996,
+      "tags": {
+        "leisure": "park",
+        "name": "green park"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3202779969,
+      "lat": 18.949838,
+      "lon": 72.8397419,
+      "tags": {
+        "leisure": "park",
+        "name": "SK Nizam Park"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3202928822,
+      "lat": 19.019633,
+      "lon": 72.8628095,
+      "tags": {
+        "leisure": "park",
+        "name": "santi park"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3213866932,
+      "lat": 19.0503408,
+      "lon": 72.8914636,
+      "tags": {
+        "leisure": "park",
+        "name": "sng paark"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3216995577,
+      "lat": 19.0516917,
+      "lon": 72.8798237,
+      "tags": {
+        "leisure": "playground",
+        "name": "Ground"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5330860952,
+      "lat": 18.9246548,
+      "lon": 72.8304766,
+      "tags": {
+        "leisure": "park",
+        "name": "Sabina Chandrashekhar Memorial Municipal Garden and Playground"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6881057802,
+      "lat": 19.1352022,
+      "lon": 72.8481451,
+      "tags": {
+        "leisure": "park",
+        "name": "Manas Serological Institute Blood Bank",
+        "opening_hours": "24/7",
+        "operator:type": "ngo"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8202732141,
+      "lat": 19.080562,
+      "lon": 72.8614154,
+      "tags": {
+        "leisure": "park",
+        "name": "Kalina University Campus Park",
+        "opening_hours": "Mo-Sa 08:00-18:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9543574917,
+      "lat": 19.0773625,
+      "lon": 72.8661478,
+      "tags": {
+        "description": "Garden",
+        "leisure": "park",
+        "name": "Sunder Nagar Garden",
+        "opening_hours": "2hrs"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10268915662,
+      "lat": 19.1358725,
+      "lon": 72.8560273,
+      "tags": {
+        "leisure": "park",
+        "name": "rajaram garden"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11176138118,
+      "lat": 19.107091,
+      "lon": 72.8639396,
+      "tags": {
+        "leisure": "park",
+        "name": "sbi"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11182699703,
+      "lat": 19.1067556,
+      "lon": 72.8639564,
+      "tags": {
+        "leisure": "park",
+        "name": "nana nani park",
+        "operator:type": "public"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11217402650,
+      "lat": 19.0924542,
+      "lon": 72.8831198,
+      "tags": {
+        "access": "yes",
+        "description": "sid",
+        "leisure": "park",
+        "name": "bialbazzar",
+        "opening_hours": "Mo-Fr 09:00-18:00",
+        "operator:type": "public"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11389401162,
+      "lat": 19.1216305,
+      "lon": 72.8509955,
+      "tags": {
+        "leisure": "park",
+        "name": "chanai park"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11394085300,
+      "lat": 18.9696231,
+      "lon": 72.8071474,
+      "tags": {
+        "leisure": "park",
+        "name": "Central Lawn",
+        "opening_hours": "Mo-Su 09:00-21:00",
+        "operator:type": "public"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11430420743,
+      "lat": 19.0267688,
+      "lon": 72.8366692,
+      "tags": {
+        "access": "yes",
+        "leisure": "park",
+        "name": "Shivaji Park",
+        "opening_hours": "Mo-Sa 08:00-18:00",
+        "operator:type": "public"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11430476639,
+      "lat": 19.1340372,
+      "lon": 72.8261182,
+      "tags": {
+        "access": "yes",
+        "leisure": "park",
+        "name": "svp garden",
+        "opening_hours": "Mo-Su 09:00-21:00",
+        "operator:type": "government"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11451948926,
+      "lat": 19.0266339,
+      "lon": 72.83538,
+      "tags": {
+        "leisure": "park",
+        "name": "Veer Baji Prabhu Udyan"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11580475271,
+      "lat": 19.0976969,
+      "lon": 72.8874556,
+      "tags": {
+        "leisure": "park",
+        "name": "gandi park"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11698050929,
+      "lat": 19.1136539,
+      "lon": 72.8965205,
+      "tags": {
+        "leisure": "park",
+        "name": "Elder's Park"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12394169110,
+      "lat": 19.1451735,
+      "lon": 72.8624328,
+      "tags": {
+        "description": "Indian School of Calisthenics (ISC) in Goregaon, Mumbai – your gateway to innovative Calisthenics and Fitness training.",
+        "leisure": "park",
+        "name": "Indian School of Calisthenics Park",
+        "opening_hours": "06:00 am- 10:00 am, 05:00 pm -10:00 pm (Monday to Saturday)",
+        "operator:type": "public"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12415461271,
+      "lat": 19.0748427,
+      "lon": 72.8429839,
+      "tags": {
+        "leisure": "park",
+        "name": "NSm park",
+        "opening_hours": "Mo-Sa 08:00-18:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12483993342,
+      "lat": 18.9678331,
+      "lon": 72.8268608,
+      "tags": {
+        "leisure": "park",
+        "name": "sadiya"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12536558507,
+      "lat": 19.1349659,
+      "lon": 72.8474338,
+      "tags": {
+        "leisure": "park",
+        "name": "jogeshwari park"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12536558508,
+      "lat": 19.1342706,
+      "lon": 72.8480475,
+      "tags": {
+        "leisure": "park",
+        "name": "jogeshwari park"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12555158943,
+      "lat": 18.9721466,
+      "lon": 72.8246266,
+      "tags": {
+        "access": "permissive",
+        "leisure": "park",
+        "name": "YMCA Ground",
+        "opening_hours": "Mo-Su 09:00-21:00",
+        "operator:type": "private"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12558331702,
+      "lat": 19.0607059,
+      "lon": 72.8723615,
+      "tags": {
+        "leisure": "park",
+        "name": "sasuri aden park",
+        "opening_hours": "Mo-Fr 09:00-17:00",
+        "operator:type": "public"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12564732270,
+      "lat": 18.9697183,
+      "lon": 72.8205251,
+      "tags": {
+        "leisure": "park",
+        "name": "kalingana park",
+        "opening_hours": "Mo-Su 09:00-21:00",
+        "operator:type": "public"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12811693918,
+      "lat": 19.0469217,
+      "lon": 72.8551898,
+      "tags": {
+        "leisure": "playground",
+        "name": "Holi Maidan"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12855116225,
+      "lat": 19.0729982,
+      "lon": 72.8983612,
+      "tags": {
+        "access": "private",
+        "leisure": "pitch",
+        "name": "Open Table Tennis",
+        "sport": "table_tennis"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12855119060,
+      "lat": 19.0723967,
+      "lon": 72.898239,
+      "tags": {
+        "access": "private",
+        "leisure": "pitch",
+        "name": "Chess Board",
+        "sport": "chess"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13088720351,
+      "lat": 19.1099537,
+      "lon": 72.8618616,
+      "tags": {
+        "leisure": "park",
+        "name": "park",
+        "opening_hours": "Mo-Su 09:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13352965912,
+      "lat": 19.1361088,
+      "lon": 72.8545331,
+      "tags": {
+        "access": "yes",
+        "leisure": "park",
+        "name": "Rajaram Garden",
+        "opening_hours": "Mo-Su 06:00-10:00AM Mo-Su 06:00-10:00PM"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13506262075,
+      "lat": 19.0072191,
+      "lon": 72.8136484,
+      "tags": {
+        "leisure": "park",
+        "name": "Worli Dome"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13644298633,
+      "lat": 18.9040347,
+      "lon": 72.8074255,
+      "tags": {
+        "leisure": "pitch",
+        "name": "Hockey Ground",
+        "sport": "field_hockey"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14162957100,
+      "lat": 19.1199773,
+      "lon": 72.8958729,
+      "tags": {
+        "leisure": "park",
+        "name": "MCGM PARK RAHEJA VIHAR"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14251148850,
+      "lat": 19.0898823,
+      "lon": 72.8974019,
+      "tags": {
+        "leisure": "park",
+        "name": "Tranquil homes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 28845641,
+      "center": {
+        "lat": 18.9244678,
+        "lon": 72.8287161
+      },
+      "tags": {
+        "leisure": "pitch",
+        "name": "Cooperage Football Ground",
+        "sport": "soccer"
+      }
+    },
+    {
+      "type": "way",
+      "id": 31144254,
+      "center": {
+        "lat": 19.0594624,
+        "lon": 72.8213636
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Joggers' Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 31291194,
+      "center": {
+        "lat": 19.0629469,
+        "lon": 72.8333181
+      },
+      "tags": {
+        "landuse": "recreation_ground",
+        "leisure": "pitch",
+        "name": "St Theresa's Ground",
+        "sport": "multi"
+      }
+    },
+    {
+      "type": "way",
+      "id": 38718166,
+      "center": {
+        "lat": 18.948306,
+        "lon": 72.7957589
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Joshi Ground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 38731826,
+      "center": {
+        "lat": 18.9514565,
+        "lon": 72.7930645
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Aditya Birla Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 38757942,
+      "center": {
+        "lat": 18.9578763,
+        "lon": 72.7990559
+      },
+      "tags": {
+        "description": "Park with jogging/walking tracks, tennis courts, gym/yoga studio, football field, children play area and running track.",
+        "leisure": "park",
+        "name": "Priyadarshini Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 38833383,
+      "center": {
+        "lat": 18.9694989,
+        "lon": 72.8022065
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Amarson's Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 38883141,
+      "center": {
+        "lat": 18.9566065,
+        "lon": 72.8048197
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Pherozeshah Mehta Gardens (Hanging Gardens)",
+        "opening_hours": "Mo-Su 05:00-21:00"
+      }
+    },
+    {
+      "type": "way",
+      "id": 38913637,
+      "center": {
+        "lat": 18.9988803,
+        "lon": 72.8139877
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Lal Bahadur Shastri Udyan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 39181022,
+      "center": {
+        "lat": 18.95502,
+        "lon": 72.8048767
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Kamala Nehru Park",
+        "opening_hours": "05:00-21:00"
+      }
+    },
+    {
+      "type": "way",
+      "id": 39220797,
+      "center": {
+        "lat": 19.002795,
+        "lon": 72.8190787
+      },
+      "tags": {
+        "leisure": "pitch",
+        "name": "Gandhi Maidan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 39487489,
+      "center": {
+        "lat": 19.0377645,
+        "lon": 72.8445727
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Desai Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 39490158,
+      "center": {
+        "lat": 19.0424621,
+        "lon": 72.8189437
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Bandra Fort",
+        "operator:type": "public"
+      }
+    },
+    {
+      "type": "way",
+      "id": 40070337,
+      "center": {
+        "lat": 19.0598357,
+        "lon": 72.8444517
+      },
+      "tags": {
+        "access": "yes",
+        "leisure": "playground",
+        "name": "Shivaji Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 40291467,
+      "center": {
+        "lat": 18.9154218,
+        "lon": 72.8222886
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "CPRA Greens"
+      }
+    },
+    {
+      "type": "way",
+      "id": 40579879,
+      "center": {
+        "lat": 18.9448107,
+        "lon": 72.8234829
+      },
+      "tags": {
+        "leisure": "pitch",
+        "name": "Parsi Gymkhana Cricket Ground",
+        "sport": "cricket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 40579909,
+      "center": {
+        "lat": 18.9485916,
+        "lon": 72.8209283
+      },
+      "tags": {
+        "leisure": "pitch",
+        "name": "Police Gymkhana Cricket Ground",
+        "sport": "cricket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 40729880,
+      "center": {
+        "lat": 18.9732738,
+        "lon": 72.8240105
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Baby Garden",
+        "opening_hours": "Mo-Fr 08:00-17:00",
+        "operator:type": "public"
+      }
+    },
+    {
+      "type": "way",
+      "id": 40743182,
+      "center": {
+        "lat": 18.9319765,
+        "lon": 72.8350219
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Horniman Circle Garden",
+        "opening_hours": "sunrise-sunset"
+      }
+    },
+    {
+      "type": "way",
+      "id": 40748778,
+      "center": {
+        "lat": 18.9623097,
+        "lon": 72.8102102
+      },
+      "tags": {
+        "landuse": "recreation_ground",
+        "leisure": "park",
+        "name": "August Kranti Maidan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 41388321,
+      "center": {
+        "lat": 18.9449993,
+        "lon": 72.7932876
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Banganga Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 46722125,
+      "center": {
+        "lat": 18.9997522,
+        "lon": 72.8389527
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Nare Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 48055336,
+      "center": {
+        "lat": 18.9747267,
+        "lon": 72.8059492
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Johnson & Johnson Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 48758957,
+      "center": {
+        "lat": 18.9722577,
+        "lon": 72.8184302
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Vasant Dada Patil Udyan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 48865103,
+      "center": {
+        "lat": 18.972055,
+        "lon": 72.8243738
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "YMCA Ground",
+        "operator:type": "private"
+      }
+    },
+    {
+      "type": "way",
+      "id": 48865202,
+      "center": {
+        "lat": 18.9744122,
+        "lon": 72.8270982
+      },
+      "tags": {
+        "leisure": "playground",
+        "name": "J Maidan",
+        "opening_hours": "Mo-Su 08:00-18:00"
+      }
+    },
+    {
+      "type": "way",
+      "id": 49014347,
+      "center": {
+        "lat": 19.0807277,
+        "lon": 72.8615562
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "kalina university"
+      }
+    },
+    {
+      "type": "way",
+      "id": 49176399,
+      "center": {
+        "lat": 18.9106238,
+        "lon": 72.8239881
+      },
+      "tags": {
+        "access": "yes",
+        "leisure": "park",
+        "name": "Mumbai Port Trust Garden",
+        "opening_hours": "Mo-Su 06:00-22:00"
+      }
+    },
+    {
+      "type": "way",
+      "id": 49681502,
+      "center": {
+        "lat": 19.0378192,
+        "lon": 72.85817
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "J.R Mehta Udyan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 49681509,
+      "center": {
+        "lat": 19.0440797,
+        "lon": 72.8630903
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "BEST Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 49681810,
+      "center": {
+        "lat": 19.0463082,
+        "lon": 72.8676536
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "P. Jawaharlal Nehru Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 49682798,
+      "center": {
+        "lat": 19.0525249,
+        "lon": 72.8614629
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Maharashtra Nature Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 55370105,
+      "center": {
+        "lat": 19.1262025,
+        "lon": 72.8363219
+      },
+      "tags": {
+        "leisure": "pitch",
+        "name": "Bhavan's Ground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 57672665,
+      "center": {
+        "lat": 18.9531754,
+        "lon": 72.8276571
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Kabutarkhana"
+      }
+    },
+    {
+      "type": "way",
+      "id": 72241443,
+      "center": {
+        "lat": 18.9580785,
+        "lon": 72.8281359
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Shreeman Kherajbhai Ladiwala Chowk"
+      }
+    },
+    {
+      "type": "way",
+      "id": 72284665,
+      "center": {
+        "lat": 18.960508,
+        "lon": 72.8378109
+      },
+      "tags": {
+        "leisure": "playground",
+        "name": "Veer Sambhaji Maidan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 72547773,
+      "center": {
+        "lat": 18.9603627,
+        "lon": 72.8335814
+      },
+      "tags": {
+        "leisure": "playground",
+        "name": "Babula Tank Playground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 72547777,
+      "center": {
+        "lat": 18.9616323,
+        "lon": 72.8379518
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Sitaram Shinoy Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 72880065,
+      "center": {
+        "lat": 19.1131118,
+        "lon": 72.8332678
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Tilak Udyan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 72880066,
+      "center": {
+        "lat": 19.1123667,
+        "lon": 72.833418
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Ecole Mondial Ground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 73052812,
+      "center": {
+        "lat": 19.1047889,
+        "lon": 72.8306353
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Pushpa Narsee Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 73052817,
+      "center": {
+        "lat": 19.1047218,
+        "lon": 72.8313702
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "OPEN GARDENAL SPACES"
+      }
+    },
+    {
+      "type": "way",
+      "id": 74860283,
+      "center": {
+        "lat": 19.1369672,
+        "lon": 72.8212505
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Bharatratna Doctor Babasaheb Ambedkar Kridangan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 74861532,
+      "center": {
+        "lat": 19.1348103,
+        "lon": 72.8218529
+      },
+      "tags": {
+        "access": "yes",
+        "leisure": "playground",
+        "name": "Vighneshwar Udyan",
+        "opening_hours": "Mo-Su 08:00-22:00"
+      }
+    },
+    {
+      "type": "way",
+      "id": 97371054,
+      "center": {
+        "lat": 18.9435924,
+        "lon": 72.824318
+      },
+      "tags": {
+        "leisure": "playground",
+        "name": "Shri BhagwandasTodi Children  Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 97372644,
+      "center": {
+        "lat": 18.9424729,
+        "lon": 72.8275639
+      },
+      "tags": {
+        "description": "Green Park",
+        "leisure": "park",
+        "name": "Walter De Souza Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 107213234,
+      "center": {
+        "lat": 19.0692581,
+        "lon": 72.8978688
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Tilak Nagar Municipal Ground/ Sahyadri Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 107607525,
+      "center": {
+        "lat": 18.9457174,
+        "lon": 72.8229066
+      },
+      "tags": {
+        "leisure": "pitch",
+        "name": "Islam Gymkhana Cricket Ground",
+        "sport": "cricket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 112675802,
+      "center": {
+        "lat": 19.0201251,
+        "lon": 72.8538406
+      },
+      "tags": {
+        "landuse": "recreation_ground",
+        "leisure": "park",
+        "name": "Garden E, Five Gardens"
+      }
+    },
+    {
+      "type": "way",
+      "id": 113472641,
+      "center": {
+        "lat": 18.9893531,
+        "lon": 72.8351332
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Mahatma Gandhi Udyan",
+        "operator:type": "government_facility-public"
+      }
+    },
+    {
+      "type": "way",
+      "id": 113472644,
+      "center": {
+        "lat": 18.9907537,
+        "lon": 72.8360584
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "GaramKhada Maidan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 113561022,
+      "center": {
+        "lat": 18.9889924,
+        "lon": 72.8442663
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "poonam park",
+        "opening_hours": "03:00-07:00"
+      }
+    },
+    {
+      "type": "way",
+      "id": 113566065,
+      "center": {
+        "lat": 19.0065272,
+        "lon": 72.8423877
+      },
+      "tags": {
+        "leisure": "pitch",
+        "name": "Saint Xavier's Football Ground",
+        "sport": "soccer"
+      }
+    },
+    {
+      "type": "way",
+      "id": 113696486,
+      "center": {
+        "lat": 19.0213807,
+        "lon": 72.8424612
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Veer Hutatma Bhai Kotwal Udyan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 113700140,
+      "center": {
+        "lat": 19.1231323,
+        "lon": 72.8857278
+      },
+      "tags": {
+        "landuse": "recreation_ground",
+        "leisure": "park",
+        "name": "Bharatvan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 113711205,
+      "center": {
+        "lat": 19.0272817,
+        "lon": 72.838188
+      },
+      "tags": {
+        "landuse": "recreation_ground",
+        "leisure": "park",
+        "name": "Shivaji Park",
+        "operator:type": "government"
+      }
+    },
+    {
+      "type": "way",
+      "id": 115840000,
+      "center": {
+        "lat": 19.026921,
+        "lon": 72.8535221
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Kedarnath Guruju Udyan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 116342814,
+      "center": {
+        "lat": 19.022044,
+        "lon": 72.8583589
+      },
+      "tags": {
+        "landuse": "recreation_ground",
+        "leisure": "park",
+        "name": "Bhuva Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 118555660,
+      "center": {
+        "lat": 19.0183179,
+        "lon": 72.8581597
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Maharshi Karve Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 151256440,
+      "center": {
+        "lat": 19.0821808,
+        "lon": 72.831583
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Muktanand Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 151256449,
+      "center": {
+        "lat": 19.0777424,
+        "lon": 72.8306578
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Rotary Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 151355179,
+      "center": {
+        "lat": 19.0718932,
+        "lon": 72.8244714
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Union Park Eco Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 151364632,
+      "center": {
+        "lat": 19.0734098,
+        "lon": 72.8251437
+      },
+      "tags": {
+        "leisure": "pitch",
+        "name": "Shuttle Court",
+        "sport": "tennis"
+      }
+    },
+    {
+      "type": "way",
+      "id": 152242147,
+      "center": {
+        "lat": 19.0268562,
+        "lon": 72.8554057
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "B.N. Maheshwari Udyan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 152314740,
+      "center": {
+        "lat": 19.0561387,
+        "lon": 72.8977644
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Late Shri D.K. Sandu Udyan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 152317226,
+      "center": {
+        "lat": 18.928316,
+        "lon": 72.824922
+      },
+      "tags": {
+        "description": "Park and Memorial to the father of the Nation.",
+        "leisure": "park",
+        "name": "Mahatma Gandhi Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 192598441,
+      "center": {
+        "lat": 19.0675371,
+        "lon": 72.8224619
+      },
+      "tags": {
+        "leisure": "playground",
+        "name": "Rajwanti Modi Children's Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 196092387,
+      "center": {
+        "lat": 19.1372911,
+        "lon": 72.8141494
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Late Dattaram Narayan Kaskar Udyan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 196092407,
+      "center": {
+        "lat": 19.1377142,
+        "lon": 72.8158301
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Swatantra Senani Janardan Rama Patil Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 196092409,
+      "center": {
+        "lat": 19.0841005,
+        "lon": 72.8340111
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Lions Juhu Garden",
+        "opening_hours": "Mo-Su 08:00-12:00,17:00-20:00"
+      }
+    },
+    {
+      "type": "way",
+      "id": 196622070,
+      "center": {
+        "lat": 19.1396585,
+        "lon": 72.8132472
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Laxmikant Berde Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 196848187,
+      "center": {
+        "lat": 19.1276784,
+        "lon": 72.8183949
+      },
+      "tags": {
+        "fee": "yes",
+        "leisure": "park",
+        "name": "Nana Nani Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 197495138,
+      "center": {
+        "lat": 19.0619006,
+        "lon": 72.8810838
+      },
+      "tags": {
+        "leisure": "pitch",
+        "name": "Kurla Playground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 197497798,
+      "center": {
+        "lat": 19.0540088,
+        "lon": 72.8797201
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Rink Football Ground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 197501191,
+      "center": {
+        "lat": 19.056056,
+        "lon": 72.880383
+      },
+      "tags": {
+        "leisure": "pitch",
+        "name": "ATI cricket Ground ( Bada Ground )"
+      }
+    },
+    {
+      "type": "way",
+      "id": 202391295,
+      "center": {
+        "lat": 19.0539632,
+        "lon": 72.8801209
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Fountain Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 202555849,
+      "center": {
+        "lat": 19.1395288,
+        "lon": 72.829035
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Hemu Kalani Manoranjan Maidan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 202556929,
+      "center": {
+        "lat": 19.1455869,
+        "lon": 72.8211666
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Chattrapati Shivaji Joggers Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 202917754,
+      "center": {
+        "lat": 19.0643197,
+        "lon": 72.8341143
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Patwardhan Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 203053317,
+      "center": {
+        "lat": 19.1375833,
+        "lon": 72.8154302
+      },
+      "tags": {
+        "leisure": "pitch",
+        "name": "Badminton",
+        "sport": "badminton"
+      }
+    },
+    {
+      "type": "way",
+      "id": 203054035,
+      "center": {
+        "lat": 19.137679,
+        "lon": 72.8162861
+      },
+      "tags": {
+        "leisure": "pitch",
+        "name": "Badminton",
+        "sport": "badminton"
+      }
+    },
+    {
+      "type": "way",
+      "id": 203215478,
+      "center": {
+        "lat": 19.0545195,
+        "lon": 72.8746965
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Muktadevi Manoranjan Udyan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 203474436,
+      "center": {
+        "lat": 19.0507573,
+        "lon": 72.8687364
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Play Area"
+      }
+    },
+    {
+      "type": "way",
+      "id": 204884637,
+      "center": {
+        "lat": 19.1321248,
+        "lon": 72.8227463
+      },
+      "tags": {
+        "fee": "yes",
+        "leisure": "park",
+        "name": "Chacha Nehru Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 205196571,
+      "center": {
+        "lat": 19.0149946,
+        "lon": 72.8215121
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Worli Sports Club"
+      }
+    },
+    {
+      "type": "way",
+      "id": 206832495,
+      "center": {
+        "lat": 19.1433868,
+        "lon": 72.8214744
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Pramod Mahajan Krirangan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 206957359,
+      "center": {
+        "lat": 19.1392301,
+        "lon": 72.8366129
+      },
+      "tags": {
+        "description": "Park on Veera Desai Road and Industrial Area",
+        "landuse": "recreation_ground",
+        "leisure": "park",
+        "name": "The Grand Hamvi Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 207201151,
+      "center": {
+        "lat": 19.0608357,
+        "lon": 72.8308064
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Guru Nanak Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 207318952,
+      "center": {
+        "lat": 18.9257208,
+        "lon": 72.8288833
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Cooperage Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 207318955,
+      "center": {
+        "lat": 18.9228842,
+        "lon": 72.8338002
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "BMC Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 216492439,
+      "center": {
+        "lat": 19.0425174,
+        "lon": 72.8638508
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Rani Laxmi Bai Udyan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 220870519,
+      "center": {
+        "lat": 19.0608393,
+        "lon": 72.8230049
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Katrak Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 222786092,
+      "center": {
+        "lat": 19.0629766,
+        "lon": 72.8896059
+      },
+      "tags": {
+        "leisure": "playground",
+        "name": "adarsha vidyalaya school ground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 228355361,
+      "center": {
+        "lat": 19.0469047,
+        "lon": 72.8552253
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Holi Maidan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 230784610,
+      "center": {
+        "lat": 19.1076279,
+        "lon": 72.8271083
+      },
+      "tags": {
+        "leisure": "playground",
+        "name": "Markandari Mehta Maidan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 230810029,
+      "center": {
+        "lat": 19.1273435,
+        "lon": 72.8197631
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Sheila Raheja Park",
+        "opening_hours": "05:30-10:30, 17:00-21:00"
+      }
+    },
+    {
+      "type": "way",
+      "id": 235864151,
+      "center": {
+        "lat": 19.0902774,
+        "lon": 72.8877399
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Nana Nani Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 235923272,
+      "center": {
+        "lat": 19.061065,
+        "lon": 72.8329705
+      },
+      "tags": {
+        "leisure": "pitch",
+        "name": "Duruelo Convent High School Playground",
+        "sport": "multi"
+      }
+    },
+    {
+      "type": "way",
+      "id": 236169345,
+      "center": {
+        "lat": 19.0715198,
+        "lon": 72.8356653
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Madhu Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 236210021,
+      "center": {
+        "lat": 19.0422205,
+        "lon": 72.8711074
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Mala Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 236210023,
+      "center": {
+        "lat": 19.041451,
+        "lon": 72.8709695
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Mala Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 236263205,
+      "center": {
+        "lat": 19.0532823,
+        "lon": 72.8462856
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Nandadeep Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 236394151,
+      "center": {
+        "lat": 19.0388545,
+        "lon": 72.8486411
+      },
+      "tags": {
+        "leisure": "pitch",
+        "name": "Shahu Nagar Playground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 237025762,
+      "center": {
+        "lat": 19.0564255,
+        "lon": 72.8273232
+      },
+      "tags": {
+        "leisure": "pitch",
+        "name": "St Andrews' Turf Park",
+        "sport": "soccer"
+      }
+    },
+    {
+      "type": "way",
+      "id": 237025774,
+      "center": {
+        "lat": 19.0569518,
+        "lon": 72.8272551
+      },
+      "tags": {
+        "leisure": "pitch",
+        "name": "St. Andrew's School Ground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 237027560,
+      "center": {
+        "lat": 19.0507286,
+        "lon": 72.8213099
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Central Garden",
+        "opening_hours": "Mo-Sa 06:00-10:00,16:00-19:45; PH off"
+      }
+    },
+    {
+      "type": "way",
+      "id": 245166433,
+      "center": {
+        "lat": 19.1409778,
+        "lon": 72.8241301
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Ganesh Maidan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 247601028,
+      "center": {
+        "lat": 19.1128181,
+        "lon": 72.8326105
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Smt. Ramdevi Sobhraj Bajaj Arya Vidya Mandir Ground",
+        "operator:type": "school"
+      }
+    },
+    {
+      "type": "way",
+      "id": 249860509,
+      "center": {
+        "lat": 19.1497355,
+        "lon": 72.830765
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Oshiwara Mahada Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 249860511,
+      "center": {
+        "lat": 19.145163,
+        "lon": 72.8269168
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Lokhandwala Garden",
+        "opening_hours": "05:00-12:00, 16:00-21:30"
+      }
+    },
+    {
+      "type": "way",
+      "id": 249872708,
+      "center": {
+        "lat": 19.1471525,
+        "lon": 72.8277513
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Garden Number 4"
+      }
+    },
+    {
+      "type": "way",
+      "id": 255362234,
+      "center": {
+        "lat": 19.0560682,
+        "lon": 72.8258479
+      },
+      "tags": {
+        "leisure": "pitch",
+        "name": "Peace Heaven Playground",
+        "sport": "soccer"
+      }
+    },
+    {
+      "type": "way",
+      "id": 255362235,
+      "center": {
+        "lat": 19.0545744,
+        "lon": 72.8304199
+      },
+      "tags": {
+        "description": "St, Stanislaus High School Sports Turf Ground",
+        "leisure": "pitch",
+        "name": "Astro Turf",
+        "sport": "multi"
+      }
+    },
+    {
+      "type": "way",
+      "id": 255387092,
+      "center": {
+        "lat": 19.1123921,
+        "lon": 72.8375019
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Ameet Satam Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 255387111,
+      "center": {
+        "lat": 19.1137074,
+        "lon": 72.8273284
+      },
+      "tags": {
+        "leisure": "pitch",
+        "name": "Utpal Shanghvi School Ground",
+        "sport": "multi"
+      }
+    },
+    {
+      "type": "way",
+      "id": 257439675,
+      "center": {
+        "lat": 19.1398356,
+        "lon": 72.86959
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Vijay Salaskar Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 259332584,
+      "center": {
+        "lat": 19.0276185,
+        "lon": 72.8809173
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Bhakti Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 262364794,
+      "center": {
+        "lat": 19.0731453,
+        "lon": 72.8281555
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Mahatma Jyotiba Phule Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 263226690,
+      "center": {
+        "lat": 18.9165537,
+        "lon": 72.8206986
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Bayview Marina"
+      }
+    },
+    {
+      "type": "way",
+      "id": 288413670,
+      "center": {
+        "lat": 18.9503008,
+        "lon": 72.8249634
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Navi wadi Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 288414125,
+      "center": {
+        "lat": 18.950594,
+        "lon": 72.824834
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Zaoba Wadi Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 288439040,
+      "center": {
+        "lat": 18.9493348,
+        "lon": 72.8221211
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "SK Patil Garden",
+        "opening_hours": "sunrise-sunset"
+      }
+    }
+  ]
+}

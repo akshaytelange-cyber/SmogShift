@@ -1,7 +1,7 @@
 # 07: Validate a usable attributed Mumbai destination set
 
 Status: ready-for-agent
-Implementation: partial; real dataset acquisition blocked
+Implementation: complete; source-backed subset with disclosed coverage limitations
 Priority: P0
 Blocked by: None (can start immediately)
 Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
@@ -20,10 +20,10 @@ Destination contracts, Outdoor rules and provider validation. A05, A10, A12. Pri
 
 ## Acceptance criteria
 
-- [ ] Representative checked Mumbai localities return real parks/playgrounds/recreational candidates appropriate to supported activities, with limitations documented.
-- [ ] Coordinates, stable IDs, provenance/access and activity compatibility are validated. Missing/ambiguous hours stay unknown and known closure is represented separately.
-- [ ] The extract and attribution comply with applicable terms and stay within the repository budget. Curated replacements are source-backed.
-- [ ] Fixtures prove deterministic radius/filter ordering, duplicates, restricted access, missing hours and no-result behavior. No destination receives invented AQI.
+- [x] Representative checked Mumbai localities return real parks/playgrounds/recreational candidates appropriate to supported activities, with limitations documented.
+- [x] Coordinates, stable IDs, provenance/access and activity compatibility are validated. Missing/ambiguous hours stay unknown and known closure is represented separately.
+- [x] The extract and attribution comply with applicable terms and stay within the repository budget. Curated replacements are source-backed.
+- [x] Fixtures prove deterministic radius/filter ordering, duplicates, restricted access, missing hours and no-result behavior. No destination receives invented AQI.
 
 ## Required tests
 
@@ -51,3 +51,5 @@ Created as a reviewable draft. Implementation has not started. Blocking edges ar
 
 Validation: all four discovery tests pass; typecheck, lint and build pass. Independent Standards review found no issues; Spec review identified generic parks being assumed jogging-compatible. Fixed with explicit activity lists and preserved activity-evidence qualifiers; walking-only-versus-jogging regression passes and re-review reports no outstanding findings. Real data acquisition, schema/provenance and manual map review remain blocking.
 
+
+28 November resumed checkpoint: final acquisition succeeded; curated 17 real OSM ways with source URLs/tags, finite centers, provenance and ODbL notices into public/data/mumbai-places.json. Four locality sample source pages and maps manually checked. All access/hours uncertainty preserved; capped-extract and sparse-activity coverage documented in docs/DESTINATION_VALIDATION.md, with 1/3/5 km sample counts. Five tests pass including real-data schema/discovery and prior behavior fixtures. No user-time Overpass, routes or place AQI. Acquisition budget exhausted; no automatic refresh. Ticket 07 complete with disclosed small-subset limitations; 08 unblocked after 02.

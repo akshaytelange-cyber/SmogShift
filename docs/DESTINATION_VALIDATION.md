@@ -51,3 +51,26 @@ For each retained candidate record the real `osm/<type>/<id>`, unmodified source
 Only source-supported activity mappings should be enabled: children's play needs playground evidence; sports needs a suitable sport/pitch/recreation facility rather than a generic green area. Walking/family-outing park suitability is a disclosed product heuristic, not a verified facility promise; jogging requires additional appropriate evidence or explicit uncertainty. No candidate receives invented AQI, route distance, travel time or opening hours.
 
 Pending manual checks: real candidates in more than one representative approved locality; feature/map comparison; entrance/access suitability; activity compatibility; coverage at proposed 1/3/5 km radii; dataset byte size and final attribution. Pending implementation verification is owned by the main agent: schema/discovery/activity/radius/access/hours/duplicate/no-result fixtures. This research task ran no discovery tests and added no code or dependencies. Ticket 07 cannot be marked fully validated from this checkpoint.
+
+## Resumed acquisition budget — 28 November 2026
+Owner authorised resumption after network changes. Official Overpass Commons and OSM copyright rechecked. Prior attempts remain counted: one final acquisition POST (third lifetime attempt), 25 s query limit, 8 MiB server cap, 160 elements, 40 s client timeout, no retries or alternate host. Status probe timed out but npm network works; this final bounded attempt will establish acquisition availability. Stop if it fails. No live per-user Overpass requests.
+
+
+## Verified offline dataset — 28 November 2026
+
+This section supersedes the acquisition blocker above. Final lifetime attempt 3 succeeded (HTTP 200, 41,257 response bytes). Acquisition file CreationTimeUtc: 2026-11-28T11:45:46.506Z; OSM source base: 2026-11-28T11:43:51Z. No further acquisition is authorised by the exhausted three-attempt budget. Exactly 160 records means possible truncation; no citywide completeness claim. Relevant source evidence is retained under .scratch/smogshift-mvp/evidence/osm-response.json with contact/unrelated tags removed.
+
+Curated 17 ways into public/data/mumbai-places.json (12,019 bytes), with ODbL notices and complete adapted data available at /data/mumbai-places.json when served. Offline regeneration: node scripts/curate-places.mjs. Excluded the apparent blood-bank mistag, school/club venues, private elements, ambiguous generic names and duplicate node representations (including Shivaji Park). Polygon centers are disclosed as bounding-box centers, never verified entrances. No current admission, fees or entrance guarantee is made. All access remains unknown in this subset; all hours remain unknown, including mapped raw hours not independently confirmed or interpreted for a requested interval.
+
+Manual browser source-and-map checks: Joggers Park way/31144254 v8 (Bandra/Naushad Ali Road), Shivaji Park way/113711205 v14 (Dadar, recreation ground and park), Cooperage Garden way/207318952 v2 (Colaba) and Lokhandwala Garden way/249860511 v6 (Andheri, raw split hours). Names/tags and rendered polygons agree with the acquired centers. This is map review, not an on-site access inspection. Walking/family park fit is an explicit type heuristic. Playground fit uses leisure=playground; sports candidates have sport-tagged pitches and uncertain access/bookings. Only Priyadarshini Park receives jogging based on its explicit source description of tracks; park names alone do not imply jogging.
+
+Coverage below uses the checked polygon center as a map anchor in each locality, not a claimed locality center or user origin. Counts are capped at five; order is walking / jogging / children-play / sports / family-outing.
+
+| Map anchor | 1 km | 3 km | 5 km |
+| --- | --- | --- | --- |
+| Bandra 19.0594624,72.8213636 | 1/0/1/1/2 | 4/0/1/1/5 | 5/0/1/1/5 |
+| Dadar 19.0272817,72.838188 | 1/0/0/0/1 | 3/0/0/0/3 | 5/0/1/1/5 |
+| Colaba 18.9257208,72.8288833 | 2/0/0/0/2 | 3/0/0/0/3 | 4/1/0/0/4 |
+| Andheri 19.145163,72.8269168 | 1/0/0/0/1 | 3/0/0/1/3 | 3/0/1/1/4 |
+
+The proposed 3 km default is usable for walking/family outings at these samples; jogging/play/sports coverage is sparse and must honestly return no candidates where absent. Do not widen radius automatically or invent facilities. Five discovery/schema tests pass, including malformed coordinates/source URLs/duplicate IDs, activity restrictions, closure, unknown hours, stable ordering and real-data samples. No AQI is attached to places. Final result attribution/rendering remains Ticket 11/12 work.

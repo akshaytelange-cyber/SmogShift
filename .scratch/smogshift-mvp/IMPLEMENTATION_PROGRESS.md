@@ -65,3 +65,7 @@ This section supersedes earlier environment blockers: workerd 2026-11-27 execute
 ## Persistent security checkpoint
 
 Ticket 02 complete locally: eight actual-D1 Worker HTTP security tests; total 21/21 passing, strict build/typecheck/lint and migration pass. See docs/QUOTA_SECURITY.md. All production providers remain unregistered/disabled. Ignored .dev.vars now contains a generated local signing secret and empty provider placeholders (no values logged). Tickets 03 and 06 unblocked for adapter/validation work; missing Gemini/CPCB keys are genuine live-evidence dependencies. Ticket 07 acquisition succeeded on its final budgeted attempt: HTTP 200, 41,257 bytes, 160 capped elements, source base time 2026-11-28T11:43:51Z. Curation, truncation disclosure, source/map checks and coverage remain pending.
+
+## Destination checkpoint
+
+Ticket 07 complete: 17 attributed real OSM ways, checked maps/source pages in four representative localities, explicit coordinate/access/hours uncertainty and sparse activity coverage. Full small adapted dataset plus notices is served from public/data; offline script reproduces it from sanitized evidence. Final acquisition budget exhausted. Five place tests pass. Ticket 08 now unblocked but live HeiGIT credentials/account-only reset and charging details remain absent. See docs/DESTINATION_VALIDATION.md for exact evidence and sample coverage.
