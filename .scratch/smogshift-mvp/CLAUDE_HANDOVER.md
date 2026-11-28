@@ -52,3 +52,7 @@ CPCB installed key does not establish station semantics/terms/quota: observation
 ## Shutdown state
 
 Owned Worker session96161 stopped; no8787 listener found. No fixture server started this pass. Normal dispatch verified false without printing secrets. Isolated switch last verified false; deferred preflight did not enable it. No quota reset, paid service, public deployment, push or external publication. Source/evidence saved; final Git commits are the authoritative handover. Stop after producing this checkpoint per owner instruction.
+
+## Claude Code continuation (28 November, late evening)
+
+See IMPLEMENTATION_PROGRESS.md "Claude Code continuation" for commits d758e75..735f40b, the exact live-validation schedule for 29 November (first legitimate pair after 19:31 IST, session cookie expires then and the harness creates its successor), and the owner decisions on deployment and demo quota. Commits use the local placeholder identity Claude Code <claude-code@local>, mirroring Codex's.

@@ -96,8 +96,7 @@ export function regionalWindow(
   if (inRange.length < 2) return none('too-few-steps');
   const values = inRange.map(step => step.value!);
   const lowest = Math.min(...values), highest = Math.max(...values);
-  if (lowest === highest) return none('evidence');
-  if ((highest - lowest) / highest < MATERIAL_RELATIVE_DIFFERENCE) return {
+  if (lowest === highest || (highest - lowest) / highest < MATERIAL_RELATIVE_DIFFERENCE) return {
     kind: 'similar' as const, lowest, highest, metric: evidence.metric, unit: evidence.unit,
     reason: 'Regional forecast estimates change little across your time range, so no time is singled out as better.'
   };

@@ -178,3 +178,26 @@ Live/provider limits: read-only protected Outdoor preflight deferred without pro
 Safety/stop state: normal EXTERNAL_API_ENABLED=false verified without displaying credentials; isolated live harness restores its D1 switch off and no new live run was authorized by preflight. Session server 96161 stopped; no listener on 8787 at handover. No fixture server started this pass. No billing, new dependency, paid fallback, native Impeccable engine/hooks, push or public deployment. User-owned untracked .agents/ and .claude/ remain untouched.
 
 Exact recommended next action: read CLAUDE_HANDOVER.md, inspect the saved current screenshots and run the existing regression suite once against this saved UI diff. Then query the preserved quota ledger with the existing read-only preflight; only when two-request headroom legitimately exists resume the existing guarded live harness for failed/pending Community cases and outstanding Home/Outdoor material-context validation. Do not rebuild working feature journeys or revisit completed Ticket 03. Finish remaining scoped UI/accessibility verification before closing Ticket 12. Keep dispatch off outside controlled validation and stop owned servers afterward.
+
+## Claude Code continuation — 28 November 2026, 22:00–23:00 IST
+
+Handover verified: HEAD 377c412, only user-owned .agents/ and .claude/ untracked (a .claude/launch.json for local previews was added there, unstaged). Outstanding regression rerun against Codex's UI diff: 39/39 pass.
+
+Commits: d758e75 model-step comparative windows (Outdoor interval, Home airing-out 12 h) with "similar"/short-range states, digit-free model context, demo guide; 918ac1a named live harness cases and expiry-aware session reuse; 2eb9495 air panel leads with forecast and next-lower time, visible "AI explanation for your choices" label, clock fix; 735f40b static security headers. 43/43 tests, typecheck, lint, UI guard pass. Window rationale: docs/ENVIRONMENT_VALIDATION.md (final section). Tickets 10 and 11 window criteria now checked; their live criteria remain open.
+
+Browser bugs found and fixed: server window evaluation used a clock read after the forecast fetch, so a "start now" range always looked past (covered by a test); air panel clock predated new evidence. Outdoor model context previously carried kilometre figures, raw hours text and validator-banned phrases while the output validator rejects any digit; that is a plausible, unproven cause of the earlier live Outdoor "unavailable".
+
+Release checks: exact-match secret scan clean (tracked, all history, dist); size 0.77 MB tracked; CSP verified in local wrangler. Deployment review: wrangler.jsonc has workers_dev=false and no routes (a deploy would have no reachable URL without a custom domain; enabling the free workers.dev address is an owner decision under Ticket 13), placeholder D1 ID, EXTERNAL_API_ENABLED var false plus D1 switch. Google Fonts requests disclose visitor IPs to Google (allowed in CSP; self-hosting would need font files).
+
+### Live validation schedule (read-only ledger query, 22:11 IST)
+
+Validation session: 9 Gemini requests charged; 5 leave the rolling day at 29 Nov 19:31 IST, 4 at 20:32 IST. The session cookie itself expires 29 Nov 19:31 IST; the harness then creates its successor (genuine expiry, logged). Every attempt still costs 2 requests against 5/hour and 10/rolling day, so at most 5 cases fit before about 22:35 IST:
+1. ~19:32 `node scripts/validate-advice.ts --live --case=outdoor-walking`, then `--case=outdoor-play-driving` (A11 Outdoor preference pair).
+2. ~20:33 `--case=home-airing` (A11 Home environmental influence), then `node scripts/validate-community.ts --live` (waste recheck; it self-defers beyond the hour cap).
+3. ~21:34 `node scripts/validate-community.ts --live` (vehicle idling). Cleaning dust cannot fit today; leave it pending.
+Review each response qualitatively before marking acceptance; failures stay charged. Never reset, rotate early or raise caps.
+
+### Owner decisions needed
+
+- Approve Ticket 13 deployment (Cloudflare Free D1/Worker, workers.dev address, secrets, enabling dispatch under existing caps) early enough to record the demo; the production ledger is separate from the validation ledger.
+- Demo recording quota: with current caps one browser session yields 2 AI results/hour, 5/rolling day (see docs/DEMO_SUBMISSION_GUIDE.md). Either record in hourly takes, or explicitly approve a temporary documented cap change.

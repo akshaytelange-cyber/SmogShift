@@ -33,8 +33,9 @@ test('regional window reports similar conditions for immaterial differences and 
     ['too short', regionalWindow(evidence(varied), { ...request, start: '2026-11-28T12:30:00Z', end: '2026-11-28T17:00:00Z' })],
     ['range beyond evidence', regionalWindow(evidence(varied.slice(0, 7)), request)],
     ['wrong unit', regionalWindow({ ...evidence(varied), unit: 'ppb' }, request)],
-    ['all tied', regionalWindow(evidence(varied.map(sample => ({ ...sample, value: 30 }))), request)]
   ] as const) assert.equal(value.kind, 'unavailable', label);
+  // A flat forecast is real evidence of no difference, not missing data.
+  assert.equal(regionalWindow(evidence(varied.map(sample => ({ ...sample, value: 30 }))), request).kind, 'similar');
   assert.deepEqual(regionalWindow(evidence(varied), { ...request, start: '2026-11-28T12:30:00Z', end: '2026-11-28T17:00:00Z' }), { kind: 'unavailable', cause: 'too-few-steps' });
 });
 

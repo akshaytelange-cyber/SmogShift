@@ -56,7 +56,7 @@ export function AirPanel({locality,resetVersion}:{locality:string;resetVersion:n
     </div></div>
     {nextWindow?.kind==='comparative-window'&&<p className="air-window"><strong>Comparatively lower next: around {clockTime(nextWindow.step)}</strong> <span>Regional estimate over the next 12 hours, not a local reading.</span></p>}
     {nextWindow?.kind==='similar'&&<p className="air-window"><strong>Little change expected over the next 12 hours</strong> <span>Regional estimates stay similar.</span></p>}
-    <p className="station-note">No station readings are connected yet, so no measured AQI is shown.</p>
+    <div className="evidence station-note"><span className="observation" aria-hidden="true"/><div><strong>Station observation</strong><p>Not connected yet, so no measured AQI is shown.</p></div></div>
     {evidence && <details><summary>Sources and forecast limits</summary>
       <p>Retrieved {time(evidence.forecast.retrievedAt)}. Valid sample range: {time(evidence.forecast.validFrom)} to {time(evidence.forecast.validUntil)}.</p>
       <p>Instantaneous model estimates. Hourly output may be interpolated, so time comparisons use only model time steps (every three hours).</p>

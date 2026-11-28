@@ -25,3 +25,18 @@ Run `node scripts/validate-forecast.ts --live` only for an intentional additiona
 The one reserved live check returned HTTP 200 at 2026-11-28T12:02:10.501Z (17:32 IST). Source retrieval: 2026-11-28T12:02:10.463Z. It returned 25 hourly samples from 2026-11-28T12:00Z through 2026-11-29T12:00Z, grid center 19.099998,72.8; initial modeled PM2.5 was 61.7 µg/m³. This is a regional estimate, not a station observation or Indian AQI. Full non-secret normalized evidence is committed. The isolated validation DB kill switch was restored off. Two Worker/D1 tests verify normalization, cache isolation/fresh/stale/expired states, invalid input, units, negative/missing values, timestamps, oversized response and retained quota/no retry after failures.
 
 Hardening: returned grid centers over 80 km from the checked area anchor are conservatively rejected as spatial mismatches. This is an ingestion guard, not a claim of 80 km source resolution or a health boundary. Its Worker fixture failed before implementation and passes afterward.
+
+## Comparative time windows enabled — 28 November 2026 (Claude Code)
+
+Timing alignment resolved from official documentation, without new provider calls. ECMWF's [CAMS global forecast documentation](https://confluence.ecmwf.int/display/CKB/CAMS%3A+Global+atmospheric+composition+forecast+data+documentation) states forecasts run from 00 and 12 UTC and surface fields are hourly; Open-Meteo lists the domain as 3-hourly. Under either reading, valid times at UTC hours divisible by three are model output steps. `regionalWindow` in `src/domain/forecast.ts` therefore compares only those instantaneous samples and ignores other hours, which may be interpolated.
+
+Rules: fresh evidence only (retrieved at most three hours before evaluation, never future-dated); PM2.5 in µg/m³ from one model; at least two consecutive steps inside the requested range with evidence reaching both ends; any missing step, tie or short range gives no claim. A time is singled out only when the lowest step is at least 15% below the highest (a presentation rule, not a health threshold); otherwise the result is "similar". The earliest lowest step wins ties. The shown block is the step plus or minus 90 minutes, clipped to the range. Outdoor uses the requested interval; Home uses the next 12 hours for airing out only; the home air panel shows the same rule over 12 hours. Every result is labelled a whole-region model estimate, not a park, station or room measurement, with a check-hours or essential-ventilation qualifier. Gemini receives only a digit-free day-part summary. Tests: `tests/forecast.test.ts`, `tests/journeys.test.ts`.
+
+### Review outcomes and owner-reviewable choices
+
+- Timing verification is documentation-based (ECMWF run times and output steps), not an independent comparison of Open-Meteo values against raw CAMS files. If the owner requires empirical confirmation, keep this as a recorded limitation.
+- The 15% materiality rule only suppresses claims; it never creates a health statement. A flat forecast is reported as "similar", not as missing data.
+- No reviewed numeric precaution threshold exists yet, so no precaution currently rules out a window; when one is added, it must suppress the window.
+- The display names the model step ("around X IST (model time step)") rather than an interpolated block. The model never pairs the regional period with a named place, because no destination hours are verified.
+- The home air panel applies the same pure domain rule in the browser to already-delivered evidence (no extra request); the Worker remains authoritative for feature results.
+- Gemini context for Home and Outdoor contains no numerals or units at all (tested), because the output validator rejects any numeral.

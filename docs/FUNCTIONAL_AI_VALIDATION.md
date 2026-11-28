@@ -26,6 +26,10 @@ Scenario, LF-normalized description and optional role reach the counted Gemini p
 
 Construction and waste live responses previously passed schema/accounting. Waste advisory failed qualitative review because it was warning-only. The consumer prompt was corrected to request a polite concrete action message; its revalidation and the two pending scenarios remain outstanding. Fixtures, static templates and earlier token/schema success do not complete Ticket 05.
 
+## Continuation — model-step windows and model context (28 November, Claude Code)
+
+Outdoor and Home airing-out now receive a server-computed comparative window (or "similar"/unavailable) from model-step evidence. Gemini sees it only as a digit-free day part, plus qualitative straight-line proximity and hours status instead of kilometre figures and raw hours text, because the output validator rejects any digit. Prompts no longer contain validator-banned phrases the model could echo. Controlled fixtures prove propagation, not live quality; live cases `outdoor-walking`, `outdoor-play-driving` and `home-airing` await legitimate quota (schedule in IMPLEMENTATION_PROGRESS.md). All three journeys label Gemini text "AI explanation for your choices".
+
 ## Why “Could not prepare advice” appeared
 
 Two local test conditions were observed: an older fixture process had not loaded the new endpoint, and existing browser cookies were rejected by the real Worker after using different signing secrets/local previews. Cookies are scoped by hostname, not port. The rejected-session condition is now confirmed by the specific browser message; fresh signed requests to actual workerd return useful results.

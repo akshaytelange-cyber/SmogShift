@@ -48,9 +48,10 @@ test('fresh model-step evidence yields a comparative Outdoor window and conditio
  assert.equal(outdoor.window.kind,'comparative-window');assert.equal(outdoor.window.step,'2026-11-28T15:00:00.000Z');assert.equal(outdoor.window.lowest,30);assert.equal(outdoor.window.highest,60);
  const outdoorContext=captured[0] as {window:{kind:string;period:string};destinations:Record<string,unknown>[]};
  assert.deepEqual(outdoorContext.window,{kind:'comparative-window',period:'evening',basis:'regional model time steps; not a park measurement'});
- assert.ok(outdoorContext.destinations.length>0);assert.doesNotMatch(JSON.stringify(outdoorContext.destinations),/\d/);assert.ok(outdoorContext.destinations.every(place=>typeof place.proximity==='string'));
+ // The output validator rejects any numeral (including µg/m³ and PM2.5), so nothing numeric may be offered for echoing.
+ assert.ok(outdoorContext.destinations.length>0);assert.doesNotMatch(JSON.stringify(outdoorContext),/\p{N}/u);assert.ok(outdoorContext.destinations.every(place=>typeof place.proximity==='string'));
  const airing=await send('home-advice',{activity:'airing-out',locality:'bandra-west'});
- assert.equal(airing.window.kind,'comparative-window');assert.equal(airing.window.step,'2026-11-28T15:00:00.000Z');assert.equal((captured[1] as {window:{period:string}}).window.period,'evening');
+ assert.equal(airing.window.kind,'comparative-window');assert.equal(airing.window.step,'2026-11-28T15:00:00.000Z');assert.equal((captured[1] as {window:{period:string}}).window.period,'evening');assert.doesNotMatch(JSON.stringify(captured[1]),/\p{N}/u);
  const cooking=await send('home-advice',{activity:'cooking',locality:'bandra-west'});assert.equal(cooking.window,undefined);
  const noArea=await send('home-advice',{activity:'airing-out'});assert.equal(noArea.window.kind,'unavailable');
  }finally{await runtime.dispose();}
@@ -60,11 +61,12 @@ test('controlled model fixtures receive material environmental and activity diff
  const runtime=new Miniflare(convertV4MiniflareOptions({workers:[{modules:true,script:'export default {fetch(){return new Response("test");}}',compatibilityDate:'2026-11-28',d1Databases:['DB']}]}));
  try{const DB=await runtime.getD1Database('DB');for(const file of ['0001-foundation.sql','0002-reservations.sql','0003-source-cache.sql'])await DB.exec(readFileSync('migrations/'+file,'utf8').replaceAll('\n',' '));await DB.prepare("UPDATE app_settings SET value='true' WHERE key='external_api_enabled'").run();
  let now=Date.UTC(2026,10,28,1),value=10,airCalls=0;const captured:Record<string,unknown>[]=[];
- const air=createForecastProvider({now:()=>now,transport:async()=>{airCalls++;const start=Math.floor(now/3_600_000)*3600;return Response.json({latitude:19.1,longitude:72.8,utc_offset_seconds:0,hourly_units:{time:'unixtime',pm2_5:'µg/m³'},hourly:{time:[start,start+3600,start+7200],pm2_5:[value,value,value]}});}});
+ // Synthetic shapes: value=10 gives a flat forecast (similar); value=100 gives varied model steps (comparative).
+ const air=createForecastProvider({now:()=>now,transport:async()=>{airCalls++;const start=Math.floor(now/3_600_000)*3600;const time=Array.from({length:25},(_,index)=>start+index*3600);return Response.json({latitude:19.1,longitude:72.8,utc_offset_seconds:0,hourly_units:{time:'unixtime',pm2_5:'µg/m³'},hourly:{time,pm2_5:time.map((_,index)=>value===100?(index<6?80:40):value)}});}});
  const app=createWorker({now:()=>now,providers:{air},gemini:{model:'gemini-3.5-flash-lite',apiKey:'fixture-only',prepare:()=>{throw new Error('Consumer owns context');},transport:async(url,init)=>{
   if(String(url).endsWith(':countTokens'))return Response.json({totalTokens:500});const task=JSON.parse(JSON.parse(String(init?.body)).contents[0].parts[0].text),context=task.untrustedContext;captured.push(context);
   // Deliberately synthetic, deterministic response selection; not an environmental threshold or live-model claim.
-  const home=task.feature==='home';const elevatedFixture=home&&context.environment.sample?.value===100;
+  const home=task.feature==='home';const elevatedFixture=home&&context.window?.kind==='comparative-window';
   const selected=home?(elevatedFixture?'source-control':'ventilation-context'):(task.approvedActionIds.find((id:string)=>id.startsWith('option-'))??'outdoor-options');
   if(!home)assert.ok(context.destinations.every((place:{routeTime:string;proximity:string})=>place.routeTime==='unavailable'&&place.proximity.includes('straight-line')));
   return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify({feature:task.feature,actionIds:[selected],explanation:home?(elevatedFixture?'Prioritise avoidable indoor sources while preserving necessary ventilation; regional conditions are only qualified context.':'Balance fresh air with outdoor conditions and indoor needs; the regional model does not measure your room.'):(context.input.activity==='walking'?'Consider the mapped walking option and confirm access.':'Confirm the mapped play facilities and access for children.')})}]}}],usageMetadata:{promptTokenCount:500,candidatesTokenCount:40,totalTokenCount:540}});

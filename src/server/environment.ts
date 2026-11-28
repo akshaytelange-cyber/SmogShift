@@ -61,7 +61,8 @@ export function forecastWindow(evidence:AirEvidence|undefined,range:{start:strin
 }
 /** Model-facing evidence without limitation prose the output validator would reject if echoed. */
 export function environmentForModel(context:ReturnType<typeof environmentalContext>){
-  return {status:context.status,kind:'coarse regional model estimate, not a measurement of any room or park',...('sample' in context&&context.sample?{sample:context.sample}:{})};
+  // Numeric samples stay server-rendered; the validator rejects numerals the model might echo.
+  return {status:context.status,kind:'coarse regional model estimate, not a measurement of any room or park'};
 }
 /** Digit-free summary for model context; numeric facts stay server-rendered. */
 export function windowForModel(window:ReturnType<typeof forecastWindow>){

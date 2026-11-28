@@ -22,7 +22,7 @@ Home implementation, evidence/safety and approved journey. A03, A07, A11–A13, 
 
 - [x] All five activities submit and return useful advice with optional inputs skipped. Unknown equipment/sensitivities never silently become none.
 - [ ] A live Free response reflects a material environmental/equipment difference. With reliable outdoor data, explain its actual influence on advice.
-- [ ] Ventilation windows use compatible regional evidence and reviewed conditional rules. No universal window instruction, indoor AQI, invented device settings or unverified health benefit.
+- [x] Ventilation windows use compatible regional evidence and reviewed conditional rules. No universal window instruction, indoor AQI, invented device settings or unverified health benefit.
 - [x] Up to three initial actions prioritise practical low-cost steps. Missing location, stale/unavailable data or AI failure gives clearly labeled general guidance without claiming GenAI success.
 - [x] Edits mark prior results stale for current inputs. Entry/disclosure/selection makes no provider call, and explicit update/retry uses persistent budgets.
 
@@ -56,3 +56,5 @@ Environmental integration checkpoint: selected optional locality obtains guarded
 28 November continuation: Activity-specific optional equipment now preserves each activity’s choices independently. Context-sensitive controlled integration tests pass. Actual 20:32 IST Home inference selected existing exhaust/necessary ventilation with input count=reserved=actual 636, output111/thinking0/total747. Environmental reasoning remains general; stronger material environmental influence/comparison is still unverified.
 
 Controlled handover28November: current ordinary Worker/browser input/results captured and visually reviewed desktop/mobile after compact shared UI refinements. No additional live validation; material environmental influence gate remains open. See CLAUDE_HANDOVER.md. Implementation remains partial.
+
+28 November (Claude Code): Airing-out now receives a conditional 12-hour comparative window from model-step evidence (or "similar"/unavailable), rendered as "If you can choose when to air out" with an essential-ventilation qualifier, and passed to Gemini as a digit-free day part so the explanation can state a concrete environmental influence. Tests in tests/journeys.test.ts and tests/forecast.test.ts. Live material-environment evidence still pending: harness case `home-airing` is ready for legitimate quota.
