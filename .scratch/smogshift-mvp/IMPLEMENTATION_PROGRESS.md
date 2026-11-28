@@ -201,3 +201,7 @@ Review each response qualitatively before marking acceptance; failures stay char
 
 - Approve Ticket 13 deployment (Cloudflare Free D1/Worker, workers.dev address, secrets, enabling dispatch under existing caps) early enough to record the demo; the production ledger is separate from the validation ledger.
 - Demo recording quota: with current caps one browser session yields 2 AI results/hour, 5/rolling day (see docs/DEMO_SUBMISSION_GUIDE.md). Either record in hourly takes, or explicitly approve a temporary documented cap change.
+
+### Deployment prepared (owner approved preparation, 28 November ~23:00 IST)
+
+`env.production` added to wrangler.jsonc; production dry run passes. docs/DEPLOYMENT_RUNBOOK.md lists the owner-only steps (Free plan check, login, D1 create/migrate, deploy with dispatch off, secrets, smoke test, two-gate enable, kill switch, rollback). No Cloudflare command has been run; no resource exists.

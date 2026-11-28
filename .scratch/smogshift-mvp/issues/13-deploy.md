@@ -45,3 +45,5 @@ Acceptance criteria and relevant automated/manual tests have recorded outcomes. 
 
 Created as a reviewable draft. Implementation has not started. Blocking edges are execution dependencies, separate from the triage label.
 
+
+28 November (Claude Code): Deployment prepared, not executed. `wrangler.jsonc` gains `env.production` (Worker `smogshift`, workers.dev on, preview URLs off, D1 `smogshift-prod` placeholder ID, EXTERNAL_API_ENABLED "false", GEMINI_MODEL var, hourly cleanup cron). Local `wrangler deploy --env production --dry-run` passes (about 75 KiB). Owner steps, enable/kill-switch/rollback commands and smoke checks: docs/DEPLOYMENT_RUNBOOK.md. All acceptance criteria remain open until the owner runs it.

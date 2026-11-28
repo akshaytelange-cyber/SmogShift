@@ -56,3 +56,4 @@ Owned Worker session96161 stopped; no8787 listener found. No fixture server star
 ## Claude Code continuation (28 November, late evening)
 
 See IMPLEMENTATION_PROGRESS.md "Claude Code continuation" for commits d758e75..735f40b, the exact live-validation schedule for 29 November (first legitimate pair after 19:31 IST, session cookie expires then and the harness creates its successor), and the owner decisions on deployment and demo quota. Commits use the local placeholder identity Claude Code <claude-code@local>, mirroring Codex's.
+Deployment is prepared but not executed: follow docs/DEPLOYMENT_RUNBOOK.md only with owner approval.

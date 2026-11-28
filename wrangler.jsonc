@@ -9,5 +9,17 @@
   "vars": { "EXTERNAL_API_ENABLED": "false" },
   "observability": { "enabled": false },
   "send_metrics": false,
-  "triggers": { "crons": ["0 * * * *"] }
+  "triggers": { "crons": ["0 * * * *"] },
+  // Production (owner-approved deploy only): `npx wrangler deploy --env production`.
+  // Free workers.dev address; preview URLs off. Non-inheritable keys are repeated here.
+  "env": {
+    "production": {
+      "name": "smogshift",
+      "workers_dev": true,
+      "preview_urls": false,
+      "vars": { "EXTERNAL_API_ENABLED": "false", "GEMINI_MODEL": "gemini-3.5-flash-lite" },
+      "d1_databases": [{ "binding": "DB", "database_name": "smogshift-prod", "database_id": "00000000-0000-0000-0000-00000000beef", "migrations_dir": "migrations" }],
+      "triggers": { "crons": ["0 * * * *"] }
+    }
+  }
 }
