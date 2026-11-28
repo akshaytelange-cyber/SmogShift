@@ -24,6 +24,7 @@ Submission framing, business objectives and A17. Primary source is the SmogShift
 - [ ] Document live AI and cost-control evidence separately from illustrative failure demos. Unresolved release blockers remain visible.
 - [ ] Public repository is below 10 MB and contains non-secret setup/test/handoff information. Submission is completed by 29 November 2026, 11:59 PM IST or a concrete missed requirement is reported.
 - [ ] Any external publication or final submission has explicit owner authorisation and recorded result. Preparation alone is not reported as submitted.
+- [ ] Official video requirements V1–V10 in [docs/DEMO_SUBMISSION_GUIDE.md](../../../docs/DEMO_SUBMISSION_GUIDE.md) are met: under 4 minutes; all three features; visible live inputs and real results; success and invalid/edge cases; clearly identifiable GenAI; proof AI changes with inputs; readable inputs/outputs/evidence; public Drive or unlisted YouTube link; incognito playback verified; recording quota reserved within existing caps (no reset, rotation or cap increase).
 
 ## Required tests
 

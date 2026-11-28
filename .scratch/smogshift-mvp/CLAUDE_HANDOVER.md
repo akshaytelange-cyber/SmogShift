@@ -6,6 +6,8 @@ Application checkpoint: e0e3762 (UI changes and initial handover). Parent: 0ff6f
 
 ## Start here
 
+Competition video requirements and the recording quota plan are in docs/DEMO_SUBMISSION_GUIDE.md (binding for Ticket 14). Read it before any release or demo work.
+
 Read AGENTS.md, IMPLEMENTATION_PROGRESS.md's final handover section and only the relevant outstanding ticket. Do not repeat credential checks, model selection, architecture decisions or completed Ticket 03. Keep normal EXTERNAL_API_ENABLED=false. No billing, paid fallback, public deployment/push, native Impeccable engine/hooks or quota bypass.
 
 First run the existing regression suite once against the saved UI diff; inspect saved screenshots for remaining usability/accessibility issues. Use the existing read-only live headroom check before any protected live validation. No new feature rebuild is needed.

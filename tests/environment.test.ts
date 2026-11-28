@@ -31,7 +31,7 @@ test('guarded forecast separates modeled regional evidence from unavailable stat
     assert.equal(body.result.forecast.metric,'pm2_5');
     assert.equal(body.result.forecast.unit,'µg/m³');
     assert.equal(body.result.forecast.spatialResolutionKm,45);
-    assert.equal(body.result.forecast.planningWindowsAvailable,false);
+    assert.equal(body.result.forecast.planningWindowsAvailable,true);
     assert.equal(body.result.forecast.samples[0].value,25.4);
     assert.equal(body.result.forecast.samples[1].value,null);
     assert.equal((await app.fetch(request(),env)).status,200);assert.equal(calls,1);

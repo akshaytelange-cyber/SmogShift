@@ -2,7 +2,9 @@ import dataset from '../../public/data/mumbai-places.json' with {type:'json'};
 import { discoverDestinations, parseDestinationDataset, type OutdoorActivity } from '../domain/places.ts';
 import { localities } from '../domain/localities.ts';
 import { guidanceFor } from '../domain/guidance.ts';
-import { environmentalContext, type AirEvidence } from './environment.ts';
+import { environmentalContext, environmentForModel, forecastWindow, windowForModel, type AirEvidence } from './environment.ts';
+/** Digit-free straight-line proximity for model context; the UI shows the measured figure. */
+function proximity(km:number){return km<1?'very close (straight-line)':km<2.5?'close (straight-line)':km<4?'moderate straight-line distance':'farther away (straight-line)';}
 import { routeFallback } from './routing.ts';
 const places=parseDestinationDataset(dataset);
 export function outdoorInput(value:unknown,now=Date.now()){
@@ -21,12 +23,12 @@ export function outdoorPlan(value:unknown,evidence?:AirEvidence,now=Date.now()){
  const candidates=discoverDestinations(places,{...anchor,radiusKm:input.radiusKm,activity:input.activity});
  const routes=candidates.length?routeFallback({origin:anchor,mode:input.mode,destinationIds:candidates.map(place=>place.id)}):[];
  return {input,generation:'general-guidance',precautions:guidanceFor({feature:'outdoor'}),environment:environmentalContext(evidence,now),
-  window:{kind:'unavailable',reason:'Comparative activity windows unavailable: native regional model timing is unverified. Check opening hours before visiting.'},
+  window:forecastWindow(evidence,{start:input.start,end:input.end},now),
   destinations:candidates.map((place,index)=>({...place,...routes[index],optionId:['option-a','option-b','option-c','option-d','option-e'][index],fit:place.activityEvidence==='source-supported'?'Activity supported by mapped source information.':'Activity fit inferred from mapped place type; confirm facilities.'})),
   limitation:'Limited source-backed Mumbai coverage. Ranking uses activity fit, usable hours and straight-line proximity from the selected area anchor, never park AQI. Route times and verified entrances are unavailable.'};
 }
 export function prepareOutdoor(value:unknown,evidence?:AirEvidence,now=Date.now()){
  const plan=outdoorPlan(value,evidence,now);
- return {feature:'outdoor' as const,allowedActionIds:['outdoor-options',...plan.destinations.map(place=>place.optionId)],context:{input:plan.input,environment:plan.environment,window:plan.window,precautions:plan.precautions,destinations:plan.destinations.map(place=>({optionId:place.optionId,name:place.name,fit:place.fit,hours:place.hours,access:place.access,straightLineKm:place.straightLineKm,route:place.route})),instruction:'Explain the activity and travel preference tradeoffs and individual option fit using existing place names. Reference candidate option IDs in actionIds for the options explained. Preserve server order and all factual uncertainties. Explain the influence and limitations of available regional context; never infer park pollution differences or safe exposure. Do not invent routes, hours or comparative windows. Distance is straight-line proximity, not route effort. If no candidates, use outdoor-options and explain coverage and alternatives.'}};
+ return {feature:'outdoor' as const,allowedActionIds:['outdoor-options',...plan.destinations.map(place=>place.optionId)],context:{input:{activity:plan.input.activity,mode:plan.input.mode,radius:plan.input.radiusKm===1?'small':plan.input.radiusKm===3?'medium':'wide'},environment:environmentForModel(plan.environment),window:windowForModel(plan.window),precautions:plan.precautions.actions.map(action=>({id:action.id,title:action.title})),destinations:plan.destinations.map(place=>({optionId:place.optionId,name:place.name,fit:place.fit,hours:place.hours.status,access:place.access,proximity:proximity(place.straightLineKm),routeTime:place.route.status==='estimated'?'estimated':'unavailable'})),instruction:'Write two to four short sentences for this person. Explain how the chosen activity and travel mode affect which listed options fit best, naming places from the list and referencing their option IDs in actionIds. Keep the server order and mention uncertain hours or access. If window kind is comparative-window, suggest considering its period as comparatively better for the whole region; if similar, say timing makes little regional difference; otherwise do not suggest a time. Describe distance in words only. Write no digits. Never claim a place has cleaner air than another, never promise outcomes, and never invent routes or hours. If no options are listed, use outdoor-options and suggest a wider radius, another area, a shorter outing or postponing.'}};
 }
 

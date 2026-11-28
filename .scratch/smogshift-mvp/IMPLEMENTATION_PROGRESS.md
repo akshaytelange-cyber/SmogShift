@@ -2,6 +2,8 @@
 
 Latest application checkpoint: e0e3762. Controlled Claude Code handover documentation is at repository HEAD (git log -1). See CLAUDE_HANDOVER.md and the final handover section below before resuming.
 
+**Competition video requirements (binding, Ticket 14):** see [docs/DEMO_SUBMISSION_GUIDE.md](../../docs/DEMO_SUBMISSION_GUIDE.md): under 4 minutes, all three features, live inputs and real results, success and edge cases, identifiable GenAI, proof AI changes with inputs, readable evidence, public Drive/unlisted YouTube, incognito check, recording quota reserved within existing caps. Any agent taking over must read it.
+
 Updated 28 November 2026. This is the current authoritative checkpoint. Earlier blocked-runtime notes and chronological validation history are preserved in [IMPLEMENTATION_HISTORY.md](IMPLEMENTATION_HISTORY.md). Owner approved autonomous local implementation; public deployment, repository publication and submission remain unauthorised.
 
 ## Executor and network checks

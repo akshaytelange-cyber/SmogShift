@@ -86,3 +86,4 @@ header{gap:12px;padding:20px 0}.location-controls{display:flex;align-items:cente
 .intro{padding:24px 0 32px;gap:40px}.intro .air{padding:20px}.intro .air h2{font-size:20px;margin-bottom:8px}.intro .evidence{padding:10px 0}.intro .observation,.intro .forecast{width:24px;height:24px}.intro .air-check{margin-top:12px;min-height:44px}.intro .air [role=status]{margin-top:8px}
 @media(min-width:681px){.features picture img{height:160px}}
 @media(max-width:680px){.intro{padding:16px 0 24px;gap:20px}.intro .air{padding:16px}}
+.window-found{border-left:4px solid #2f7d5b;padding:4px 0 4px 16px}.window-note .window-time{font-size:20px;font-weight:700;color:var(--ink);margin:4px 0}.window-time span{font-size:14px;font-weight:400;color:var(--secondary)}

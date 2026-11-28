@@ -1,6 +1,7 @@
 import { localities } from '../domain/localities.ts';
 import { straightLineDistanceKm } from '../domain/places.ts';
 import type { Provider } from './gateway.ts';
+import { istDayPart, regionalWindow } from '../domain/forecast.ts';
 
 function record(value:unknown):Record<string,unknown> {
   if(!value || typeof value!=='object' || Array.isArray(value)) throw new Error('Invalid source');
@@ -31,8 +32,8 @@ function normalize(raw:unknown,locality:string,now:number) {
       sourceUrl:'https://open-meteo.com/en/docs/air-quality-api',attributionUrl:'https://ads.atmosphere.copernicus.eu/',
       retrievedAt:new Date(now).toISOString(),validFrom:samples[0].time,validUntil:samples[samples.length-1].time,
       metric:'pm2_5',unit:'µg/m³',spatialResolutionKm:45,nativeIntervalHours:3,outputIntervalHours:1,
-      temporalMeaning:'Instantaneous modeled concentration; hourly output may be interpolated from three-hour model data.',
-      planningWindowsAvailable:false,limitation:'Regional model estimate, not a station observation, indoor measurement or park-specific AQI. Comparative planning is disabled until native timing is verified.',
+      temporalMeaning:'Instantaneous modeled concentration; hourly output may be interpolated from three-hour model data. Comparisons use only model time steps at UTC hours divisible by three.',
+      planningWindowsAvailable:true,limitation:'Regional model estimate, not a station observation, indoor measurement or park-specific AQI. Time comparisons use model time steps only and describe the whole region.',
       grid:{latitude:data.latitude,longitude:data.longitude},samples}};
 }
 
@@ -46,7 +47,27 @@ export function environmentalContext(evidence:AirEvidence|undefined,now:number) 
   const sample=fresh?forecast.samples.find(item=>Date.parse(item.time)>=now&&item.value!==null):undefined;
   return {status:sample?'available':'stale',locality:evidence.locality,source:forecast.source,sourceUrl:forecast.sourceUrl,attributionUrl:forecast.attributionUrl,
     retrievedAt:forecast.retrievedAt,...(sample?{sample:{...sample,unit:forecast.unit}}:{}),
-    limitation:'Regional modeled PM2.5 context only; no station, indoor or park measurement. Comparative windows are unavailable because native model timing is unverified. Never treat this as a safe-exposure or window-opening instruction.'};
+    limitation:'Regional modeled PM2.5 context only; no station, indoor or park measurement. Time comparisons, when shown, use model time steps for the whole region. Never treat this as a safe-exposure or window-opening instruction.'};
+}
+
+const windowUnavailable={kind:'unavailable' as const,reason:'No current regional forecast is available, so times are not compared.'};
+const windowTooShort={kind:'unavailable' as const,reason:'Your time range covers too few forecast time steps to compare. A longer range (up to a day ahead) allows a comparison.'};
+/** Comparative window from fresh validated evidence only; stale or missing evidence never yields a time claim. */
+export function forecastWindow(evidence:AirEvidence|undefined,range:{start:string;end:string},now:number){
+  const forecast=evidence?.forecast;
+  if(!forecast||forecast.status!=='available')return windowUnavailable;
+  const window=regionalWindow(forecast,{...range,now:new Date(now).toISOString()});
+  return window.kind!=='unavailable'?window:window.cause==='too-few-steps'?windowTooShort:windowUnavailable;
+}
+/** Model-facing evidence without limitation prose the output validator would reject if echoed. */
+export function environmentForModel(context:ReturnType<typeof environmentalContext>){
+  return {status:context.status,kind:'coarse regional model estimate, not a measurement of any room or park',...('sample' in context&&context.sample?{sample:context.sample}:{})};
+}
+/** Digit-free summary for model context; numeric facts stay server-rendered. */
+export function windowForModel(window:ReturnType<typeof forecastWindow>){
+  if(window.kind==='comparative-window')return {kind:window.kind,period:istDayPart(window.step),basis:'regional model time steps; not a park measurement'};
+  if(window.kind==='similar')return {kind:window.kind,basis:'regional estimates change little across the time range'};
+  return {kind:window.kind};
 }
 
 export function createForecastProvider(options:{transport?:typeof fetch;now?:()=>number}={}):Provider {
@@ -62,7 +83,7 @@ export function createForecastProvider(options:{transport?:typeof fetch;now?:()=
         const data=record(value);const forecast=record(data.forecast);
         if(typeof data.locality!=='string' || !localities.some(locality=>locality.id===data.locality)
           || typeof forecast.retrievedAt!=='string' || !Number.isFinite(Date.parse(forecast.retrievedAt))
-          || forecast.metric!=='pm2_5' || forecast.unit!=='µg/m³' || forecast.kind!=='regional-model' || forecast.planningWindowsAvailable!==false
+          || forecast.metric!=='pm2_5' || forecast.unit!=='µg/m³' || forecast.kind!=='regional-model' || typeof forecast.planningWindowsAvailable!=='boolean'
           || !Array.isArray(forecast.samples)) throw new Error('Invalid cached source');
         const grid=record(forecast.grid);
         return normalize({latitude:grid.latitude,longitude:grid.longitude,utc_offset_seconds:0,
