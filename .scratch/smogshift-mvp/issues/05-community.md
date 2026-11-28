@@ -45,3 +45,7 @@ Acceptance criteria and relevant automated/manual tests have recorded outcomes. 
 
 Created as a reviewable draft. Implementation has not started. Blocking edges are execution dependencies, separate from the triage label.
 
+
+## Community server checkpoint
+
+Ticket 05 started immediately after 03: signed same-origin /api/community validates all four scenarios, LF-normalized Unicode code-point length, role and required description before any provider call. Counted Gemini uses only reviewed action IDs and minimal reported context. Disabled/error/limited AI returns labeled sourced general guidance and preserves submitted input; no environmental provider is called. Targeted Community/Gemini tests, typecheck and lint pass. Ticket 05 remains incomplete: UI form/editor, protected regeneration, clipboard, full scenario live evidence and browser acceptance remain outstanding. Dispatch defaults remain off.

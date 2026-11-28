@@ -14,4 +14,6 @@ export interface Env {
   ASSETS?: { fetch(request: Request): Promise<Response> };
   EXTERNAL_API_ENABLED?: string;
   SESSION_SECRET?: string;
+  GEMINI_API_KEY?: string;
+  GEMINI_MODEL?: string;
 }
