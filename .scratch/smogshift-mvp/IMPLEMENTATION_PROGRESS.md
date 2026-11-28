@@ -205,3 +205,7 @@ Review each response qualitatively before marking acceptance; failures stay char
 ### Deployment prepared (owner approved preparation, 28 November ~23:00 IST)
 
 `env.production` added to wrangler.jsonc; production dry run passes. docs/DEPLOYMENT_RUNBOOK.md lists the owner-only steps (Free plan check, login, D1 create/migrate, deploy with dispatch off, secrets, smoke test, two-gate enable, kill switch, rollback). No Cloudflare command has been run; no resource exists.
+
+## Deployment workspace preflight — 29 November 2026, about 03:00 IST (Claude Code)
+
+Separate worktree `SmogShift-Deploy` on `claude-deployment` (from 4f8eff0); Codex works on `master` in the original workspace. No application source or test changed here. `npm ci`, build, lint, 43/43 tests and `wrangler deploy --env production --dry-run` pass. Wrangler not signed in; no cloud resource created, nothing deployed, published or submitted, no live Gemini call. Commits: README rewrite for reviewers, runbook preflight and Free limits, docs/SUBMISSION_PACKAGE.md. Next: owner approves and runs runbook steps 1–7 with dispatch off; dispatch enable waits for Codex's validation and release approval.

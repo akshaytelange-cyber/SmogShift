@@ -46,6 +46,8 @@ Current application ceilings for Gemini (`src/server/gemini.ts`): per session 5 
 - A production deployment has its own D1 ledger; its global caps protect the shared provider allowance. Any temporary demo-specific ceiling change requires explicit owner approval and must be documented and reverted.
 - If quota runs out mid-take, keep the labeled fallback as the edge case or wait for the window; never retry by bypassing controls.
 
+Production note (29 November): the deployed app has its own fresh D1 ledger, so these session limits apply afresh to the recording session there. Timeline, narration and verified quota details: [SUBMISSION_PACKAGE.md](SUBMISSION_PACKAGE.md).
+
 ## Run sheet (≈3:30)
 
 0:00 problem and promise (10 s) → 0:10 home screen, area selection, three cards (15 s) → 0:25 Outdoor (70 s) → 1:35 Home (60 s) → 2:35 Community (60 s) → 3:35 architecture and safeguards in one sentence: Worker + D1, persistent quotas, grounded Gemini, no fabricated data (15 s).

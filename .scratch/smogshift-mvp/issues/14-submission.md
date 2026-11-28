@@ -46,3 +46,5 @@ Acceptance criteria and relevant automated/manual tests have recorded outcomes. 
 
 Created as a reviewable draft. Implementation has not started. Blocking edges are execution dependencies, separate from the triage label.
 
+
+29 November (Claude Code, `claude-deployment`): judge-facing README and docs/SUBMISSION_PACKAGE.md drafted (links table, timeline, source-verified recording quota requirement, narration/transcript, LinkedIn draft, repository checklist, evidence index). Nothing published, uploaded or submitted. Open owner decisions: licence, release commit/branch for GitHub, publication approvals.
