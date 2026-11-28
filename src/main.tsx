@@ -1,3 +1,4 @@
+import { Community } from './components/Community.tsx';
 import React, { useState, useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import park from '../docs/design/assets/outdoor-park-desktop.svg';
@@ -98,7 +99,8 @@ function App() {
           <div className="card-body"><h2>{feature.title}</h2><p>{feature.description}</p><a className="primary" href={feature.route} onClick={event => navigate(event, feature.route)}>{feature.action}<span aria-hidden="true">↗</span></a></div>
         </article>)}</section>
       </div>
-      {route!=='/' && (selected ? <section className="feature-intro"><img src={selected.image} alt="" /><h1>{selected.title}</h1><p>This journey is being implemented. Recommendations are not available yet.</p></section> : <section><h1>Page not found</h1><p>Choose a feature from Home to continue.</p></section>)}
+      <div hidden={route!=='/community'}><Community resetVersion={resetVersion}/></div>
+      {route!=='/' && route!=='/community' && (selected ? <section className="feature-intro"><img src={selected.image} alt="" /><h1>{selected.title}</h1><p>This journey is being implemented. Recommendations are not available yet.</p></section> : <section><h1>Page not found</h1><p>Choose a feature from Home to continue.</p></section>)}
       <details className="local-status"><summary>Local development status</summary><p role="status">{health}</p><button type="button" onClick={checkDatabase}>Check database connection</button></details>
     </main>
     <footer>SmogShift · Mumbai working prototype</footer>
