@@ -1,7 +1,7 @@
 # 03: Validate a guarded Gemini Free structured response
 
 Status: needs-info
-Implementation: public model/Free documentation verified; private live validation blocked
+Implementation: disabled shared adapter fixture-tested; private live validation blocked
 Priority: P0
 Blocked by: 02
 Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
@@ -48,3 +48,5 @@ Created as a reviewable draft. Implementation has not started. Blocking edges ar
 
 
 28 November resumed investigation: 02 controls pass. Official docs confirm exact model gemini-3.5-flash-lite, structured output and Standard Free input/output (including thinking) pricing. See docs/GEMINI_VALIDATION.md for source links and provider-aligned reset/token-accounting gates. No Gemini key is installed in this project; no credential search outside it, raw request, free-tier assumption from a guessed model or provider switch was made. The owner must supply the existing key in ignored .dev.vars. Ticket remains incomplete; continue independent 06/07/08 work.
+
+Offline continuation: shared server-only Gemini adapter added with fixed model/host, no tools, bounded structured schemas for three consumers, reviewed action-ID allowlists, plain-text/number/unsafe-output validation, bounded response parsing and usage metadata checks. Actual-D1 HTTP fixtures pass for allowed output, Unicode boundaries and ten failure/adversarial cases, with no retries. Accounting stays explicitly unverified for any real request; model minimal thinking is not assumed a hard numeric cap. No production route registers it. Private key, proven full-input/output/thinking bounds and live quality remain genuine completion blockers. See docs/GEMINI_VALIDATION.md.
