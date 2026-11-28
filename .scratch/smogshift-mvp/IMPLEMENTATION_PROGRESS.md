@@ -77,3 +77,7 @@ Ticket 06 complete under permitted capability-disabled observation outcome: real
 ## Home interaction checkpoint
 
 Ticket 09 functional local UI checkpoint: explicit signed air checks, prior-context evidence, seven-day locality preference, optional geolocation/manual fallback, reset and in-tab navigation retention. Actual browser source response succeeds after fixing workerd-incompatible redirect:error (now manual, no redirect following). Desktop/320 px, source/timestamp disclosure, keyboard selection, location-switch completion, reset and browser back verified. Remaining controlled browser permission/zoom/stale/limited checks mean 09 is not yet marked complete. Both local external dispatch gates restored off and server stopped. No live AI/station/route call.
+
+## Routing checkpoint
+
+Ticket 08 complete under permitted disabled-routing outcome: source-backed route fallback, bounded ID/mode/origin validation and actual-D1 request/element fixture enforcement. No live HeiGIT transport is installed; account endpoint/auth/reset/units and existing key are missing. Optional route-time capability stays unavailable. Maps link has no app-origin coordinate. docs/ROUTING_VALIDATION.md records evidence and future enablement conditions.

@@ -2,6 +2,7 @@ import type { Env } from './env.ts';
 import { session, sameOrigin } from './server/session.ts';
 import { cleanupReservations, dispatchGuarded, type Provider } from './server/gateway.ts';
 import { createForecastProvider } from './server/environment.ts';
+import { createRoutingProvider, routeFallback } from './server/routing.ts';
 
 function json(body: unknown, status = 200): Response {
   return Response.json(body, {
@@ -31,7 +32,7 @@ export function createWorker(options: {providers?:Record<string,Provider>; now?:
       return response;
     }
     const action = path.slice('/api/'.length);
-    const provider = path.startsWith('/api/') ? (options.providers?.[action] ?? (action==='air' ? createForecastProvider({now:options.now}) : undefined)) : undefined;
+    const provider = path.startsWith('/api/') ? (options.providers?.[action] ?? (action==='air' ? createForecastProvider({now:options.now}) : action==='routes' ? createRoutingProvider() : undefined)) : undefined;
     if (provider) {
       if (request.method !== 'POST') return json({outcome:'method_not_allowed'},405);
       if (!sameOrigin(request)) return json({outcome:'forbidden'},403);
@@ -59,6 +60,12 @@ export function createWorker(options: {providers?:Record<string,Provider>; now?:
       if (!body || typeof body !== 'object' || typeof body.submissionId !== 'string' || !/^[a-f0-9-]{36}$/.test(body.submissionId)) return json({outcome:'invalid_input'},400);
       const result = await dispatchGuarded(env,provider,{sessionId:visitor.id,action,submissionId:body.submissionId,
         ip:request.headers.get('CF-Connecting-IP') ?? 'local-unknown',input:body.input,now});
+      if(action==='routes' && [429,503].includes(result.status)) {
+        try {return json({status:200,outcome:'partial',result:routeFallback(body.input)});}
+        catch {return json({outcome:'invalid_input'},400);}
+      }
+      if(action==='routes' && result.status===200 && Array.isArray(result.result)
+        && result.result.some(entry=>entry.route?.status==='unavailable')) return json({...result,outcome:'partial'});
       return json(result,result.status);
     }
     if (path === '/api/health') {
