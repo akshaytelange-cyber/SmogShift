@@ -17,10 +17,31 @@ Updated 28 November 2026. Owner approved the 14-ticket backlog and autonomous lo
 ## Validation and commits
 
 - Planning baseline: `01af8a5`.
+- Reviewed Ticket 04 commit: `7ec8298` (environmental guidance and forecast policy). Foundation files remain an explicitly partial working-tree checkpoint.
 - Foundation missing-binding failure test passes; real local D1 test fails because the runtime cannot launch. No tests skipped or claims of D1 success. Static build/typecheck/lint pass.
 - Full-access UI change reported by owner; current executor still shows sandboxed npm DNS failure. A full-access setting cannot override Windows Application Control.
 - Current independent work: Ticket 04 source-backed policy catalog and deterministic rules. Public policy contract tests exercise guidance/forecast decisions with fixture data only; Worker/D1 integration still requires the runtime gate.
 - Ticket 04 complete; destination validation 07 in progress. Policy tests pass, build/typecheck/lint pass. Browser inspection of localhost was denied by the browser origin approval gate; no alternate browser workaround attempted. Mobile/desktop inspection remains outstanding for 01.
+- Ticket 07 deterministic discovery contract and three fixture tests pass (restricted/closed/activity/radius filtering, known versus unknown hours, duplicate IDs, stable ties, five-result cap, invalid coordinates/search and no-result behavior). Real destination data/provenance review is still in progress; no live coverage claim yet.
+
+## Execution dependency checkpoint
+
+| Ticket | Current implementation state |
+| --- | --- |
+| 01 | Partial static foundation; blocked on OS runtime permission and local browser inspection. |
+| 02 | Blocked by actual 01 runtime/D1 proof; no live dispatch controls claimed. |
+| 03 | Blocked by 02; dedicated ignored Gemini credentials/model validation required later. |
+| 04 | Complete, reviewed, committed. |
+| 05 | Blocked by 03; first live GenAI vertical slice remains Community. |
+| 06 | Blocked by 02; secure CPCB configuration and live data semantics required later. |
+| 07 | In progress independently; source acquisition/coverage gate pending. |
+| 08 | Blocked by 02 and 07; secure HeiGIT configuration/endpoint accounting required later. |
+| 09 | Blocked by 01 and 06. |
+| 10 | Blocked by 03 and 06 (04 complete). |
+| 11 | Blocked by 03, 06, 07, 08 and 09 (04 complete). |
+| 12 | Blocked by complete live feature journeys. |
+| 13 | Blocked by 12 and explicit cloud/deployment approval; no resource created. |
+| 14 | Blocked by 13 and publication/submission approval. |
 
 ## Human and release dependencies
 

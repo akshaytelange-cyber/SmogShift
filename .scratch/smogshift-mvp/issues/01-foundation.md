@@ -1,6 +1,7 @@
 # 01: Run the Companion shell through Worker and D1
 
 Status: ready-for-agent
+Implementation: partial; blocked on local runtime and browser validation
 Priority: P0
 Blocked by: None (can start immediately)
 Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
@@ -43,4 +44,8 @@ Acceptance criteria and relevant automated/manual tests have recorded outcomes. 
 ## Comments
 
 Created as a reviewable draft. Implementation has not started. Blocking edges are execution dependencies, separate from the triage label.
+
+28 November implementation checkpoint: Companion React shell, approved assets, manual locality selector, history navigation, Worker health route, D1 migration, Free-only local configuration, scripts and placeholder secrets are present. `npm run build`, `npm run typecheck` and `npm run lint` pass. Missing-binding HTTP test passes. Local D1 smoke test does not pass: Windows Application Control explicitly blocks official `@cloudflare/workerd-windows-64/bin/workerd.exe`; permitted execution outside the sandbox also failed. Do not retry or bypass this policy. Browser inspection of localhost was denied by the browser origin gate, so mobile/desktop and browser-to-Worker checks remain unverified. No completion boxes checked and dependent Ticket 02 is not treated as unblocked.
+
+Human action: supply a development environment permitted to run Cloudflare's official local runtime, or have the responsible administrator review that specific executable against the machine's policy. Do not disable security controls. Then run `npm run db:migrate`, `npm test`, `npm run dev:worker` and `npm run dev`. Allow the local preview origin for the UI review, or manually inspect mobile/desktop and report results. Cloud credentials are not needed for these local checks. No public deployment or cloud resource creation is authorised yet.
 
