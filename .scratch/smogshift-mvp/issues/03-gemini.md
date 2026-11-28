@@ -52,3 +52,9 @@ Created as a reviewable draft. Implementation has not started. Blocking edges ar
 Offline continuation: shared server-only Gemini adapter added with fixed model/host, no tools, bounded structured schemas for three consumers, reviewed action-ID allowlists, plain-text/number/unsafe-output validation, bounded response parsing and usage metadata checks. Actual-D1 HTTP fixtures pass for allowed output, Unicode boundaries and ten failure/adversarial cases, with no retries. Accounting stays explicitly unverified for any real request; model minimal thinking is not assumed a hard numeric cap. No production route registers it. Private key, proven full-input/output/thinking bounds and live quality remain genuine completion blockers. See docs/GEMINI_VALIDATION.md.
 
 Credential resumption: all required private bindings verified present and excluded from Git without value disclosure. Exact preferred model configured locally from official documentation; dispatch remains off. No live acceptance criterion newly passed.
+
+## Rolling provider-day protection
+
+Added optional persistent rollingDay caps to the shared gateway so provider daily headroom can be protected across UTC/Pacific reset boundaries without guessing provider midnight. Actual-D1 Worker regression failed before implementation and passes after it; typecheck/lint pass. No live provider gate was enabled.
+
+Accounting research: https://discuss.ai.google.dev/t/gemini-3-5-flash-lite-counttokens-pricing-quota-schema-coverage-and-thinking-cap/189068 includes provider support clarification about schema counting and combined output bounds, but the exact countTokens-to-inference/TPM upper-bound follow-up remains unanswered. Do not certify that relation from a single observed sample or substitute characters/4. A separately reserved counting path and defensible full-input bound still need implementation/validation before live inference. Ticket 03 remains incomplete; no inference attempted.

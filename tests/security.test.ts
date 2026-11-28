@@ -192,3 +192,10 @@ test('kill-switch activation during reservation prevents undispatched work and p
   } finally {await runtime.dispose();}
 });
 
+test('rolling daily budgets do not reset at UTC midnight',async()=>{
+  const {runtime,DB}=await database();let now=Date.UTC(2026,10,28,23,59);let calls=0;
+  const limits={global:{minute:5,day:5,month:5,rollingDay:1},session:{minute:5,day:5,month:5,rollingDay:1}};
+  const app=createWorker({now:()=>now,providers:{community:{pool:'fixture',budgets:{requests:limits},validate:input=>input,units:()=>({requests:1}),dispatch:async()=>{calls++;return {};}}}});
+  const env={DB,SESSION_SECRET:secret,EXTERNAL_API_ENABLED:'true'};
+  try{const cookie=(await app.fetch(sessionRequest(),env)).headers.get('Set-Cookie')!.split(';')[0];assert.equal((await app.fetch(submission(cookie),env)).status,200);now+=120000;assert.equal((await app.fetch(submission(cookie),env)).status,429);assert.equal(calls,1);}finally{await runtime.dispose();}
+});

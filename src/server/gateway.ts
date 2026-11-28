@@ -1,8 +1,8 @@
 import type { Env } from '../env.ts';
 import { keyedHash } from './session.ts';
 
-type Period = 'minute' | 'hour' | 'day' | 'month';
-type Caps = {minute:number; hour?:number; day:number; month:number};
+type Period = 'minute' | 'hour' | 'day' | 'month' | 'rollingDay';
+type Caps = {minute:number; hour?:number; rollingDay?:number; day:number; month:number};
 export interface Provider {
   /** Shared quota pool. Only server code selects providers and billable units. */
   pool: string;
@@ -19,6 +19,7 @@ function windowStart(period: Period, now: number) {
   const date = new Date(now);
   if (period === 'minute') return now-60_000;
   if (period === 'hour') return now-3_600_000;
+  if (period === 'rollingDay') return now-86_400_000;
   if (period === 'day') return Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate())-1;
   return Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),1)-1;
 }
@@ -59,7 +60,7 @@ export async function dispatchGuarded(env: Env, provider: Provider, context: {
       const caps = budgets[scope];
       if (!caps || !['minute','day','month'].every(period=>Number.isSafeInteger(caps[period as keyof Caps]) && caps[period as keyof Caps]! > 0)) return {status:503,outcome:'unavailable'};
       for (const [period,cap] of Object.entries(caps)) {
-        if (!['minute','hour','day','month'].includes(period) || !Number.isSafeInteger(cap) || cap <= 0) return {status:503,outcome:'unavailable'};
+        if (!['minute','hour','day','month','rollingDay'].includes(period) || !Number.isSafeInteger(cap) || cap <= 0) return {status:503,outcome:'unavailable'};
         rules.push({...charge,start:windowStart(period as Period,context.now),cap});
       }
     }
