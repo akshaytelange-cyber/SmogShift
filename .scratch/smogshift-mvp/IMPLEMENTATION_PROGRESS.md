@@ -66,3 +66,7 @@ Both local dispatch gates are restored off. Validation servers are stopped. No b
 - docs/ROUTING_VALIDATION.md: disabled hosted routing and fixture-only Matrix contract.
 - docs/GEMINI_VALIDATION.md: official model/pricing findings, disabled adapter and outstanding live accounting.
 - docs/BROWSER_VALIDATION.md: actual browser outcomes, isolated synthetic fixture and remaining verification gaps.
+
+## Credential resumption checkpoint
+
+28 November: owner-installed Gemini/CPCB/HeiGIT credentials and new signing secret verified present without displaying values. .dev.vars is Git-ignored and untracked; no configured secret matches tracked files. Official model documentation rechecked; exact gemini-3.5-flash-lite configured locally, while EXTERNAL_API_ENABLED remains false. Earlier missing-credential statements are superseded. Live token accounting, quota-reserved inference, station and Matrix validation remain incomplete; no external keyed request performed at this checkpoint. Resume Ticket 03 accounting first, then 05 and independent observation/routing work.
