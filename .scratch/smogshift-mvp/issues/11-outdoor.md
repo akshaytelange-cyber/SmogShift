@@ -20,10 +20,10 @@ Outdoor implementation and approved journey. A03–A06, A10–A13, A16. Primary 
 
 ## Acceptance criteria
 
-- [ ] Explicit submission with required inputs returns action-first results in the approved order. No preselected activity, no automatic request on input change and no evidence wall before actions.
-- [ ] Five candidates maximum are selected/ranked deterministically by suitability, usable hours and comparable effort. Reveal incurs zero upstream calls and no unsupported AQI differences appear.
+- [x] Explicit submission with required inputs returns action-first results in the approved order. No preselected activity, no automatic request on input change and no evidence wall before actions.
+- [x] Five candidates maximum are selected/ranked deterministically by suitability, usable hours and comparable effort. Reveal incurs zero upstream calls and no unsupported AQI differences appear.
 - [ ] Window tests cover missing/tied/incompatible intervals and known hours. Reviewed precautions lead before destinations and never promise safe exposure.
-- [ ] Valid Matrix capability supplies estimates. Failed routing validation is a completed dependency with documented fallback, allowing honest straight-line/unknown-time display and correct Maps destination.
+- [x] Valid Matrix capability supplies estimates. Failed routing validation is a completed dependency with documented fallback, allowing honest straight-line/unknown-time display and correct Maps destination.
 - [ ] Live validated Free GenAI explains material activity/preference trade-offs and individual option fit without changing facts/ranks or inventing hours, measurements or benefits.
 
 ## Required tests

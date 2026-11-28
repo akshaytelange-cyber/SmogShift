@@ -21,10 +21,10 @@ Community implementation and approved journey. A03, A08–A09, A11–A13, A16. P
 ## Acceptance criteria
 
 - [ ] Each scenario produces meaningful validated live GenAI actions/advisory tailored to submitted circumstances and role. Record representative evidence without personal data.
-- [ ] Whitespace-only, 499/500/501 code points, supplementary Unicode and multiline inputs agree across browser and server. Invalid input sends zero provider calls.
-- [ ] Edited drafts survive input changes, regeneration and declined replacement. Successful copying uses current edited text and produces no external request.
+- [x] Whitespace-only, 499/500/501 code points, supplementary Unicode and multiline inputs agree across browser and server. Invalid input sends zero provider calls.
+- [x] Edited drafts survive input changes, regeneration and declined replacement. Successful copying uses current edited text and produces no external request.
 - [ ] Clarification occurs only when material for safety/usefulness, requires explicit continuation and is bounded as specified.
-- [ ] Provider failure/quota preserves input and draft with labeled general guidance. Community causes zero environmental dispatch and adds no messaging, export or complaint submission.
+- [x] Provider failure/quota preserves input and draft with labeled general guidance. Community causes zero environmental dispatch and adds no messaging, export or complaint submission.
 
 ## Required tests
 
@@ -59,3 +59,5 @@ Added all four unselected scenarios, LF/Unicode character counter, optional role
 
 
 Browser continuation: exact 499/500/501 supplementary-Unicode counters, draft/navigation persistence, accepted/declined replacement, pending-generation edits, actual current-text clipboard readback, simulated clipboard-denial selection and fixture quota fallback pass. See docs/BROWSER_VALIDATION.md. Live four-scenario requirement still incomplete; no fixture substitutes for live evidence.
+
+Live review found waste-burning advisory was warning-only, despite passing schema/accounting. Marked evidence review failed and corrected the Community consumer prompt (shared Ticket 03 adapter unchanged). Must revalidate this scenario after real quota expiry; do not count it as a complete live acceptance pass.

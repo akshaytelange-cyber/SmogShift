@@ -15,24 +15,24 @@ Updated 28 November 2026. This is the current authoritative checkpoint. Earlier 
 | --- | --- |
 | 01 | Complete: documented fresh local setup, official runtime, migration, Worker/D1 and desktop/tablet/320 px shell smoke. |
 | 02 | Complete locally: signed sessions, exact-origin writes, bounded bodies, atomic all-or-none persistent usage events, shared pools, windows, deduplication, IP throttle, expiry/reset and persisted kill switch. Production D1 confirmation remains 13. |
-| 03 | Partial, needs-info: disabled shared structured adapter and adversarial fixtures implemented. No reusable private Gemini key installed; exact full-request input/output/thinking bounds and live inference remain unverified. |
+| 03 | Complete locally: verified Free Gemini model, identical full-input counting, separate persistent reservations, strict structured-output validation and actual live accounting. See Ticket 03 completion evidence; do not reopen absent a defect. |
 | 04 | Complete from prior checkpoint; no approved guidance/architecture decision reopened. |
-| 05 | Blocked by live 03; Community remains the first complete live GenAI journey to implement. |
-| 06 | Complete with permitted partial-source outcome: real guarded Free CAMS-global forecast normalized/cached. CPCB station capability disabled for missing key and unverified units/terms/quota. Native timing alignment unverified, so comparative windows stay disabled. |
+| 05 | Functional UI/server and browser/Worker acceptance implemented; live quality/accounting incomplete. Warning-only waste advisory failed qualitative review and needs guarded recheck; vehicle-idling and cleaning-dust live successes remain pending shared quota expiry. |
+| 06 | Complete with permitted partial-source outcome: real guarded Free CAMS-global forecast normalized/cached. CPCB key is installed but station semantics/terms/quota remain unverified and disabled. Native timing remains unverified, so comparative windows stay disabled. |
 | 07 | Complete: 17 attributed OSM ways, four locality source/map checks, schema/discovery tests and explicit sparse coverage/access/hours/center limitations. Acquisition budget exhausted; no automatic refresh. |
 | 08 | Complete with permitted disabled-routing outcome: bounded request/element/ID fixtures and truthful straight-line/Maps fallback. No hosted Matrix transport or live route estimate enabled. Key/account endpoint/reset/units remain unverified. |
 | 09 | Functional UI and controlled browser regressions pass; needs-info for confirmed 200% zoom and real-device/unsupported/out-of-area geolocation coverage unavailable in IAB. Remains partial, with acceptance boxes open. |
-| 10 | Blocked by live 03; 04/06 ready with documented data limits. |
-| 11 | Blocked by 03 and complete 09; 04/06/07/08 ready under recorded capability limits. |
+| 10 | Functional Home UI, all five activities, optional context, guarded regional forecast and counted Gemini path implemented. Fixture/browser tests pass; actual material-context live evidence and complete keyboard/zoom/device review remain outstanding. |
+| 11 | Functional Outdoor form, deterministic shortlist, precautions, source details, regional context and Maps fallback implemented. Browser/Worker tests pass; actual material-preference live explanation and complete accessibility/09 evidence remain outstanding. |
 | 12 | Blocked by complete feature journeys. Existing static/security/source/browser checks are recorded, not a competition-ready claim. |
 | 13 | Blocked by 12 and explicit Cloudflare resource/deployment/publication approval. No cloud resource created. |
 | 14 | Blocked by 13 and explicit external publication/submission approval. |
 
 ## Verification evidence
 
-- 27/27 automated tests pass. Build (including strict typecheck), lint and whitespace checks pass. No test skipped or weakened.
-- Eight security tests exercise actual local D1: concurrent ceilings, multi-unit rollback, UTC midnight, rolling/IP limits across midnight, deduplication, reset, expiry/tampering, storage errors, real runtime disposal/restart, lost commit acknowledgement and kill-switch activation between reservation and dispatch.
-- One guarded live forecast check succeeded at 17:32 IST in the validation harness; actual browser/workerd check succeeded at 17:39 IST after the redirect fix. Public normalized source evidence is committed. No live Gemini, CPCB or HeiGIT success is claimed.
+- 35/35 automated tests pass. Build (including strict typecheck), lint and whitespace checks pass. No test skipped or weakened.
+- Nine security tests exercise actual local D1: concurrent ceilings, multi-unit rollback, UTC midnight, rolling/IP limits across midnight, deduplication, reset, expiry/tampering, storage errors, real runtime disposal/restart, lost commit acknowledgement and kill-switch activation between reservation and dispatch.
+- One guarded live forecast check succeeded at 17:32 IST in the validation harness; actual browser/workerd check succeeded at 17:39 IST after the redirect fix. Public normalized source evidence is committed. Live Gemini accounting and structured responses are recorded below; CPCB and HeiGIT live capabilities remain unverified.
 - Browser validation covers permission denial/manual recovery, explicit loading, prior-selection/race labels, stale/limited states, preserved navigation/history, reset, mobile layout and source/time disclosure. Synthetic fixture run recorded exactly two explicit successful dispatches; limited/selection/navigation/reset dispatched none. A rebuilt final check confirmed the aged-evidence warning.
 - Current tracked working files total about 0.56 MB before this final handoff document, below the 10 MB budget. Private .dev.vars is ignored/untracked. Signing secret absent from tracked files and client bundles; server-only Gemini host absent from browser JS. No request bodies, model output or raw IPs are logged or persisted in quota storage.
 
@@ -49,11 +49,11 @@ Updated 28 November 2026. This is the current authoritative checkpoint. Earlier 
 
 ## Safe next steps and owner dependencies
 
-1. Owner must rotate the credential shared in chat and enter a replacement directly into ignored .dev.vars; never repeat it in chat/tickets. The shared value was not copied or used. Keep EXTERNAL_API_ENABLED=false. No credential search outside this project occurred.
-2. Resume 03 with proven full-input/output/thinking reservations, provider-aligned reset rules and one guarded Free structured live inference. Do not infer a numeric token bound from characters/4 or from minimal thinking. Then implement 05, followed by 10/11 in the approved graph.
-3. CPCB key/semantic validation and HeiGIT account-only endpoint/reset/unit details can restore optional disabled capabilities; no false observation/route claims while absent.
-4. Complete 09's outstanding zoom/device evidence in a capable browser/device; current IAB exposes viewport/visibility only. A native Chrome follow-up reached confirmed 125%, then stopped when user activity returned to another tab; do not interrupt that work. See docs/BROWSER_VALIDATION.md for reproduced controlled tests and limits.
-5. Continue 12–14 only after their dependencies and external-action approvals. All three live GenAI examples and deployed release evidence remain required.
+1. Resume protected Community validation after real quota expiry using scripts/validate-community.ts --live. It preserves the same ignored session and persistent D1 state, skips accepted responses and rechecks explicitly failed qualitative review. Never reset counters or rotate sessions to evade limits.
+2. Home/Outdoor are functional locally; collect actual material-equipment/environment/preference evidence through the same counted gateway when shared hourly/daily budgets permit. General/fixture responses do not satisfy live acceptance.
+3. CPCB semantics and HeiGIT account-specific endpoint/reset/unit details remain optional capability-disabled outcomes; no invented observation or route estimate.
+4. Confirm 200% text zoom and remaining real-device/keyboard coverage in a capable browser without interrupting user activity. See docs/BROWSER_VALIDATION.md.
+5. Complete 12 only after feature evidence; 13/14 still require explicit deployment/publication approval.
 
 Both local dispatch gates are restored off. Validation servers are stopped. No billing, purchased credits, new subscription, paid fallback, public deploy, GitHub push or external submission occurred. No unreviewed native design engine executed; untracked .agents/ and .claude/ files were left untouched.
 
@@ -114,3 +114,11 @@ Outdoor now implements all five unselected activities, optional Mumbai IST inter
 ## Browser continuation checkpoint
 
 Community copying now matches the current edited text in actual clipboard readback, superseding the initial mismatch. Unicode counters 499/500/501, navigation retention, accepted/declined replacement, edits during pending generation and persistent fixture quota fallback pass. Explicit synthetic clipboard rejection selects the complete advisory and announces manual copying; the IAB did not enforce clipboard-write Permissions-Policy by itself. Home five optional-skipped activities, equipment-sensitive synthetic action and fresh context pass. Narrow/tablet Home and Community editor/focus checked. Full details and reproducible fixture flags are in docs/BROWSER_VALIDATION.md. Live caps remain untouched; four-scenario live completion is still pending.
+
+Browser follow-up fixed and rechecked actual datetime retention: input and change events now both update the Outdoor interval, and invalid date conversion cannot crash render. A past interval is rejected while the previous result remains. Driving handoff, all four Community fallback scenarios and cross-feature device reset pass. Added actual-D1 Community test proving invalid reports create zero reservations, unsafe model output gives sourced guidance, shared quota limits preserve input and environmental dispatch stays zero. Live validations still await quota expiry; no release claim.
+
+Live qualitative review correction: construction and waste responses passed schema/token checks, but waste advisory contained only a warning and failed the practical polite-message requirement. Its evidence now explicitly records review.passed=false; the four-scenario acceptance remains incomplete. Tightened only Ticket 05 consumer context to require greeting, a concrete reviewed request to the responsible party and precautions without warning-only output. The existing harness rechecks explicitly failed reviews using the same persistent session and quotas; it never repeats accepted scenarios. No new live call made before real quota expiry. This supersedes any earlier implication that both scenarios had fully passed qualitative acceptance.
+
+## Current local verification
+
+35/35 tests pass with no skips, plus strict typecheck, build, lint and clean whitespace verification. Current tracked working-tree deliverable is approximately 0.69 MB; client assets contain no server provider host/configuration key names. The feature acceptance boxes now distinguish verified local/browser cases from outstanding actual live quality/context and accessibility checks. These local checks do not satisfy the deployed release gate. Normal dispatch remains false; no billing, public deployment, repository publication or external submission occurred.

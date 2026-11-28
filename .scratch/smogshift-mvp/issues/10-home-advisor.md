@@ -20,11 +20,11 @@ Home implementation, evidence/safety and approved journey. A03, A07, A11–A13, 
 
 ## Acceptance criteria
 
-- [ ] All five activities submit and return useful advice with optional inputs skipped. Unknown equipment/sensitivities never silently become none.
+- [x] All five activities submit and return useful advice with optional inputs skipped. Unknown equipment/sensitivities never silently become none.
 - [ ] A live Free response reflects a material environmental/equipment difference. With reliable outdoor data, explain its actual influence on advice.
 - [ ] Ventilation windows use compatible regional evidence and reviewed conditional rules. No universal window instruction, indoor AQI, invented device settings or unverified health benefit.
-- [ ] Up to three initial actions prioritise practical low-cost steps. Missing location, stale/unavailable data or AI failure gives clearly labeled general guidance without claiming GenAI success.
-- [ ] Edits mark prior results stale for current inputs. Entry/disclosure/selection makes no provider call, and explicit update/retry uses persistent budgets.
+- [x] Up to three initial actions prioritise practical low-cost steps. Missing location, stale/unavailable data or AI failure gives clearly labeled general guidance without claiming GenAI success.
+- [x] Edits mark prior results stale for current inputs. Entry/disclosure/selection makes no provider call, and explicit update/retry uses persistent budgets.
 
 ## Required tests
 
