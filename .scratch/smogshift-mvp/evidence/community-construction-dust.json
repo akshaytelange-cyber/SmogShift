@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-11-28T14:01:51.061Z",
+  "httpStatus": 200,
+  "status": 200,
+  "outcome": "complete",
+  "result": {
+    "input": {
+      "scenario": "construction-dust",
+      "description": "Dust leaves uncovered construction materials near our shared entrance.",
+      "role": "resident"
+    },
+    "generation": "ai",
+    "guidance": {
+      "kind": "general-guidance",
+      "advisory": "Hello, could the site manager review the reported construction dust? Where suitable, please check material covers and contained handling, and arrange controlled dust suppression through the contractor. Thank you for helping keep shared surroundings cleaner.",
+      "actions": [
+        {
+          "id": "dust-containment",
+          "title": "Ask the contractor to contain dusty materials",
+          "reason": "Covering materials and controlled dampening can reduce dust becoming airborne.",
+          "actor": "contractor",
+          "cost": "may-cost",
+          "source": "dust",
+          "condition": "The contractor assesses site and electrical safety, runoff and appropriate water use. Residents should not enter the work area."
+        }
+      ],
+      "limitation": "The scenario is user-reported; no station reading establishes its cause or impact. This is general guidance, not live AI inference."
+    },
+    "aiStatus": "complete",
+    "ai": {
+      "generation": "ai",
+      "model": "gemini-3.5-flash-lite",
+      "generatedAt": "2026-11-28T14:01:51.058Z",
+      "content": {
+        "feature": "community",
+        "actionIds": [
+          "dust-containment"
+        ],
+        "explanation": "Residents can ask the contractor to contain dusty materials.",
+        "advisory": "If the contractor assesses site and electrical safety, runoff and appropriate water use, covering materials and controlled dampening can reduce dust becoming airborne. Residents should not enter the work area."
+      },
+      "usage": {
+        "inputTokens": 294,
+        "outputTokens": 87,
+        "thinkingTokens": 0,
+        "totalTokens": 381
+      },
+      "accounting": {
+        "countedInputTokens": 294,
+        "reservedInputTokens": 294,
+        "reservedOutputThinkingTokens": 2048
+      }
+    }
+  }
+}

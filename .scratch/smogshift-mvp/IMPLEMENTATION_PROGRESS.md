@@ -92,3 +92,13 @@ Ticket 05 started immediately after 03: signed same-origin /api/community valida
 ## Community UI checkpoint
 
 Added all four unselected scenarios, LF/Unicode character counter, optional role, explicit submit/loading/error states, sourced actions, prior-input labels, editable advisory, protected replacement confirmation, clipboard success/manual-selection fallback and responsive Companion styles. Component remains mounted through route changes and reset clears drafts; edits made during pending generation are protected using current edit state. Build/typecheck/lint and existing Community Worker test pass. Ticket 05 remains incomplete: browser acceptance, clipboard/overwrite interaction tests and representative four-scenario live evidence still required. No new live calls or dispatch enablement.
+
+## Community live/browser and Home functional checkpoint
+
+28 November: protected persistent validation completed construction dust and waste burning with actual validated Gemini JSON and matching counted/reserved token evidence in evidence/community-*.json. Vehicle idling returned labeled general guidance after the shared session/hour cap; cleaning dust was not attempted. The harness persists the same validation session and skips successful cases; resume only after real quota expiry, never reset counters or rotate sessions. Normal .dev.vars dispatch remains false and the harness restores its D1 switch off.
+
+Browser: unselected Community scenarios, required-input message, vehicle-idling fallback, edited advisory retention through regeneration and declined replacement passed. Copy success feedback appeared, but browser-session clipboard readback mismatched; actual clipboard contents remain unverified. Narrow 320 px render reviewed. Ticket 05 stays incomplete.
+
+Ticket 10 functional slice: all five activities with unknown optional equipment/sensitivity, signed deliberate submission, counted Gemini integration, sourced general fallback, change labels and retained results. Worker five-activity/invalid-input test passes; build/lint pass. Browser cooking/cleaning fallback and prior-input label pass; 320 px form fits. Environmental integration, live material-context evidence and full browser matrix remain incomplete. Fixture required a restart to load the new Worker; no production defect was involved.
+
+Regression suite exposed an older quota test seam still using /api/community with invalid Community payloads, causing its barrier to wait forever. Moved only the injected fixture route to /api/quota-fixture, preserving all assertions and production validation; targeted security cases now execute again. Full suite verification follows.

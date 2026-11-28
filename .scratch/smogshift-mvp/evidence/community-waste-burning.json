@@ -1,0 +1,65 @@
+{
+  "checkedAt": "2026-11-28T14:01:52.491Z",
+  "httpStatus": 200,
+  "status": 200,
+  "outcome": "complete",
+  "result": {
+    "input": {
+      "scenario": "waste-burning",
+      "description": "Mixed waste is being burned beside the collection area. We can arrange collection instead.",
+      "role": "management"
+    },
+    "generation": "ai",
+    "guidance": {
+      "kind": "general-guidance",
+      "advisory": "Hello, could management review the reported waste burning and arrange an appropriate collection route instead? If suitable separated organic material and a managed composting option are available, these could be considered. Please leave active fires and hazardous material to qualified help. Thank you.",
+      "actions": [
+        {
+          "id": "waste-segregation",
+          "title": "Arrange segregated collection instead of burning waste",
+          "reason": "Avoiding open burning avoids generating smoke from that disposal activity.",
+          "actor": "management",
+          "cost": "may-cost",
+          "source": "burning",
+          "condition": "Use an authorised local collection route; do not approach an active fire or handle hazardous material."
+        },
+        {
+          "id": "waste-compost",
+          "title": "Separate suitable organic waste for managed composting",
+          "reason": "Appropriate food and garden material can be processed rather than burned.",
+          "actor": "you",
+          "cost": "may-cost",
+          "source": "waste",
+          "condition": "Only use accepted materials and a suitable managed system; do not compost plastics, chemicals or mixed hazardous waste."
+        }
+      ],
+      "limitation": "The scenario is user-reported; no station reading establishes its cause or impact. This is general guidance, not live AI inference."
+    },
+    "aiStatus": "complete",
+    "ai": {
+      "generation": "ai",
+      "model": "gemini-3.5-flash-lite",
+      "generatedAt": "2026-11-28T14:01:52.490Z",
+      "content": {
+        "feature": "community",
+        "actionIds": [
+          "waste-segregation",
+          "waste-compost"
+        ],
+        "explanation": "Management can arrange an authorised local collection route to avoid open burning and the associated smoke generation. You can separate suitable organic waste for a managed composting system if you only use accepted materials and avoid plastics, chemicals, or mixed hazardous waste.",
+        "advisory": "Do not approach an active fire or handle hazardous material."
+      },
+      "usage": {
+        "inputTokens": 374,
+        "outputTokens": 107,
+        "thinkingTokens": 0,
+        "totalTokens": 481
+      },
+      "accounting": {
+        "countedInputTokens": 374,
+        "reservedInputTokens": 374,
+        "reservedOutputThinkingTokens": 2048
+      }
+    }
+  }
+}

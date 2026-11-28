@@ -17,7 +17,7 @@ async function database(resourcePersistencePath?:string) {
 
 const caps = {global:{minute:3,day:5,month:6},session:{minute:2,day:4,month:5}};
 function submission(cookie: string, id = crypto.randomUUID(), input: unknown = {text:'test'}) {
-  return new Request(`${origin}/api/community`, {method:'POST',headers:{Origin:origin,Cookie:cookie,'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.10'},body:JSON.stringify({submissionId:id,input})});
+  return new Request(`${origin}/api/quota-fixture`, {method:'POST',headers:{Origin:origin,Cookie:cookie,'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.10'},body:JSON.stringify({submissionId:id,input})});
 }
 
 const secret = 'local-test-only-secret-with-at-least-32-characters';
@@ -47,7 +47,7 @@ test('same-origin sessions are signed, private, expiring and stable across reset
 test('concurrent D1 reservations enforce session and global caps with single-dispatch deduplication', async () => {
   const {runtime,DB} = await database();
   let calls = 0;
-  const app = createWorker({providers:{community:{pool:'fixture',budgets:{requests:caps},validate:input=>input,units:()=>({requests:1}),dispatch:async()=>{calls++;return {message:'fixture'};}}}});
+  const app = createWorker({providers:{'quota-fixture':{pool:'fixture',budgets:{requests:caps},validate:input=>input,units:()=>({requests:1}),dispatch:async()=>{calls++;return {message:'fixture'};}}}});
   const env = {DB,SESSION_SECRET:secret,EXTERNAL_API_ENABLED:'true'};
   try {
     const cookie = (await app.fetch(sessionRequest(),env)).headers.get('Set-Cookie')!.split(';')[0];
@@ -67,7 +67,7 @@ test('concurrent D1 reservations enforce session and global caps with single-dis
 test('UTC boundaries count midnight, failed multi-unit reservations change no budgets, and reset retains limits', async () => {
   const {runtime,DB} = await database();
   let now = Date.UTC(2026,10,28); let calls = 0;
-  const app = createWorker({now:()=>now,providers:{community:{pool:'fixture',budgets:{requests:{global:{minute:100,day:2,month:3},session:{minute:100,day:2,month:3}},tokens:{global:{minute:100,day:100,month:1000},session:{minute:100,day:100,month:1000}}},validate:input=>input,units:input=>({requests:1,tokens:(input as {tokens:number}).tokens}),dispatch:async()=>{calls++;return {};}}}});
+  const app = createWorker({now:()=>now,providers:{'quota-fixture':{pool:'fixture',budgets:{requests:{global:{minute:100,day:2,month:3},session:{minute:100,day:2,month:3}},tokens:{global:{minute:100,day:100,month:1000},session:{minute:100,day:100,month:1000}}},validate:input=>input,units:input=>({requests:1,tokens:(input as {tokens:number}).tokens}),dispatch:async()=>{calls++;return {};}}}});
   const env = {DB,SESSION_SECRET:secret,EXTERNAL_API_ENABLED:'true'};
   try {
     const cookie = (await app.fetch(sessionRequest(),env)).headers.get('Set-Cookie')!.split(';')[0];
@@ -90,7 +90,7 @@ test('UTC boundaries count midnight, failed multi-unit reservations change no bu
 test('IP throttling spans midnight and client session replacement without storing raw addresses', async () => {
   const {runtime,DB} = await database(); let now = Date.UTC(2026,10,28,23,59,59); let calls=0;
   const high = {global:{minute:100,day:100,month:100},session:{minute:100,day:100,month:100}};
-  const app = createWorker({now:()=>now,providers:{community:{pool:'fixture',budgets:{requests:high},validate:input=>input,units:()=>({requests:1}),dispatch:async()=>{calls++;return {};}}}});
+  const app = createWorker({now:()=>now,providers:{'quota-fixture':{pool:'fixture',budgets:{requests:high},validate:input=>input,units:()=>({requests:1}),dispatch:async()=>{calls++;return {};}}}});
   const env = {DB,SESSION_SECRET:secret,EXTERNAL_API_ENABLED:'true'};
   try {
     for(let i=0;i<10;i++) {
@@ -109,7 +109,7 @@ test('IP throttling spans midnight and client session replacement without storin
 test('kill switch stops new dispatch, failed and ambiguous attempts stay charged, storage failures fail closed', async () => {
   const {runtime,DB} = await database(); let calls=0; let finish:()=>void = ()=>{};
   const pending = new Promise<void>(resolve=>{finish=resolve;});
-  const app = createWorker({providers:{community:{pool:'fixture',budgets:{requests:caps},validate:input=>input,units:()=>({requests:1}),dispatch:async()=>{calls++; await pending; throw new Error('private provider details');}}}});
+  const app = createWorker({providers:{'quota-fixture':{pool:'fixture',budgets:{requests:caps},validate:input=>input,units:()=>({requests:1}),dispatch:async()=>{calls++; await pending; throw new Error('private provider details');}}}});
   const env = {DB,SESSION_SECRET:secret,EXTERNAL_API_ENABLED:'true'};
   try {
     const cookie = (await app.fetch(sessionRequest(),env)).headers.get('Set-Cookie')!.split(';')[0];
@@ -132,7 +132,7 @@ test('kill switch stops new dispatch, failed and ambiguous attempts stay charged
 
 test('expiry, unrelated cookies, oversized and invalid inputs never dispatch', async () => {
   const {runtime,DB} = await database();let now=Date.UTC(2026,10,28);let calls=0;
-  const app=createWorker({now:()=>now,providers:{community:{pool:'fixture',budgets:{requests:caps},validate(){throw new Error('invalid');},units:()=>({requests:1}),dispatch:async()=>{calls++;return {};}}}});
+  const app=createWorker({now:()=>now,providers:{'quota-fixture':{pool:'fixture',budgets:{requests:caps},validate(){throw new Error('invalid');},units:()=>({requests:1}),dispatch:async()=>{calls++;return {};}}}});
   const env={DB,SESSION_SECRET:secret,EXTERNAL_API_ENABLED:'true'};
   try {
     const cookie=(await app.fetch(sessionRequest(),env)).headers.get('Set-Cookie')!.split(';')[0];
@@ -148,7 +148,7 @@ test('expiry, unrelated cookies, oversized and invalid inputs never dispatch', a
 test('D1 reservations survive full runtime restart and ambiguous commits never dispatch', async () => {
   const directory=mkdtempSync(join(tmpdir(),'smogshift-quota-'));
   let store=await database(directory); let calls=0;
-  const app=createWorker({providers:{community:{pool:'fixture',budgets:{requests:caps},validate:input=>input,units:()=>({requests:1}),dispatch:async()=>{calls++;return {};}}}});
+  const app=createWorker({providers:{'quota-fixture':{pool:'fixture',budgets:{requests:caps},validate:input=>input,units:()=>({requests:1}),dispatch:async()=>{calls++;return {};}}}});
   let env={DB:store.DB as Database,SESSION_SECRET:secret,EXTERNAL_API_ENABLED:'true'};
   try {
     const cookie=(await app.fetch(sessionRequest(),env)).headers.get('Set-Cookie')!.split(';')[0];
@@ -178,7 +178,7 @@ test('D1 reservations survive full runtime restart and ambiguous commits never d
 test('kill-switch activation during reservation prevents undispatched work and preserves its charge', async()=>{
   const {runtime,DB}=await database();let calls=0;
   const limits={global:{minute:1,day:1,month:1},session:{minute:1,day:1,month:1}};
-  const app=createWorker({providers:{community:{pool:'fixture',budgets:{requests:limits},validate:input=>input,units:()=>({requests:1}),dispatch:async()=>{calls++;return {};}}}});
+  const app=createWorker({providers:{'quota-fixture':{pool:'fixture',budgets:{requests:limits},validate:input=>input,units:()=>({requests:1}),dispatch:async()=>{calls++;return {};}}}});
   const env={DB,SESSION_SECRET:secret,EXTERNAL_API_ENABLED:'true'};
   try {
     const cookie=(await app.fetch(sessionRequest(),env)).headers.get('Set-Cookie')!.split(';')[0];
@@ -195,7 +195,8 @@ test('kill-switch activation during reservation prevents undispatched work and p
 test('rolling daily budgets do not reset at UTC midnight',async()=>{
   const {runtime,DB}=await database();let now=Date.UTC(2026,10,28,23,59);let calls=0;
   const limits={global:{minute:5,day:5,month:5,rollingDay:1},session:{minute:5,day:5,month:5,rollingDay:1}};
-  const app=createWorker({now:()=>now,providers:{community:{pool:'fixture',budgets:{requests:limits},validate:input=>input,units:()=>({requests:1}),dispatch:async()=>{calls++;return {};}}}});
+  const app=createWorker({now:()=>now,providers:{'quota-fixture':{pool:'fixture',budgets:{requests:limits},validate:input=>input,units:()=>({requests:1}),dispatch:async()=>{calls++;return {};}}}});
   const env={DB,SESSION_SECRET:secret,EXTERNAL_API_ENABLED:'true'};
   try{const cookie=(await app.fetch(sessionRequest(),env)).headers.get('Set-Cookie')!.split(';')[0];assert.equal((await app.fetch(submission(cookie),env)).status,200);now+=120000;assert.equal((await app.fetch(submission(cookie),env)).status,429);assert.equal(calls,1);}finally{await runtime.dispose();}
 });
+

@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-11-28T14:01:52.806Z",
+  "httpStatus": 200,
+  "status": 200,
+  "outcome": "partial",
+  "result": {
+    "input": {
+      "scenario": "vehicle-idling",
+      "description": "Drivers wait with engines running near the pickup area.",
+      "role": "resident"
+    },
+    "generation": "general-guidance",
+    "guidance": {
+      "kind": "general-guidance",
+      "advisory": "Hello, could drivers and management help reduce unnecessary engine idling while safely parked? Where practical, a coordinated waiting arrangement may help. Please preserve safety and operational needs. Thank you for considering this shared request.",
+      "actions": [
+        {
+          "id": "idling-engine",
+          "title": "Switch off avoidable idling when safely parked",
+          "reason": "Avoiding unnecessary engine running reduces emissions from that vehicle.",
+          "actor": "driver",
+          "cost": "no-purchase",
+          "source": "idling",
+          "condition": "Only the driver controls the engine; preserve traffic, emergency and equipment safety. No mandatory time threshold or local legal claim is implied."
+        },
+        {
+          "id": "idling-queue",
+          "title": "Ask management to organise pickup and waiting areas",
+          "reason": "Coordinating waiting can reduce the need for prolonged idling.",
+          "actor": "management",
+          "cost": "no-purchase",
+          "source": "idling",
+          "condition": "Discuss a practical voluntary arrangement; keep emergency and accessible access clear."
+        }
+      ],
+      "limitation": "The scenario is user-reported; no station reading establishes its cause or impact. This is general guidance, not live AI inference."
+    },
+    "aiStatus": "limited"
+  }
+}

@@ -45,3 +45,5 @@ Acceptance criteria and relevant automated/manual tests have recorded outcomes. 
 
 Created as a reviewable draft. Implementation has not started. Blocking edges are execution dependencies, separate from the triage label.
 
+
+28 November: functional Home UI and counted Worker endpoint implemented; five activities with optional inputs skipped pass Worker tests. Browser cooking/cleaning guidance, input change label and narrow form checked. Environmental context and live material difference evidence remain outstanding; this ticket is incomplete.
