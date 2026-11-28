@@ -1,6 +1,7 @@
 # 04: Establish reviewed action and precaution rules
 
 Status: ready-for-agent
+Implementation: complete (28 November 2026)
 Priority: P0
 Blocked by: None (can start immediately)
 Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
@@ -19,10 +20,10 @@ Environmental evidence/safety, Home, Outdoor, Community and structured AI rules.
 
 ## Acceptance criteria
 
-- [ ] Every action and safety rule has a primary authoritative source and explicit applicability. No invented medical threshold, quantified benefit, indoor AQI or event-to-station causation is introduced.
-- [ ] Rules distinguish personal actions and responsible parties, necessary ventilation and indoor sources, optional equipment and unknown sensitivity context.
-- [ ] Threshold-based precautions remain disabled until scale, averaging period and boundary behavior are reviewed. Unsupported conditions yield explicit uncertainty.
-- [ ] Conditional general guidance and community templates are clearly labeled. Ranking and forecast ties/missing data are deterministic and free of park-level AQI.
+- [x] Every action and safety rule has a primary authoritative source and explicit applicability. No invented medical threshold, quantified benefit, indoor AQI or event-to-station causation is introduced.
+- [x] Rules distinguish personal actions and responsible parties, necessary ventilation and indoor sources, optional equipment and unknown sensitivity context.
+- [x] Threshold-based precautions remain disabled until scale, averaging period and boundary behavior are reviewed. Unsupported conditions yield explicit uncertainty.
+- [x] Conditional general guidance and community templates are clearly labeled. Ranking and forecast ties/missing data are deterministic and free of park-level AQI.
 
 ## Required tests
 
@@ -43,4 +44,8 @@ Acceptance criteria and relevant automated/manual tests have recorded outcomes. 
 ## Comments
 
 Created as a reviewable draft. Implementation has not started. Blocking edges are execution dependencies, separate from the triage label.
+
+28 November implementation evidence: `docs/ENVIRONMENTAL_GUIDANCE.md` records ten primary sources, their limitations, runtime source/action crosswalk, conditional templates and testable deterministic ranking defaults. `src/domain/guidance.ts` supplies bounded general guidance with actor/equipment conditions and an immediate-danger boundary; `src/domain/forecast.ts` compares only trusted, validated regional native intervals. No live provider is connected, no numeric precaution threshold is enabled, and fallback templates do not satisfy live GenAI acceptance. Ranking execution remains in destination/Outdoor tickets; this ticket delivers its required policy draft.
+
+Validation: `node --test tests/guidance.test.ts tests/forecast.test.ts` passes seven tests including nine scenario/activity cases, source/action relationship integrity, hazards, missing/invalid/stale/tied forecasts, internal and edge gaps, deterministic minima and incompatible units. Strict typecheck, lint and build pass. Standards and Spec reviews performed independently and all findings resolved. Foundation D1 runtime failure is separately recorded and does not qualify as successful D1 or live inference validation. Triage label remains one of the configured five; the separate Implementation field records completion.
 
