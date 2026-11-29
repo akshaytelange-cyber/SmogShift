@@ -66,3 +66,5 @@ Live review found waste-burning advisory was warning-only, despite passing schem
 28 November continuation: Refined consumer UI now applies AI-selected reviewed IDs, preserves optional role as unknown, records preparation time and keeps copy feedback beside the editor. Updated browser copy denial/quota/pending-draft cases pass. Full live qualitative matrix remains outstanding.
 
 Controlled handover28November: current ordinary Worker/browser input/results/editor and edited-current-text clipboard passed desktop/mobile review. Required screenshot pairs saved; see CLAUDE_HANDOVER.md. No new live Community inference; failed waste qualitative review and pending idling/cleaning live gates remain open. Implementation remains partial.
+
+29November Codex: all current input/results screens reviewed in ordinary local Worker with dispatch off at desktop1280/narrow320; actual advisory-current-text clipboard equality passed. No new live scenario accepted. Signing rotation retained validation session/expiry/ledger. Mandatory live qualitative gate remains outstanding; no criterion closed using synthetic data.

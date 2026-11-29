@@ -1,5 +1,11 @@
 # Local quality acceptance ledger — 28 November 2026
 
+## Latest scoped review — 29 November
+
+Application3fae99f unchanged. Fresh ordinary Worker/browser checks passed:skip-to-main, card Enter/route-heading focus, radio Space/Arrow/focus outline, three keyboard submissions,501-character Community invalid status/retained result, editor Tab exit, location menu Escape/focus restoration, labels,320/768px no horizontal overflow and sampled contrast4.88:1 primary CTA/9.41:1 status/8.78:1 safety. No checked console errors/warnings. Production artifact guard rechecked; existing44/44/build/typecheck/lint/security evidence remains current for unchanged source, not rerun here. No provider quota consumed.
+
+Native Chrome accessibility tree confirmed200% zoom; restored100% and owned window closed. Screenshot capture returned another window, so fresh visual200% reflow across journeys remains uncertified. Prior zoom evidence is separate. Screen-reader speech, OS reduced-motion operation and actual GPS remain untested; semantic/stylesheet coverage does not replace those checks. No critical defect found, but ALL non-live accessibility release checks are NOT complete. Ticket12 remains partial. See FINAL_ACCEPTANCE_PLAN.md for the proposed production/local live and recording sequence; no live criterion passed in this review.
+
 This records local evidence and open release gates, not production readiness. Impeccable critique/audit/layout/clarify/adapt/polish **text guidance only** informed the review. No native engine, detector, hook, download or formal dual-agent critique ran. The approved Companion typography, palette, artwork and navigation remain intact.
 
 ## Acceptance map
@@ -41,3 +47,11 @@ Actual runtime smoke, earlier browser cases and known limits remain in BROWSER_V
 Current configured secret values matched none of the tracked working files, reachable Git blobs or built browser assets. The private configuration is ignored; server configuration names/provider host are absent from browser bundles. This exact-match scan does not claim to discover every unknown historical secret. At audit time: tracked working files 756,922 bytes; 300 reachable history blobs totaling 3,735,363 bytes, a conservative upper bound below the 10 MB budget even before compression. Non-secret evidence: evidence/privacy-audit.json.
 
 Read-only live ledger audit: four session Gemini requests in the last hour, nine in the rolling day, isolated dispatch switch false, counters unchanged. Neither hour nor day has room for another two-request counting/generation pair. No retry was sent. Evidence: evidence/live-quota-checkpoint.json.
+
+## 29 November application checkpoint
+
+Application sourcefcd0761: Outdoor accepted-start/lookup-clock regression fixed test-first; Home/Outdoor and air-panel model times include IST date. Full 44/44 tests/no skips, build including strict typecheck, lint, production marker guard and whitespace checks pass. Actual normal dispatch-off Worker: all three inputs/results reviewed, Outdoor invalid and retained-result recovery, preserved area, Community edited clipboard equality, desktop1280/narrow320 no horizontal overflow. Synthetic model-window presentation separately checked and explicitly not live evidence. Fresh native200% zoom blocked by minimized-window control availability; no screen-reader speech/real GPS claim. Existing prior zoom/contrast evidence remains separate.
+
+Live A11 and Tickets05/10/11 are still open under unchanged local/provider caps. The exact local ledger audit is evidence/resumption-quota-audit.json. Signing rotation preserved session ID/expiry/ledger and invalidated the retired signer. Protected live preflight deferred with no provider call. No deployment worktree/config/resource or production quota was touched. Model-step windows from the prior Claude continuation supersede the earlier A06 blanket disabled-window wording; freshness/native-step/missing/similar tests pass. This checkpoint is integration-reviewable application code, not release certification.
+
+Fresh configured-value security/size audit passed: four private values, zero matches in tracked files/reachable history/current browser assets; client provider/config scan clean; .dev.vars ignored. Tracked829,231bytes and reachable blob total4,520,339bytes at scan, under10MB. Evidence: .scratch/smogshift-mvp/evidence/final-application-privacy-audit.json. Owned normal/fixture servers stopped at the final checkpoint; normal dispatch remainsfalse and the live harness deferred before enabling its isolated gate.

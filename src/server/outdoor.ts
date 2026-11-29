@@ -18,8 +18,9 @@ export function outdoorInput(value:unknown,now=Date.now()){
  if(!Number.isFinite(start)||!Number.isFinite(end)||start<now-60_000||end<=start||end>now+86_400_000)throw new Error('Choose a future interval within the next day');
  return {locality:data.locality as string,activity:data.activity as OutdoorActivity,mode:(data.mode??'walking') as 'walking'|'driving',radiusKm:Number(data.radiusKm??3),start:new Date(start).toISOString(),end:new Date(end).toISOString()};
 }
-export function outdoorPlan(value:unknown,evidence?:AirEvidence,now=Date.now()){
- const input=outdoorInput(value,now),anchor=localities.find(item=>item.id===input.locality)!;
+export function outdoorPlan(value:unknown,evidence?:AirEvidence,now=Date.now(),receivedAt=now){
+ // Validate user times against arrival, but evaluate retrieved evidence against the current clock.
+ const input=outdoorInput(value,receivedAt),anchor=localities.find(item=>item.id===input.locality)!;
  const candidates=discoverDestinations(places,{...anchor,radiusKm:input.radiusKm,activity:input.activity});
  const routes=candidates.length?routeFallback({origin:anchor,mode:input.mode,destinationIds:candidates.map(place=>place.id)}):[];
  return {input,generation:'general-guidance',precautions:guidanceFor({feature:'outdoor'}),environment:environmentalContext(evidence,now),
@@ -27,8 +28,8 @@ export function outdoorPlan(value:unknown,evidence?:AirEvidence,now=Date.now()){
   destinations:candidates.map((place,index)=>({...place,...routes[index],optionId:['option-a','option-b','option-c','option-d','option-e'][index],fit:place.activityEvidence==='source-supported'?'Activity supported by mapped source information.':'Activity fit inferred from mapped place type; confirm facilities.'})),
   limitation:'Limited source-backed Mumbai coverage. Ranking uses activity fit, usable hours and straight-line proximity from the selected area anchor, never park AQI. Route times and verified entrances are unavailable.'};
 }
-export function prepareOutdoor(value:unknown,evidence?:AirEvidence,now=Date.now()){
- const plan=outdoorPlan(value,evidence,now);
+export function prepareOutdoor(value:unknown,evidence?:AirEvidence,now=Date.now(),receivedAt=now){
+ const plan=outdoorPlan(value,evidence,now,receivedAt);
  return {feature:'outdoor' as const,allowedActionIds:['outdoor-options',...plan.destinations.map(place=>place.optionId)],context:{input:{activity:plan.input.activity,mode:plan.input.mode,radius:plan.input.radiusKm===1?'small':plan.input.radiusKm===3?'medium':'wide'},environment:environmentForModel(plan.environment),window:windowForModel(plan.window),precautions:plan.precautions.actions.map(action=>({id:action.id,title:action.title})),destinations:plan.destinations.map(place=>({optionId:place.optionId,name:place.name,fit:place.fit,hours:place.hours.status,access:place.access,proximity:proximity(place.straightLineKm),routeTime:place.route.status==='estimated'?'estimated':'unavailable'})),instruction:'Write two to four short sentences for this person. Explain how the chosen activity and travel mode affect which listed options fit best, naming places from the list and referencing their option IDs in actionIds. Keep the server order and mention uncertain hours or access. If window kind is comparative-window, mention its period as comparatively better across the whole region, as a separate point from the places, and say opening hours need checking; never pair that period with a named place. If similar, say timing makes little regional difference; otherwise do not suggest a time. Describe distance in words only. Write no digits or units. Never claim a place has cleaner air than another. Use conditional wording such as may, could or consider, and do not invent routes or hours. If no options are listed, use outdoor-options and suggest a wider radius, another area, a shorter outing or postponing.'}};
 }
 

@@ -6,9 +6,6 @@ import { regionalWindow } from '../domain/forecast.ts';
 function time(value:string) {
   return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}).format(new Date(value))+' IST';
 }
-function clockTime(value:string) {
-  return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',timeStyle:'short'}).format(new Date(value))+' IST';
-}
 
 export function AirPanel({locality,resetVersion}:{locality:string;resetVersion:number}) {
   const [evidence,setEvidence]=useState<AirEvidence|null>(null);
@@ -54,7 +51,7 @@ export function AirPanel({locality,resetVersion}:{locality:string;resetVersion:n
     <div className="evidence"><span className="forecast" aria-hidden="true"/><div><strong>Regional forecast</strong>
       {evidence && sample && !expired ? <><p><strong>Modeled PM2.5: {String(sample.value)} {evidence.forecast.unit}</strong></p><p>Sample: {time(sample.time)}</p><p>{stale?'Stale evidence · ':''}CAMS global · approximately 45 km grid</p><p>Retrieved {time(evidence.forecast.retrievedAt)}</p></> : <p>{expired?'Earlier evidence is over a day old. Check again for usable information.':'Model estimates for your area, on request.'}</p>}
     </div></div>
-    {nextWindow?.kind==='comparative-window'&&<p className="air-window"><strong>Comparatively lower next: around {clockTime(nextWindow.step)}</strong> <span>Regional estimate over the next 12 hours, not a local reading.</span></p>}
+    {nextWindow?.kind==='comparative-window'&&<p className="air-window"><strong>Comparatively lower next: around <time dateTime={nextWindow.step}>{time(nextWindow.step)}</time></strong> <span>Regional estimate over the next 12 hours, not a local reading.</span></p>}
     {nextWindow?.kind==='similar'&&<p className="air-window"><strong>Little change expected over the next 12 hours</strong> <span>Regional estimates stay similar.</span></p>}
     <div className="evidence station-note"><span className="observation" aria-hidden="true"/><div><strong>Station observation</strong><p>Not connected yet, so no measured AQI is shown.</p></div></div>
     {evidence && <details><summary>Sources and forecast limits</summary>

@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-11-28T21:23:43.095Z",
+  "configuredSecretsChecked": 4,
+  "secretMatches": 0,
+  "clientConfigLeaks": false,
+  "privateConfigIgnored": true,
+  "trackedFiles": 126,
+  "trackedBytes": 829231,
+  "historyBlobs": 393,
+  "historyBlobBytes": 4520339,
+  "normalDispatchOff": true,
+  "scope": "Exact configured-value scan of tracked files, reachable Git blobs and current JS/CSS assets; no production API request."
+}

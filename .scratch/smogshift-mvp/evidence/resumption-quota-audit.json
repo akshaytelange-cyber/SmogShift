@@ -1,0 +1,63 @@
+{
+  "checkedAt": "2026-11-28T21:16:51.869Z",
+  "rotation": {
+    "sameSessionId": true,
+    "sameExpiry": true,
+    "ledgerUnchanged": true,
+    "oldSignerRetired": true
+  },
+  "requests": {
+    "hour": 0,
+    "rollingDay": 9
+  },
+  "sessionExpires": "2026-11-29T14:01:49.700Z",
+  "isolatedSwitch": "false",
+  "events": [
+    {
+      "at": "2026-11-28T14:01:49.706Z",
+      "requests": 1,
+      "rollingExpiry": "2026-11-29T14:01:49.706Z"
+    },
+    {
+      "at": "2026-11-28T14:01:50.055Z",
+      "requests": 1,
+      "rollingExpiry": "2026-11-29T14:01:50.055Z"
+    },
+    {
+      "at": "2026-11-28T14:01:51.063Z",
+      "requests": 1,
+      "rollingExpiry": "2026-11-29T14:01:51.063Z"
+    },
+    {
+      "at": "2026-11-28T14:01:51.378Z",
+      "requests": 1,
+      "rollingExpiry": "2026-11-29T14:01:51.378Z"
+    },
+    {
+      "at": "2026-11-28T14:01:52.494Z",
+      "requests": 1,
+      "rollingExpiry": "2026-11-29T14:01:52.494Z"
+    },
+    {
+      "at": "2026-11-28T15:02:05.506Z",
+      "requests": 1,
+      "rollingExpiry": "2026-11-29T15:02:05.506Z"
+    },
+    {
+      "at": "2026-11-28T15:02:06.662Z",
+      "requests": 1,
+      "rollingExpiry": "2026-11-29T15:02:06.662Z"
+    },
+    {
+      "at": "2026-11-28T15:02:15.329Z",
+      "requests": 1,
+      "rollingExpiry": "2026-11-29T15:02:15.329Z"
+    },
+    {
+      "at": "2026-11-28T15:02:15.660Z",
+      "requests": 1,
+      "rollingExpiry": "2026-11-29T15:02:15.660Z"
+    }
+  ],
+  "ledgerHash": "0327975d799b458dce2adb5dda4f7a47b515b5dc11a1dd9d340b9a6fc8ea27ec"
+}
