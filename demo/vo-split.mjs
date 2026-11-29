@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 const [input, nArg] = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const write = process.argv.includes('--write');
+const prefix = (process.argv.find(a => a.startsWith('--prefix=')) || '--prefix=vo').slice(9);
 const n = Number(nArg || 11);
 const buf = readFileSync(input);
 // Parse RIFF chunks
@@ -41,7 +42,7 @@ const bounds = [lead, ...cuts.flatMap(([a, b]) => [a, b]), tail];
 const clips = [];
 for (let k = 0; k < n; k++) {
   const a = Math.max(0, bounds[2 * k] - 0.06), b = Math.min(dur, bounds[2 * k + 1] + 0.12);
-  clips.push({ clip: `vo-${String(k + 1).padStart(2, '0')}`, from: +a.toFixed(3), to: +b.toFixed(3), seconds: +(b - a).toFixed(2) });
+  clips.push({ clip: `${prefix}-${String(k + 1).padStart(2, '0')}`, from: +a.toFixed(3), to: +b.toFixed(3), seconds: +(b - a).toFixed(2) });
 }
 console.table(clips);
 if (write) {
@@ -53,6 +54,6 @@ if (write) {
     h.writeUInt16LE(2 * fmt.channels, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(bytes, 40);
     writeFileSync(`demo/audio/${c.clip}.wav`, Buffer.concat([h, data.subarray(s0 * 2 * fmt.channels, s1 * 2 * fmt.channels)]));
   }
-  writeFileSync('demo/audio/clips.json', JSON.stringify(clips, null, 1));
+  writeFileSync(`demo/audio/${prefix}-clips.json`, JSON.stringify(clips, null, 1));
   console.log('wrote', clips.length, 'clips to demo/audio/');
 }

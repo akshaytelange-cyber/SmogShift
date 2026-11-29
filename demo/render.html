@@ -81,6 +81,16 @@ function ring(x, y, age) {
   g.beginPath(); g.arc(x, y, 9 + 11 * k, 0, Math.PI * 2); g.strokeStyle = `rgba(232,105,63,${0.75 * (1 - k)})`; g.lineWidth = 3; g.stroke();
 }
 function card(item) {
+  if (item.headline) {
+    // Headline card: small wordmark, large headline, one line per point, peach accent rule.
+    g.fillStyle = C.navy; g.fillRect(0, 0, W, H); g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    g.font = '700 40px "Bricolage Grotesque"'; g.fillStyle = C.white; g.fillText('smog', 160, 150); g.fillStyle = C.peach; g.fillText('shift', 160 + g.measureText('smog').width, 150);
+    g.font = '700 84px "Bricolage Grotesque"'; g.fillStyle = C.white; const hl = wrap(item.headline, W - 320); hl.forEach((l, k) => g.fillText(l, 160, 360 + k * 96));
+    let y = 360 + hl.length * 96 + 20; g.fillStyle = C.tangerine; g.fillRect(160, y, 64, 6); y += 90;
+    g.font = '400 44px Figtree'; g.fillStyle = C.body;
+    for (const line of String(item.points || item.subtitle || '').split('\n')) for (const l of wrap(line, W - 320)) { g.fillText(l, 160, y); y += 66; }
+    return;
+  }
   g.fillStyle = C.navy; g.fillRect(0, 0, W, H); g.textAlign = 'center'; g.textBaseline = 'alphabetic';
   g.font = '700 110px "Bricolage Grotesque"'; const a = g.measureText('smog').width, b = g.measureText('shift').width;
   g.fillStyle = C.white; g.textAlign = 'left'; g.fillText('smog', (W - a - b) / 2, H / 2 - 30); g.fillStyle = C.peach; g.fillText('shift', (W - a - b) / 2 + a, H / 2 - 30);
@@ -101,7 +111,7 @@ function draw(T) {
     const cue = item.cue || lastAt(tl.cues, t);
     panel(cue, item.cue ? 1 : Math.min(1, (t - (cue?.t ?? 0)) / 250));
   }
-  const fade = edit.fadeMs ?? 350, edge = Math.min(local, item.ms - local);
+  const fade = edit.fadeMs ?? 350, edge = Math.min(item.noFadeIn ? Infinity : local, item.noFadeOut ? Infinity : item.ms - local);
   if (edge < fade) { g.fillStyle = `rgba(0,0,0,${0.55 * (1 - edge / fade)})`; g.fillRect(0, 0, W, H); }
 }
 
