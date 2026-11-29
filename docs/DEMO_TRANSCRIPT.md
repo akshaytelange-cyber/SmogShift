@@ -1,6 +1,32 @@
 # SmogShift demo video — transcript
 
-The video has no audio. All explanatory text appears in the right-hand panel; the left side is the live deployed app (smogshift.akshaytelange.workers.dev) recorded on 29 November 2026. Duration 2:13.
+The video has a narrated voice-over (generated with Google AI Studio text-to-speech from the script below) and the same points appear as text in the right-hand panel; the left side is the live deployed app (smogshift.akshaytelange.workers.dev) recorded on 29 November 2026. Duration 2:15.
+
+## Narration
+
+**0:00** — SmogShift turns Mumbai's air-quality forecast into everyday decisions. No sign-up: pick an area once, then choose a feature.
+
+**0:10** — Outdoor planner first. Submitting without an activity is stopped in the browser, so nothing is sent. I choose walking, within five kilometres.
+
+**0:20** — Gemini gets my choices and the regional forecast. This time AI was unavailable, so the app shows clearly labelled reviewed guidance.
+
+**0:28** — The places are real OpenStreetMap locations, ranked by straight-line distance, never invented travel times. Precautions come first, and the forecast is a regional model estimate, not a station reading.
+
+**0:44** — Now I change one input: children's play. This time Gemini responds. It names a nearby children's park, notes that walking produces no vehicle exhaust without claiming lower exposure, and points to a comparatively better evening window.
+
+**1:02** — At home, I choose airing out. Gemini combines it with the regional forecast, picks only reviewed actions, and shows a comparatively lower time to air out.
+
+**1:14** — The explanation balances necessary ventilation with outdoor conditions and starts with reducing indoor sources, with no purchase needed. Indoor air is never claimed as measured. If I change an input without updating, the old result is labelled as previous choices.
+
+**1:32** — For a community issue, I report construction dust. A report over five hundred characters is refused before anything is sent. A short, factual description is enough.
+
+**1:49** — Gemini selects reviewed actions and identifies who can act: here, the contractor. Covering materials and controlled dampening can reduce dust at the source.
+
+**2:03** — It drafts a polite advisory I can edit and share myself. Nothing is sent automatically.
+
+**2:09** — Built on free plans with persistent quotas. Code owns the data; Gemini explains.
+
+## On-screen panel text
 
 **0:00** — Title card: smogshift. Air-quality decisions for Mumbai. A live walkthrough of the deployed app.
 

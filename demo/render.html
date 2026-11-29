@@ -109,17 +109,27 @@ for (const t of Object.values(takes)) for (let i = 0; i < 12; i++) want(t, i);
 const at = new URLSearchParams(location.search).get('at');
 if (at !== null) { for (const T of at.split(',').map(Number)) { draw(T); await new Promise(r => setTimeout(r, 1200)); draw(T); window.__still(canvas.toDataURL('image/jpeg', 0.85).split(',')[1]); } window.__done('stills'); throw new Error('stills only'); }
 await new Promise(r => setTimeout(r, 1500));
-const types = ['video/mp4;codecs=avc1.640028', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9'];
+// Optional narration: edit.audio = [{ file, at (ms on the output timeline) }], mixed into one AAC track.
+const audio = edit.audio?.length ? new AudioContext({ sampleRate: 48000 }) : null;
+const audioDest = audio?.createMediaStreamDestination();
+const clips = audio ? await Promise.all(edit.audio.map(async a => ({ ...a, buffer: await audio.decodeAudioData(await (await fetch(a.file)).arrayBuffer()) }))) : [];
+if (audio) { await audio.resume(); log(`audio clips ${clips.length}, state ${audio.state}, ends ${(Math.max(...clips.map(c => c.at + c.buffer.duration * 1000)) / 1000).toFixed(2)} s`); }
+const types = audio
+  ? ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/webm;codecs=vp9,opus']
+  : ['video/mp4;codecs=avc1.640028', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9'];
 const mimeType = types.find(t => MediaRecorder.isTypeSupported(t));
 log(`mime ${mimeType}`);
 // Warm up the H.264 encoder (it drops roughly the first three seconds after its first start).
 await new Promise(res => { const warm = new MediaRecorder(canvas.captureStream(FPS), { mimeType }); let n = 0; const iv = setInterval(() => { draw(n++ * 33 % 500); }, 33); warm.onstop = () => { clearInterval(iv); res(); }; warm.start(); setTimeout(() => warm.stop(), 4000); });
 log('encoder warmed');
-const rec = new MediaRecorder(canvas.captureStream(FPS), { mimeType, videoBitsPerSecond: edit.bitrate || 12_000_000 });
+const outStream = canvas.captureStream(FPS);
+if (audio) outStream.addTrack(audioDest.stream.getAudioTracks()[0]);
+const rec = new MediaRecorder(outStream, { mimeType, videoBitsPerSecond: edit.bitrate || 12_000_000, audioBitsPerSecond: 160_000 });
 rec.ondataavailable = async e => { if (e.data.size) { const b = new Uint8Array(await e.data.arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); window.__chunk(btoa(s)); } };
 rec.onstop = () => setTimeout(() => window.__done(mimeType), 500);
 draw(0); rec.start(1000);
 const t0 = performance.now();
+if (audio) { const a0 = audio.currentTime; for (const c of clips) { const src = audio.createBufferSource(); src.buffer = c.buffer; src.connect(audioDest); src.start(a0 + c.at / 1000); } }
 const tick = () => { const T = performance.now() - t0; if (T >= total) { draw(total - 1); rec.stop(); return; } draw(T); setTimeout(tick, 1000 / FPS / 2); };
 tick();
 </script></body></html>

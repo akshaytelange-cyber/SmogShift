@@ -1,0 +1,86 @@
+{
+ "footer": "Live deployed app\nsmogshift.akshaytelange.workers.dev",
+ "bitrate": 12000000,
+ "fadeMs": 350,
+ "items": [
+  {
+   "type": "title",
+   "ms": 3000,
+   "subtitle": "Air-quality decisions for Mumbai. A live walkthrough of the deployed app."
+  },
+  {
+   "type": "take",
+   "take": "take1",
+   "from": 1000
+  },
+  {
+   "type": "take",
+   "take": "take2",
+   "from": 1000,
+   "to": 63950
+  },
+  {
+   "type": "take",
+   "take": "take2",
+   "holdAt": 63950,
+   "ms": 5500,
+   "cue": {
+    "section": "Community assistant",
+    "step": "03 / Result",
+    "title": "A draft you control",
+    "body": "The AI-drafted advisory is editable before you share it through your own channel. Nothing is sent automatically."
+   }
+  },
+  {
+   "type": "title",
+   "ms": 6000,
+   "subtitle": "Gemini on Cloudflare Workers and D1, free plans, persistent quotas. Code owns the data; Gemini explains. smogshift.akshaytelange.workers.dev"
+  }
+ ],
+ "audio": [
+  {
+   "file": "audio/vo-01.wav",
+   "at": 500
+  },
+  {
+   "file": "audio/vo-02.wav",
+   "at": 10000
+  },
+  {
+   "file": "audio/vo-03.wav",
+   "at": 20000
+  },
+  {
+   "file": "audio/vo-04.wav",
+   "at": 28000
+  },
+  {
+   "file": "audio/vo-05.wav",
+   "at": 44500
+  },
+  {
+   "file": "audio/vo-06.wav",
+   "at": 62000
+  },
+  {
+   "file": "audio/vo-07.wav",
+   "at": 74000
+  },
+  {
+   "file": "audio/vo-08.wav",
+   "at": 92000
+  },
+  {
+   "file": "audio/vo-09.wav",
+   "at": 109000
+  },
+  {
+   "file": "audio/vo-10.wav",
+   "at": 123000
+  },
+  {
+   "file": "audio/vo-11.wav",
+   "at": 129500
+  }
+ ]
+}

@@ -20,4 +20,6 @@ Suggested settings: single speaker; voice **Charon** (informative) or **Kore** (
 
 Accuracy notes (keep if you edit the wording): Walking showed the labelled fallback, not AI; only Children's play produced the Outdoor AI explanation; distances are straight-line; the forecast is a regional model estimate (about 45 km), not a station, park or indoor reading; nothing is sent automatically from Community.
 
+Used on 29 November: one consolidated file split at measured pauses (`demo/vo-split.mjs`); vo-05 starts at 0:44.5 so "This time Gemini responds" meets the AI result; closing card lengthened to 6 s for vo-11. Edit: `demo/edits/final-vo.json`; sync check: `demo/verify-audio.mjs`.
+
 When the files are ready, put them in `C:\Users\ADMIN\Projects\SmogShift-Deploy\demo\audio\` (Git-ignored) and tell me. I will measure each clip, place it at its start time, adjust holds only where a clip overruns, re-render the MP4 with AAC audio, and verify sync, duration (under 4:00) and playback. The on-screen panel stays as the caption track, and the transcript will be updated to match the spoken words.

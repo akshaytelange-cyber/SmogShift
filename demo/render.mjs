@@ -9,7 +9,7 @@ const name = process.argv[2];
 if (!name) { console.error('usage: node demo/render.mjs <edit-name>'); process.exit(2); }
 const root = resolve('demo');
 const edit = JSON.parse(readFileSync(join(root, 'edits', `${name}.json`), 'utf8'));
-const types = { '.html': 'text/html', '.json': 'application/json', '.jpg': 'image/jpeg', '.mjs': 'text/javascript' };
+const types = { '.html': 'text/html', '.json': 'application/json', '.jpg': 'image/jpeg', '.mjs': 'text/javascript', '.wav': 'audio/wav' };
 
 const server = createServer((req, res) => {
   const path = normalize(join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
@@ -20,7 +20,7 @@ await new Promise(r => server.once('listening', r));
 const port = server.address().port;
 
 const chrome = await launchChrome({ profileDir: join(root, '.profiles', 'render'), width: 1000, height: 600,
-  extraArgs: ['--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows'] });
+  extraArgs: ['--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--autoplay-policy=no-user-gesture-required'] });
 const cdp = chrome.client;
 let outFile = null; const tmp = join(root, 'output', `${name}.part`); writeFileSync(tmp, '');
 const done = new Promise(resolveDone => {
