@@ -139,6 +139,7 @@ test('all feature response boundaries reject missing properties and malformed ne
         [['destinations', '0', 'name'], {}],
         [['destinations', '0', 'straightLineKm'], 'nearby'],
         [['destinations', '0', 'mapsUrl'], 'javascript:alert(1)'],
+        [['destinations', '0', 'sourceUrl'], 'not a url'],
         [['destinations', '0', 'access'], ['public']],
         [['destinations', '0', 'hours', 'status'], ['unknown']],
         [['window'], null],
