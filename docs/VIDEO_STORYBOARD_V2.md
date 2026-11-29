@@ -129,6 +129,6 @@ Accuracy adjustments to the owner's proposed wording:
 5. **The opened evidence panel** is left out on purpose: it shows an interpolated 9:30 am value (36.4 µg/m³) beside a 44–60 µg/m³ range computed from model time steps, which a viewer could read as a contradiction without explanation.
 6. **Chronology:** scenes 20 and 22 come from earlier/later moments than the scenes around them; they sit in a separate "Responsible by design" section introduced by its own card, so no sequence is implied.
 
-## Rendered (29 November, pending owner review)
+## Rendered and owner-approved (29 November)
 
 `demo/output/final-v2.mp4` (not committed): 3:21.2, 1920×1080, H.264 + AAC, 31.9 MB. Narration file split at confirmed pauses (10.7, 16.9, 28.2, 38.7, 54.6, 64.0, 80.9, 89.1, 102.7, 109.6, 118.1, 135.4, 158.0, 172.6, 181.1 s), each checked against its paragraph's sentence and comma pauses. Built by `demo/edits/build-final-v2.mjs`; the voice ran about 10% slower than planned, so designated holds grew (fallback scene +11.4 s on the genuine precautions frame; others 0.9–2.9 s). Decoded clip onsets within 0.02–0.06 s of plan. Fades only at real cuts. Transcript: [DEMO_TRANSCRIPT_V2.md](DEMO_TRANSCRIPT_V2.md). Backup: `final-vo.mp4` (v1, 2:15.2).
