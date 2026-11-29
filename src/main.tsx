@@ -270,8 +270,6 @@ function App() {
                 className="feature-card"
                 href={feature.route}
                 key={feature.route}
-                aria-labelledby={'feature-title-' + feature.route.slice(1)}
-                aria-describedby={'feature-description-' + feature.route.slice(1)}
                 onClick={(event) => navigate(event, feature.route)}
               >
                 <picture>
@@ -279,8 +277,8 @@ function App() {
                   <img src={feature.image} alt="" width="380" height="190" />
                 </picture>
                 <div className="card-body">
-                  <h2 id={'feature-title-' + feature.route.slice(1)}>{feature.title}</h2>
-                  <p id={'feature-description-' + feature.route.slice(1)}>{feature.description}</p>
+                  <h2>{feature.title}</h2>
+                  <p>{feature.description}</p>
                   <span className="card-arrow" aria-hidden="true">
                     <svg
                       viewBox="0 0 24 24"
