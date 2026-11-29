@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-11-29T07:21:00+05:30",
+  "environment": "production https://smogshift.akshaytelange.workers.dev",
+  "version": "40687fe0-1de7-4b54-9378-e0696bdfa50b",
+  "sourceCommit": "a1990ab merged tree with EXTERNAL_API_ENABLED=true",
+  "gates": {
+    "varOnly": "health externalApis=disabled (D1 switch still false)",
+    "both": "health externalApis=enabled"
+  },
+  "liveCheck": {
+    "session": "agent in-app browser; not the owner's recording session",
+    "feature": "community",
+    "scenario": "cleaning-dust",
+    "input": "Our building's corridors are dry-swept every morning and the dust drifts into flats near the stairwell.",
+    "label": "AI-generated advice",
+    "explanation": "If dry sweeping causes dust to drift into flats near the stairwell, you can ask maintenance to use controlled damp cleaning to reduce resuspension of settled dust.",
+    "selectedAction": "Ask maintenance to use controlled damp cleaning",
+    "advisory": "Hello neighbors, regarding the cleaning in our building's corridors, could maintenance please use controlled damp cleaning instead of dry sweeping to help prevent dust from drifting into the flats near the stairwell? When doing this, please use suitable existing supplies if available and ensure precautions are taken to prevent slips and keep electrical hazards dry.",
+    "reservations": { "community-count": 1, "community": 1, "geminiRequests": 2, "reservedInputTokens": 382, "reservedOutputThinkingTokens": 2048 },
+    "review": "Schema and accounting passed; advisory greets, makes one concrete reviewed request to the responsible party and includes precautions. Qualitative acceptance for Ticket 05 is the owner's or Codex's call; actual output token usage was not captured from the UI."
+  },
+  "killSwitch": {
+    "off": "D1 external_api_enabled=false -> health disabled; resubmission returned 'AI currently unavailable' guidance; reservations stayed 2",
+    "on": "D1 external_api_enabled=true -> health enabled"
+  },
+  "finalState": "both gates on; production reservations 2 (none in the recording session)"
+}
