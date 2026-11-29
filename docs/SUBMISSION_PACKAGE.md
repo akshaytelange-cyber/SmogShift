@@ -27,7 +27,7 @@ Deadline: **29 November 2026, 11:59 PM IST.** Aim to submit by 22:30 IST.
 | T + 2.5 h | Edit, captions, upload, incognito check | — |
 | Before 22:30 | Repository public, LinkedIn post, competition form | Owner approvals |
 
-Start the takes as early as the release allows; 20:30 is the last safe start, not the goal.
+Superseded: see "Owner decision, 29 November about 07:20 IST" at the end of this file (two takes, earlier today).
 
 ## 3. Quota requirement for the recording (verified against source)
 
@@ -108,3 +108,21 @@ Check before posting: every claim matches the deployed build; replace `<link>`s;
 - [ ] LinkedIn post live.
 - [ ] Competition form submitted; confirmation recorded in Ticket 14 (no secrets).
 - [ ] After the competition: consider running the kill switch (runbook step 9) to stop external calls.
+
+## Owner decision, 29 November about 07:20 IST: record earlier today (supersedes the evening schedule)
+
+Production, not the local validation ledger, supplies the recording, finishing well before Codex resumes local live validation at 19:31 IST so the two never run live AI at the same time. Content follows docs/FINAL_ACCEPTANCE_PLAN.md: **four AI results = 8 Gemini requests**, leaving one recovery pair inside the session's 10 per rolling 24 h. Times are relative to T, the first AI submission in take 1 (suggested T about 10:00 IST, after step 8 and its checks).
+
+| When | Take | AI submissions in the one recording browser session | Session requests (rolling hour / rolling day) |
+|---|---|---|---|
+| Before T | Rehearsal, dispatch off or a different browser | Layout, zoom 125%, edge cases (missing activity, 501 characters, Previous choices label). No AI in the recording session. | 0 / 0 |
+| T | Take 1: Outdoor | Bandra West, Walking, valid range, 5 km → submit. Wait over 60 s. Change to Children's play → update (V6). | 4 / 4 |
+| T + 65 min | Take 2: Home and Community | Home: Airing out → submit (show window and AI block; change an input without submitting to show Previous choices). Wait over 60 s. Community: Construction dust + short description → submit; edit and copy advisory; paste 501+ characters to show refusal. | 4 / 8 |
+| From T + 130 min, only if needed | Recovery | One replacement result for a take that failed or fell back. | ≤ 2 / 10 |
+| T + 2.5 h onward | Edit, captions, upload, incognito check | No app calls. | — |
+
+Why 65 minutes: the session allows 5 requests per rolling 60 minutes and each result costs 2, so a third pair cannot start until take 1's first requests are more than an hour old. Schedule from the actual submission time, not clock hours. Do not clear cookies or switch browsers between takes. If a result shows "Reviewed general guidance", keep it as the labelled edge case or use the recovery slot; never bypass a limit. The Home cooking comparison from the original run sheet is optional footage that does not fit with a recovery slot.
+
+Narration: use section 4 of SUBMISSION_PACKAGE.md, dropping the Home cooking update and saying the Previous choices line over the unsubmitted change.
+
+Before take 1 (owner-approved step 8 only): enable both gates; `/api/health` → `enabled`; one live check and a kill-switch rehearsal from a **different** browser (the agent's in-app browser), which spends 2 global requests and none of the recording session's allowance.
