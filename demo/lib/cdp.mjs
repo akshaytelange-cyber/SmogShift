@@ -1,7 +1,7 @@
 // Minimal Chrome DevTools Protocol client using Node's built-in WebSocket.
 // Launches the locally installed Google Chrome; no third-party packages.
 import { spawn } from 'node:child_process';
-import { existsSync, readFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 
@@ -15,12 +15,15 @@ export async function launchChrome({ profileDir, headless = true, width = 1280, 
     '--disable-extensions', '--disable-sync', '--disable-background-networking', '--metrics-recording-only',
     '--hide-scrollbars', `--window-size=${width},${height}`, ...(headless ? ['--headless=new'] : []), ...extraArgs, 'about:blank',
   ];
-  const before = existsSync(portFile) ? readFileSync(portFile, 'utf8') : '';
+  // Remove a stale port file so only this launch's file counts (a locked file is left and compared instead).
+  try { rmSync(portFile, { force: true }); } catch { /* compared below */ }
+  const before = (() => { try { return existsSync(portFile) ? readFileSync(portFile, 'utf8') : ''; } catch { return ''; } })();
   const proc = spawn(CHROME, args, { stdio: 'ignore' });
   let port;
-  for (let i = 0; i < 300 && !port; i++) {
+  for (let i = 0; i < 100 && !port; i++) {
     await sleep(100);
-    if (existsSync(portFile)) { const text = readFileSync(portFile, 'utf8'); if (text && text !== before) port = Number(text.split('\n')[0]); }
+    // Chrome may still be writing the file (EBUSY on Windows): treat any read error as "not ready yet".
+    try { if (existsSync(portFile)) { const text = readFileSync(portFile, 'utf8'); if (text && text !== before && /^\d+\n/.test(text)) port = Number(text.split('\n')[0]); } } catch { /* retry */ }
   }
   if (!port) { proc.kill(); throw new Error('Chrome did not expose a DevTools port'); }
   const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
@@ -31,6 +34,7 @@ export async function launchChrome({ profileDir, headless = true, width = 1280, 
     try { await client.send('Browser.close'); } catch { proc.kill(); }
     // Wait for Chrome to release the profile so the next run with the same profile starts cleanly.
     await Promise.race([exited, sleep(10000).then(() => proc.kill())]);
+    await sleep(3000); // helper processes release the profile shortly after the main process exits
   } };
 }
 

@@ -106,6 +106,8 @@ Check before posting: every claim matches the deployed build; replace `<link>`s;
 | Official problem alignment and API robustness | [ROBUSTNESS_ALIGNMENT_REVIEW.md](../.scratch/smogshift-mvp/ROBUSTNESS_ALIGNMENT_REVIEW.md) |
 | How AI agents built it | [AI_DEVELOPMENT_JOURNEY.md](AI_DEVELOPMENT_JOURNEY.md) |
 | Demo recording method | [demo/README.md](../demo/README.md) |
+| Demo video transcript | [DEMO_TRANSCRIPT.md](DEMO_TRANSCRIPT.md) |
+| Live recording outcomes | "Live recording record" section below |
 
 ## 8. Final pre-submit checks (status 29 November, 08:30 IST)
 
@@ -217,6 +219,10 @@ All results below were recorded by script in one browser profile (`recording`) a
 | 10:04 | 2 | Home, Airing out | **AI-generated advice** with a real lower-estimate airing window; explanation links necessary ventilation, regional context and source control | 6 |
 | 10:05 | 2 | Community, 501-character report | Refused in the browser; no request | 6 |
 | 10:05 | 2 | Community, Construction dust, short description | **AI-generated advice** with an input-specific advisory and contractor containment action | 8 |
-| ~11:05 | recovery | Outdoor, Walking, 5 km (single attempt) | _pending_ | — |
+| 11:10 | recovery | Outdoor, Walking, 5 km (single owner-approved attempt; two earlier launch failures happened before any page loaded and sent nothing) | **Labelled fallback** again: count and generation sent and charged; not used in the video | 10 (session allowance exhausted; no further attempts) |
+
+Final video: `demo/output/final.mp4` (not committed; upload copy), 2:13.7, 1920×1080 H.264, 20.6 MB, verified playable in Chrome. Sequence: title, take 1 (input check, Walking labelled fallback, Children's play AI), take 2 (Home AI, Previous choices label, 501-character refusal, Community AI), held advisory frame, closing card. Transcript of all on-screen text: [DEMO_TRANSCRIPT.md](DEMO_TRANSCRIPT.md). Within Outdoor, only Children's play produced an AI explanation; the input-dependence shown is fallback-to-AI plus the changed shortlist, and AI results that differ by feature input across Home and Community.
+
+Finding for follow-up (not changed before submission): Walking fell back twice in production (09:01, 11:10) while Children's play with the same walking mode succeeded, suggesting a systematic output-validation rejection specific to the Walking context rather than chance. Model output is not logged, so this needs a local investigation with fixtures after submission.
 
 Video edit: take 2 ends on the genuine unedited advisory frame (held 5.5 s, caption "A draft you control"). The scripted edit-and-copy step inserted the sign-off mid-text (End key moved to the end of the visual line, an agent script fault, not an app defect) and is omitted; it was not re-recorded because results are held only in browser memory and repeating it would need another AI request.
