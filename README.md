@@ -86,6 +86,7 @@ Details: [docs/QUOTA_SECURITY.md](docs/QUOTA_SECURITY.md).
 What has been checked, and how, is recorded in the repository rather than claimed here:
 
 - Automated tests (52 at the final integration, commit d8d9fb9: quota concurrency, restarts, kill switch, input, output and browser-side response validation, journeys), strict typecheck, lint and a production build guard. Run `npm test`.
+- V1.1 candidate (not yet deployed): 56 Node tests plus 8 rendered browser tests with axe-core accessibility checks, Prettier formatting and a defect fix for non-string choice values. Before/after measurements: [docs/quality/V1.1_QUALITY_REPORT.md](docs/quality/V1.1_QUALITY_REPORT.md).
 - Production: version fd8d6e90 deployed 29 November 2026 from that commit; non-live smoke of all three features passed before live AI was re-enabled ([docs/DEPLOYMENT_RUNBOOK.md](docs/DEPLOYMENT_RUNBOOK.md)).
 - Alignment with the official problem statement, requirement by requirement, including the parts only partially addressed (severe-smog classification, broader low-emission routines): [.scratch/smogshift-mvp/ROBUSTNESS_ALIGNMENT_REVIEW.md](.scratch/smogshift-mvp/ROBUSTNESS_ALIGNMENT_REVIEW.md).
 - **Not claimed:** some live acceptance scenarios remain open because the agents did not bypass quota limits (Tickets 05, 10, 11), and three accessibility verifications were deferred by the owner until after submission (Ticket 12).
@@ -111,7 +112,7 @@ npm run dev:worker               # http://localhost:8787
 
 External APIs are off by default, so a fresh checkout shows labelled reviewed guidance. To try live AI locally, add your own Gemini key to `.dev.vars` and follow [docs/QUOTA_SECURITY.md](docs/QUOTA_SECURITY.md). Never commit `.dev.vars`.
 
-Checks: `npm run typecheck`, `npm run lint`, `npm test`. For UI hot reload, also run `npm run dev`.
+Checks: `npm run format:check`, `npm run typecheck`, `npm run lint`, `npm test`, `npm run test:coverage` and `npm run test:ui` (builds, then drives local Chrome against the synthetic fixture). `npm run quality` prints the engineering measurements. For UI hot reload, also run `npm run dev`.
 
 `scripts/browser-fixture.ts` is a synthetic test server with a visible TEST FIXTURE banner. It is for regression testing only and is never deployed.
 

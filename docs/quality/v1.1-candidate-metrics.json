@@ -1,0 +1,117 @@
+{
+  "commit": "919c5da",
+  "areas": {
+    "src": {
+      "files": 25,
+      "lines": 4048,
+      "maxLength": 1222,
+      "over120": 44,
+      "over160": 19
+    },
+    "tests": {
+      "files": 18,
+      "lines": 3750,
+      "maxLength": 161,
+      "over120": 28,
+      "over160": 1
+    },
+    "scripts": {
+      "files": 11,
+      "lines": 1010,
+      "maxLength": 639,
+      "over120": 7,
+      "over160": 3
+    },
+    "demo": {
+      "files": 15,
+      "lines": 1444,
+      "maxLength": 363,
+      "over120": 62,
+      "over160": 36
+    }
+  },
+  "complexity": {
+    "src": {
+      "complexityOver10": 23,
+      "maxComplexity": 89,
+      "multiStatementLines": 0,
+      "functionsOver60Lines": 19,
+      "depthOver4": 0,
+      "errors": 0,
+      "worst": [
+        {
+          "file": "src/worker.ts",
+          "line": 37,
+          "value": 89
+        },
+        {
+          "file": "src/domain/places.ts",
+          "line": 33,
+          "value": 41
+        },
+        {
+          "file": "src/server/gateway.ts",
+          "line": 33,
+          "value": 37
+        },
+        {
+          "file": "src/server/gemini.ts",
+          "line": 153,
+          "value": 32
+        },
+        {
+          "file": "src/client/responses.ts",
+          "line": 80,
+          "value": 28
+        },
+        {
+          "file": "src/components/HomeAdvisor.tsx",
+          "line": 44,
+          "value": 27
+        },
+        {
+          "file": "src/components/AirPanel.tsx",
+          "line": 17,
+          "value": 25
+        },
+        {
+          "file": "src/server/outdoor.ts",
+          "line": 37,
+          "value": 24
+        }
+      ]
+    },
+    "tooling": {
+      "complexityOver10": 3,
+      "maxComplexity": 15,
+      "multiStatementLines": 4,
+      "functionsOver60Lines": 4,
+      "depthOver4": 1,
+      "errors": 0,
+      "worst": [
+        {
+          "file": "scripts/browser-fixture.ts",
+          "line": 46,
+          "value": 15
+        },
+        {
+          "file": "demo/lib/cdp.mjs",
+          "line": 10,
+          "value": 15
+        },
+        {
+          "file": "scripts/browser-fixture.ts",
+          "line": 163,
+          "value": 12
+        }
+      ]
+    }
+  },
+  "typescript": {
+    "baseline": 0,
+    "unusedAndReturns": 0,
+    "exactOptionalPropertyTypes": 8,
+    "noUncheckedIndexedAccess": 104,
+    "typeAssertionsInSrc": 25
+  }
+}
