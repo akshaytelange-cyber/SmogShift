@@ -70,6 +70,11 @@ test(
 
     await app.goto('/home-air');
     assertNoViolations(await app.axe(), 'home form');
+    await click('div:not([hidden]) > section form button[type=submit]');
+    await app.waitFor(
+      `${q('div:not([hidden]) > section form .request-status')}.textContent.includes('Choose a household')`,
+    );
+    assertNoViolations(await app.axe(), 'home validation');
     await choose('home-activity', 'Cooking');
     await click('div:not([hidden]) > section form button[type=submit]');
     await app.waitFor(`${q('div:not([hidden]) .journey-result')}`, 'home result');
@@ -84,6 +89,25 @@ test(
     await click('div:not([hidden]) > section form button[type=submit]');
     await app.waitFor(`${q('.advisory-editor textarea')}?.value`, 'community advisory');
     assertNoViolations(await app.axe(), 'community result');
+  },
+);
+
+test(
+  'accessibility audits run only after the choice colour transition has finished',
+  { skip: missing },
+  async () => {
+    await app.goto('/community');
+    await choose('community-scenario', 'Waste burning');
+    // Selecting a chip starts 120 ms background and colour transitions; mid-way, the interpolated
+    // colours have low contrast. Audits must measure the settled state users actually see.
+    const running = await app.runningAnimations();
+    assert.ok(
+      running.some(([property]) => property === 'background-color' || property === 'color'),
+      'a chip colour transition is running immediately after selection',
+    );
+    assert.ok((await app.settle()) > 0, 'settle waited for the running transitions');
+    assert.deepEqual(await app.runningAnimations(), []);
+    assertNoViolations(await app.axe(), 'community chip after transition');
   },
 );
 
@@ -247,7 +271,9 @@ test(
       await app.waitFor(`!${q(`${form} button[type=submit]`)}.disabled`, 'reset clears pending');
       assert.equal(await app.evaluate(`${q('input[name=home-activity]:checked')} === null`), true);
       await app.release(held);
-      await sleep(600);
+      // The stale response must actually arrive, in full and successfully, before we check it was ignored.
+      assert.deepEqual(await app.completion(held), { status: 200 });
+      await app.settle(); // lets React process the resolved request and paint
       assert.equal(await app.evaluate(`${q('div:not([hidden]) .journey-result')} === null`), true);
       assert.equal(await text(`${form} .request-status`), '');
     } finally {
