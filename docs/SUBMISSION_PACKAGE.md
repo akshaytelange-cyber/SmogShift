@@ -8,7 +8,7 @@ Deadline: **29 November 2026, 11:59 PM IST.** Aim to submit by 22:30 IST.
 
 | Item | Value | Who | Check |
 |---|---|---|---|
-| Deployed app | `https://smogshift.<subdomain>.workers.dev` | Owner deploys (runbook) | Opens in incognito on desktop and phone |
+| Deployed app | https://smogshift.akshaytelange.workers.dev (deployed 29 Nov, dispatch off) | Done; enable AI at step 8 | Opens in incognito on desktop and phone |
 | Public GitHub repository | `https://github.com/<owner>/smogshift` | Owner creates and pushes | Opens signed out; README renders; under 10 MB |
 | Demo video | unlisted YouTube or public Google Drive link | Owner uploads | Plays in incognito (V9); captions on |
 | LinkedIn post | post URL | Owner publishes | Visible signed out or to the reviewers |

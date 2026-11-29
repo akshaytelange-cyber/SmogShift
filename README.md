@@ -4,7 +4,7 @@
 
 SmogShift is a mobile-first web app for PromptWars Virtual Challenge 6. It helps people in Mumbai decide *when and where* to be active outdoors, *what to do at home* about air, and *how to ask others* to fix a local pollution source. It needs no account and no daily schedule entry: pick an area, pick what you want to do, get an answer.
 
-- **Live app:** _added after the owner-approved deployment_ (`https://smogshift.<subdomain>.workers.dev`)
+- **Live app:** https://smogshift.akshaytelange.workers.dev
 - **Demo video:** _added at submission_
 - **Status of each claim:** see [Verification status](#verification-status). Nothing below is described as working unless it has been checked.
 

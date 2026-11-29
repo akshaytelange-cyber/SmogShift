@@ -18,7 +18,7 @@
       "workers_dev": true,
       "preview_urls": false,
       "vars": { "EXTERNAL_API_ENABLED": "false", "GEMINI_MODEL": "gemini-3.5-flash-lite" },
-      "d1_databases": [{ "binding": "DB", "database_name": "smogshift-prod", "database_id": "00000000-0000-0000-0000-00000000beef", "migrations_dir": "migrations" }],
+      "d1_databases": [{ "binding": "DB", "database_name": "smogshift-prod", "database_id": "e5da8c42-abd6-44da-9a39-76038dd4f1e8", "migrations_dir": "migrations" }],
       "triggers": { "crons": ["0 * * * *"] }
     }
   }
