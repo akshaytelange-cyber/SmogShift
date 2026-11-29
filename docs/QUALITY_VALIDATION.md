@@ -1,5 +1,15 @@
 # Local quality acceptance ledger — 28 November 2026
 
+## Current release disposition — owner approval29November
+
+| Manual verification | Status | Timing |
+|---|---|---|
+| Visual reflow at200% browser zoom |DEFERRED — NOT PASSED|After competition submission|
+| Screen-reader speech |DEFERRED — NOT PASSED|After competition submission|
+| OS reduced-motion behavior |DEFERRED — NOT PASSED|After competition submission|
+
+Owner explicitly approved this timing exception. These three checks no longer block integration/submission; they remain post-submission obligations. No accessibility implementation or completed test is removed, weakened or reclassified. Earlier incomplete-check notes below are historical and superseded only as to timing/blocking status. Available non-live checks passed; this is not an exhaustive accessibility pass. Ticket12 remains partial for live A11/other outstanding acceptance. All financial/security/live-data requirements and deployment/publication boundaries remain unchanged.
+
 ## Latest scoped review — 29 November
 
 Application3fae99f unchanged. Fresh ordinary Worker/browser checks passed:skip-to-main, card Enter/route-heading focus, radio Space/Arrow/focus outline, three keyboard submissions,501-character Community invalid status/retained result, editor Tab exit, location menu Escape/focus restoration, labels,320/768px no horizontal overflow and sampled contrast4.88:1 primary CTA/9.41:1 status/8.78:1 safety. No checked console errors/warnings. Production artifact guard rechecked; existing44/44/build/typecheck/lint/security evidence remains current for unchanged source, not rerun here. No provider quota consumed.

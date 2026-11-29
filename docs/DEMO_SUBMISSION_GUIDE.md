@@ -52,6 +52,8 @@ Current application ceilings for Gemini (`src/server/gemini.ts`): per session 5 
 
 ## Pre-submission checklist
 
+Owner exception29November: visual200% browser reflow, screen-reader speech and OS reduced-motion verification are **DEFERRED until after submission, NOT PASSED**. They are not pre-submission blockers. Existing accessibility implementation/tests remain intact; this does not waive any live GenAI, video, safety or publication requirement. See FINAL_ACCEPTANCE_PLAN.md and the specification's owner-approved deferral.
+
 - [ ] Deployed app approved and reachable; AI dispatch enabled only under existing caps.
 - [ ] All three takes recorded in one session within its allowance; labels visible.
 - [ ] Video under 4:00, captions or transcript.

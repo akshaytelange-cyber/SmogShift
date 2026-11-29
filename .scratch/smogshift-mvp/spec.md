@@ -4,6 +4,10 @@ Status: ready-for-agent
 
 Target: PromptWars Virtual Challenge 6, 29 November 2026, 11:59 PM IST.
 
+## Owner-approved verification deferral — 29 November 2026
+
+The owner explicitly deferred these manual verification activities until after competition submission: visual reflow at 200% browser zoom; screen-reader speech verification; OS reduced-motion verification. Status for each: **DEFERRED — NOT PASSED**. These three checks do not block integration or competition submission under this approval; they remain post-submission verification obligations. This changes verification timing only, not accessibility requirements or implementation. Preserve existing keyboard navigation, focus, semantics, responsive/reduced-motion support and all completed tests. Prior evidence remains valid for its recorded scope; it does not pass these deferred checks. No other acceptance criterion, live validation, safety requirement or deployment/publication approval is waived. A03 is subject to this explicit timing exception.
+
 ## Problem Statement
 
 Mumbai families need to decide where and when to go outside and what to do at home when air quality changes. A pollution reading alone rarely answers those questions. Residents and society administrators also need practical, constructive ways to address local pollution sources. Sparse monitoring, incomplete place information and uncertain forecasts can make confident-looking advice misleading.

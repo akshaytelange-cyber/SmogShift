@@ -1,5 +1,11 @@
 # Implementation progress
 
+## Final integration handover — owner-approved deferrals,29November
+
+Application source remains fcd0761, accepted integration baseline3fae99f; prior handover bea74eb. Final documentation checkpoint is repository HEAD (git log -1). Owner explicitly deferred visual reflow at200% browser zoom, screen-reader speech verification and OS reduced-motion verification until AFTER competition submission. Each is DEFERRED — NOT PASSED. These three manual activities no longer block integration/submission; they remain post-submission owner/QA obligations. This supersedes earlier pre-submission accessibility-blocker wording only for these items. All accessibility implementations and completed tests are preserved; no source/test/configuration edits or new testing in this documentation-only checkpoint.
+
+Available non-live checks and prior44/44/build/typecheck/lint/security evidence remain as recorded. No exhaustive accessibility pass is claimed. Tickets05/10/11/12 remain partial for mandatory live/other outstanding acceptance; no live result is newly certified and no other gate is waived. Keep the request/token accounting and conditional recording sequence in docs/FINAL_ACCEPTANCE_PLAN.md. No external API quota, reset/cap change, deployment, branch merge or deployment-worktree modification occurred. No further optional development or visual refinements. Handover complete: Claude/owner may review/integrate under their separate authority; Codex stops after committing these records.
+
 ## Latest review — 29 November: non-live checks and acceptance capacity
 
 Accepted application3fae99f is unchanged; no feature/design development, deployment configuration edit, merge or provider inference. Read docs/FINAL_ACCEPTANCE_PLAN.md before live work: it supersedes the assumption that six separate local pairs must precede recording. Real accepted production results may serve both acceptance and video, subject to qualitative review and exact token evidence.

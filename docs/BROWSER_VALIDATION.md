@@ -1,5 +1,7 @@
 # Local browser validation — 28 November 2026
 
+Owner update29November: visual200% browser reflow, screen-reader speech and OS reduced-motion verification are explicitly **DEFERRED until after competition submission, NOT PASSED**. Their earlier pending verification records remain truthful; this approval changes timing and removes those three pre-submission blockers only. Preserve all existing accessibility behavior and completed browser/test evidence. No new browser or provider validation was run for this documentation update.
+
 ## Actual runtime and source evidence
 
 Official `workerd 2026-11-27` executes in the current Codex Windows executor. All three local D1 migrations pass. The built Companion UI was served by Wrangler on localhost; the database check showed connected with dispatch disabled. The prior Smart App Control/DNS/browser-origin blockers were not reproduced after the owner's environment changes.
