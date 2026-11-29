@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { localities } from '../domain/localities.ts';
 import type { AirEvidence } from '../server/environment.ts';
 import { regionalWindow } from '../domain/forecast.ts';
+import { readAirEvidenceResponse } from '../client/responses.ts';
 
 function time(value:string) {
   return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}).format(new Date(value))+' IST';
@@ -29,10 +30,10 @@ export function AirPanel({locality,resetVersion}:{locality:string;resetVersion:n
         headers:{'Content-Type':'application/json'},body:JSON.stringify({submissionId:crypto.randomUUID(),input:{locality:submitted}})});
       if(attempt!==sequence.current)return;
       if(!response.ok){setMessage(response.status===429?'The information limit has been reached. Your choices are kept; try again later.':'Local air information is unavailable. Your choices are kept; you can still explore every feature.');return;}
-      const body=await response.json();
+      const next=readAirEvidenceResponse(await response.json());
       if(attempt!==sequence.current)return;
-      setEvidence(body.result);setClock(Date.now());
-      setMessage(body.result.forecast.status==='stale'||Date.now()-Date.parse(body.result.forecast.retrievedAt)>3*3_600_000
+      setEvidence(next);setClock(Date.now());
+      setMessage(next.forecast.status==='stale'||Date.now()-Date.parse(next.forecast.retrievedAt)>3*3_600_000
         ?'Showing older regional evidence. Check again when fresh information is available.':'Regional forecast loaded.');
     } catch {
       if(attempt===sequence.current)setMessage('Could not load local air information. Your choices are kept.');
