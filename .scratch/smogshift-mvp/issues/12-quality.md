@@ -1,7 +1,7 @@
 # 12: Verify all journeys and perform scoped Companion refinement
 
 Status: ready-for-agent
-Implementation: non-live integration/visual checks implemented; live A11 and remaining accessibility verification gates open
+Implementation: non-live integration/visual checks implemented; live A11 open; three manual accessibility checks owner-deferred until after submission (not passed)
 Priority: P0
 Blocked by: 05, 10, 11
 Approval: owner approved backlog, dependencies and autonomous implementation on 28 November 2026
@@ -22,7 +22,7 @@ All A01–A17 as applicable before production, DESIGN and all approved journeys.
 
 - [x] Every A01–A16 criterion has pass evidence or a specific unresolved release blocker. No live AI requirement is marked passed using templates or fixtures.
 - [ ] All shared and journey-specific loading, empty, stale, missing, invalid, quota, clipboard and error states are reachable and checked.
-- [ ] 320 px, tablet, desktop, 200% text zoom, keyboard/focus, contrast and accessible announcements pass the scoped audit.
+- [ ] 320 px, tablet, desktop, 200% text zoom, keyboard/focus, contrast and accessible announcements pass the scoped audit. Owner exception29November: current visual200% reflow, screen-reader speech and OS reduced-motion verification are DEFERRED until after submission, NOT PASSED; completed evidence remains intact.
 - [x] Critique fixes preserve Companion identity and simplified navigation. No native Impeccable engine, downloads, hooks or paid generation runs.
 - [x] Concurrency/security tests remain green after fixes. Scan project assets, logs and public artifacts for secrets/personal payloads and verify size budget.
 
@@ -43,6 +43,8 @@ Owner may provide a real-device review or confirm deployment-account access. No 
 Acceptance criteria and relevant automated/manual tests have recorded outcomes. Deliver an independently verifiable slice, document any capability limitations and keep the app runnable. No credentials in source, logs or evidence. Preserve the approved Companion identity and registration-free flows. Record actual provider validations separately from fixtures. Zero expenditure, no paid fallback, and no automatic retries apply. At implementation completion update tracker status and append non-secret evidence/handoff notes under Comments. Draft publication approval alone never means implementation is complete.
 
 ## Comments
+
+Owner instruction29November explicitly defers visual reflow at200% browser zoom, screen-reader speech verification and OS reduced-motion verification until after competition submission. Each remains DEFERRED/NOT PASSED, no longer a pre-submission integration blocker. Preserve all accessibility implementations and completed tests; perform no further optional development/refinement. Ticket12 remains partial for live A11 and any other outstanding acceptance; this deferral does not certify those gates or waive real-device/GPS gaps. Post-submission owner/QA should run the three deferred manual checks on the then-current integrated build and record actual results.
 
 29November final non-live review on unchanged3fae99f:keyboard/labels/status/menu recovery,320/768px reflow and contrast samples pass in ordinary dispatch-off browser; artifact guard passed, existing44/44/build/typecheck/lint/security evidence retained without redundant rerun. Native200% setting confirmed/restored, but current visual capture mismatched; speech/reduced-motion/device checks remain unverified. All non-live accessibility gates are NOT closed; keep this ticket partial. Production/live evidence can overlap recording under unchanged caps per docs/FINAL_ACCEPTANCE_PLAN.md. No provider quotas, source changes, deployment edits or merges in this pass.
 

@@ -1,5 +1,11 @@
 # Claude Code handover
 
+## Final owner decision —29November; read first
+
+Final integration-ready documentation checkpoint:repository HEAD (git log -1); source fcd0761, accepted baseline3fae99f, prior planning checkpoint bea74eb. Owner explicitly deferred visual reflow at200% browser zoom, screen-reader speech and OS reduced-motion verification until AFTER competition submission. All three are **DEFERRED — NOT PASSED** and no longer pre-submission integration blockers. Preserve current accessibility behavior and every completed test. Post-submission owner/QA must perform those manual checks and record actual results. Earlier handover instructions to complete them before submission are superseded only for these three activities.
+
+No application development, optional refinement, new test execution, API quota consumption, quota reset/change, deployment/configuration/worktree edit or merge in this documentation-only checkpoint. Existing44/44/build/typecheck/lint/security/browser evidence remains scoped as recorded. Tickets05/10/11/12 still have mandatory live/other outstanding gates; deferral does not pass or waive those. Read docs/FINAL_ACCEPTANCE_PLAN.md for unchanged provider accounting and recording sequence. Application remains ready for integration review, not a declaration of completed live release acceptance. Codex stops after this documentation commit; no further work scheduled.
+
 ## Read first: final acceptance planning — 29 November
 
 Application3fae99f accepted for integration review and unchanged. Read docs/FINAL_ACCEPTANCE_PLAN.md for the latest scoped accessibility findings and quota arithmetic. Production acceptance can supply real live evidence and recorded runs can simultaneously satisfy video requirements; no inference was performed by Codex in this pass.

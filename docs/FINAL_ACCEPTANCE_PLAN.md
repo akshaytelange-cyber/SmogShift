@@ -2,6 +2,10 @@
 
 Accepted application:3fae99f (source fix:fcd0761). This is a recommendation for the deployment owner, not permission to deploy or enable dispatch. Codex made no production query, provider call, configuration change or merge during this pass. Deadline:today23:59IST.
 
+## Owner-approved accessibility disposition —29November
+
+Visual reflow at200% browser zoom, screen-reader speech verification and OS reduced-motion verification are **DEFERRED until after competition submission — NOT PASSED**. These three activities no longer block integration or submission, per explicit owner approval. Preserve all accessibility implementations and completed tests. No live, financial, safety or other release criterion is waived. All earlier requests below to finish these three checks before submission are superseded by this timing exception; remaining device/GPS gaps are not reclassified as passed.
+
 ## Can production testing close the live gates?
 
 Yes: reviewed responses from the integrated deployment can satisfy live acceptance and be recorded for the video simultaneously. Save revision, deliberate inputs, qualified environmental evidence, explanation/advisory, selected IDs, count/reservation/actual usage and qualitative review without keys, cookies or personal reports. Schema/accounting success alone is insufficient; fallback is not an accepted AI example.
@@ -44,7 +48,7 @@ Claude/owner must first handle integration/deployment, dispatch-off production s
 
 | Time | Environment | Work | Cumulative Gemini requests |
 |---|---|---|---:|
-|Before17:45|Production, dispatch off|Layout/keyboard/mobile/zoom/fallback/invalid-input rehearsal|0|
+|Before17:45|Production, dispatch off|Layout/keyboard/mobile/fallback/invalid-input rehearsal; three manual accessibility checks deferred|0|
 |18:00 and18:03|Same production recording session|Outdoor walking, then children's play; hold other inputs constant, use valid12-hour range|4 production|
 |19:08|Same production session|Home airing-out:real regional influence, essential ventilation preserved|6 production|
 |19:35 and19:38|Preserved local validation workflow|Waste recheck then idling, only after genuine expiry/headroom|4 local|
@@ -61,4 +65,4 @@ Local last audit:9 rolling-day requests. Preserved cookie expires19:31:49.700; f
 
 Source unchanged from3fae99f:existing44/44 tests, build/typecheck/lint and configured-secret/security/size evidence remains applicable. Artifact guard passed again. Fresh ordinary Worker browser checks passed:skip link, card Enter/heading focus, radio Space/Arrow/focus, three keyboard submissions, Community invalid501-character status and retained result, editor Tab exit, location Escape/focus restoration,320/768px reflow, contrast samples (CTA4.88:1/status9.41:1/safety8.78:1), no checked console errors. Dispatch off; no provider quota consumed.
 
-Native Chrome tree confirmed200% and valid Home content; restored100% and closed owned window. Native screenshot captured another window, so fresh visual200% reflow across all journeys is NOT certified. Earlier visual zoom evidence remains separate. Screen-reader speech, OS reduced-motion operation and physical GPS remain unverified (semantic/stylesheet checks exist). No known critical defect found. All AVAILABLE checks passed; ALL non-live accessibility release checks are NOT complete. Ticket12 remains partial. Owner/QA can finish assistive/device checks on the integrated deployment with dispatch off. No feature/design development, deployment/configuration/branch changes or live validation occurred in this pass.
+Native Chrome tree confirmed200% and valid Home content; restored100% and closed owned window. Native screenshot captured another window, so fresh visual200% reflow across all journeys is NOT certified. Earlier visual zoom evidence remains separate. Visual200% reflow, screen-reader speech and OS reduced-motion verification are now owner-approved post-submission deferrals, NOT PASSED. Physical GPS remains unverified and is outside this three-item approval. Available non-live checks passed; the deferred manual checks remain incomplete but do not block integration/submission. Ticket12 remains partial for live A11/other outstanding acceptance. Post-submission owner/QA should perform and record the deferred checks. No feature/design development, deployment/configuration/branch changes or live validation occurred in this pass.
