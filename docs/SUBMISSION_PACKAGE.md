@@ -94,7 +94,7 @@ Check before posting: every claim matches the deployed build; replace `<link>`s;
 
 | Claim | Evidence |
 |---|---|
-| Persistent quotas, kill switch, fail closed | `tests/` (44 tests), [QUOTA_SECURITY.md](QUOTA_SECURITY.md), ADR 0003 |
+| Persistent quotas, kill switch, fail closed | `tests/` (52 tests at merge d8d9fb9), [QUOTA_SECURITY.md](QUOTA_SECURITY.md), ADR 0003 |
 | Gemini token accounting and structured output | [GEMINI_VALIDATION.md](GEMINI_VALIDATION.md), `.scratch/smogshift-mvp/evidence/gemini-validation.json` |
 | Live AI results per feature | `.scratch/smogshift-mvp/evidence/home-live.json`, `community-*.json`, `outdoor-live.json` (see each file's review status) |
 | Real regional forecast | [ENVIRONMENT_VALIDATION.md](ENVIRONMENT_VALIDATION.md), `evidence/forecast-validation.json` |
@@ -103,6 +103,7 @@ Check before posting: every claim matches the deployed build; replace `<link>`s;
 | No secrets in source or history | `evidence/privacy-audit.json`, runbook preflight section |
 | Deployment and operations | [DEPLOYMENT_RUNBOOK.md](DEPLOYMENT_RUNBOOK.md) (deployment record, smoke results, kill switch, rollback) |
 | Production live AI and kill switch | `.scratch/smogshift-mvp/evidence/production-enable-check.json` |
+| Official problem alignment and API robustness | [ROBUSTNESS_ALIGNMENT_REVIEW.md](../.scratch/smogshift-mvp/ROBUSTNESS_ALIGNMENT_REVIEW.md) |
 | How AI agents built it | [AI_DEVELOPMENT_JOURNEY.md](AI_DEVELOPMENT_JOURNEY.md) |
 | Demo recording method | [demo/README.md](../demo/README.md) |
 
@@ -111,8 +112,8 @@ Check before posting: every claim matches the deployed build; replace `<link>`s;
 - [x] App deployed on Workers Free with D1 Free; `/api/health` ready; live AI enabled under existing caps; kill switch rehearsed.
 - [x] README, AI development journey, runbook, LinkedIn draft and evidence index prepared.
 - [x] Recording tooling, frozen video design and both take scripts rehearsed locally (no production requests).
-- [ ] Codex's response-validation fix and assessment complete; owner approves the final application version.
-- [ ] If the app changed: owner-approved merge and redeploy, then dispatch-off smoke and health check.
+- [x] Codex final checkpoint d4c8afb merged (d8d9fb9); 52 tests pass; deployed as fd8d6e90 with non-live smoke; live AI restored. Owner approval of this final version pending.
+- [x] Merge, redeploy, kill-switch-off smoke with both take scripts, health check.
 - [ ] Owner approves live recording; take 1, then take 2 at least 65 minutes later; render; review stills.
 - [ ] Phone check of the deployed app (incognito).
 - [ ] Video uploaded (unlisted YouTube or public Drive) with captions or transcript; plays in incognito.
@@ -156,3 +157,30 @@ node demo/render.mjs final
 ```
 
 Take 2 starts at least 65 minutes after take 1's first submission. Output: `demo/output/final.mp4` (1920×1080 H.264, expected about 2.5 minutes). Quota at preparation: production reservations are the 2 requests of the 07:21 IST live check in the agent's in-app browser session; the `recording` profile has made no request, so it has its full 5 per hour and 10 per rolling 24 hours (takes use 4 + 4, leaving one recovery pair), and the global ledger has 98 of 100 left for the UTC day.
+
+## Final recording plan and verified quotas (29 November, after merge d8d9fb9 and deploy fd8d6e90)
+
+Source: `src/server/gemini.ts` (`requestCaps`, `tokenCaps`), `src/server/gateway.ts` (windows, scopes, IP throttle), `src/server/environment.ts` (forecast budget). Counters live in production D1 and are checked atomically before each call.
+
+| Limit | Application-wide (`gemini:global`) | Per browser session (`gemini:<session>`) |
+|---|---|---|
+| Gemini requests per rolling minute | 5 | 5 |
+| Gemini requests per rolling 60 minutes | none | **5** |
+| Gemini requests per UTC day (resets 05:30 IST) | 100 | 10 |
+| Gemini requests per rolling 24 hours | 100 | **10** |
+| Gemini requests per month | 1,000 | 50 |
+| Input tokens per rolling 24 h / UTC day | 250,000 | 25,000 |
+| Output+thinking tokens reserved per rolling 24 h / UTC day | 250,000 | 25,000 (each generation reserves 2,048) |
+| Forecast (Open-Meteo) requests | 2/min, 30/day, 300/month | 2/min, 5/day, 20/month |
+| Any provider reservation per IP | 10 per minute | — |
+
+- One AI result = 2 Gemini requests: token count, then generation; each is reserved separately and stays charged if it fails.
+- The earlier "10 per rolling day" figure is the **per-session** limit; the application-wide limit is 100. Both apply at once.
+- Production ledger now: 2 requests, both from the 07:21 IST live check in the agent's in-app browser session. They count only against the global limits (98 left) and do not touch the recording session. The smoke runs used the kill switch and made no reservation.
+- Recording session (`--profile=recording`, not yet created): 10 requests per 24 h. Take 1 uses 4, take 2 uses 4, leaving **one recovery pair**. Output-token reservation: 5 × 2,048 = 10,240 of 25,000.
+- Forecast: Outdoor and Home share the Bandra West cache entry (3 h), normally 1 Open-Meteo request.
+- Upstream Gemini Free allowance (owner-verified: 15 requests/minute, 500/day per Google project; provider day resets at Pacific midnight, 13:30 IST) is shared with Codex's local validation, which uses its own local ledger. The demo needs at most 10.
+
+Earliest sequence: take 1 as soon as the owner approves. Take 2 may start once take 1's **second** AI submission is more than 60 minutes old (take 2 submits twice within about 45 seconds, and the session's rolling hour allows 5 requests). The recorder logs that time (`marks` in `demo/output/take1/timeline.json`); start take 2 at that time + 61 minutes. A recovery pair, if needed, follows the same rule after take 2's second submission. Do not create other sessions to gain allowance.
+
+Flags for the owner before publication: choose a licence; check the competition's rules on permitted AI tools and disclosure (the journey document names Codex, Claude Code and Gemini); repository publication, video upload, LinkedIn post and portal submission each need explicit approval.

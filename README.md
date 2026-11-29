@@ -26,6 +26,23 @@ SmogShift uses **Google Gemini (`gemini-3.5-flash-lite`, Free tier)** for the pa
 - **Gemini** receives those server-owned facts plus the user's choices and returns strict JSON: which of the *pre-reviewed* action IDs to show, a short explanation of why they fit, and (for Community) a draft advisory.
 - **Validation:** the response is parsed and checked locally. Unknown action IDs, numbers, medical claims, promised benefits or malformed output are rejected and the user gets labelled reviewed guidance instead. The model never invents AQI, distances, travel times or opening hours.
 - **User text is untrusted data.** It is passed as reported context, never as instructions, and is length-limited before any request.
+- **Travel impact (Outdoor).** The prompt states that walking itself produces no vehicle exhaust, that a car's power source is unknown, and that producing less pollution does not mean lower personal exposure. Straight-line proximity is never presented as route distance.
+
+### Runtime GenAI flow (one request)
+
+```
+1. Browser  ── explicit submit (signed session, same origin) ──▶ Worker
+2. Worker   validates input (activity, area, ≤500 characters)       ── invalid: 400, nothing sent
+3. Worker   gets regional forecast (D1 cache, 3 h; else Open-Meteo, quota reserved first)
+4. Worker   builds server-owned context: eligible reviewed action IDs, places (straight-line),
+            time window, forecast limits, travel impact, user choices (as untrusted data)
+5. Gateway  reserves 1 request in D1 ──▶ Gemini countTokens (full request, schema included)
+6. Gateway  reserves 1 request + counted input + 2,048 output tokens ──▶ Gemini generateContent (JSON)
+7. Worker   validates output: known action IDs only, no digits, no medical or benefit claims
+            ── any failure, kill switch, limit or error: labelled "Reviewed general guidance"
+8. Browser  validates the response shape before replacing what is on screen, then renders
+            "AI-generated advice" with the explanation as a separate, labelled block
+```
 
 ## Architecture
 
@@ -66,7 +83,10 @@ Details: [docs/QUOTA_SECURITY.md](docs/QUOTA_SECURITY.md).
 
 What has been checked, and how, is recorded in the repository rather than claimed here:
 
-- Automated tests (43 at the time of writing: quota concurrency, restarts, kill switch, input and output validation, journeys), strict typecheck, lint and a production build guard. Run `npm test`.
+- Automated tests (52 at the final integration, commit d8d9fb9: quota concurrency, restarts, kill switch, input, output and browser-side response validation, journeys), strict typecheck, lint and a production build guard. Run `npm test`.
+- Production: version fd8d6e90 deployed 29 November 2026 from that commit; non-live smoke of all three features passed before live AI was re-enabled ([docs/DEPLOYMENT_RUNBOOK.md](docs/DEPLOYMENT_RUNBOOK.md)).
+- Alignment with the official problem statement, requirement by requirement, including the parts only partially addressed (severe-smog classification, broader low-emission routines): [.scratch/smogshift-mvp/ROBUSTNESS_ALIGNMENT_REVIEW.md](.scratch/smogshift-mvp/ROBUSTNESS_ALIGNMENT_REVIEW.md).
+- **Not claimed:** some live acceptance scenarios remain open because the agents did not bypass quota limits (Tickets 05, 10, 11), and three accessibility verifications were deferred by the owner until after submission (Ticket 12).
 - Live Gemini and forecast evidence, with token accounting: [docs/GEMINI_VALIDATION.md](docs/GEMINI_VALIDATION.md), [docs/FUNCTIONAL_AI_VALIDATION.md](docs/FUNCTIONAL_AI_VALIDATION.md), [docs/ENVIRONMENT_VALIDATION.md](docs/ENVIRONMENT_VALIDATION.md) and `.scratch/smogshift-mvp/evidence/`.
 - Browser and accessibility checks: [docs/BROWSER_VALIDATION.md](docs/BROWSER_VALIDATION.md), [docs/QUALITY_VALIDATION.md](docs/QUALITY_VALIDATION.md).
 - Current ticket state and open items: [.scratch/smogshift-mvp/IMPLEMENTATION_PROGRESS.md](.scratch/smogshift-mvp/IMPLEMENTATION_PROGRESS.md).

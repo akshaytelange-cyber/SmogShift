@@ -18,7 +18,7 @@ The agents worked in separate Git worktrees (`master` for Codex, `claude-deploym
 1. **Interview before code.** A structured "grill" interview produced 18 recommendations; the owner accepted all of them and chose Mumbai as the launch city ([MVP_DECISIONS.md](MVP_DECISIONS.md)).
 2. **Specification and vertical-slice tickets.** One specification and 14 tickets, each a thin end-to-end slice with acceptance criteria ([.scratch/smogshift-mvp](../.scratch/smogshift-mvp)).
 3. **Decisions recorded as ADRs.** Free platform; evidence limits for outdoor recommendations; reserve quota before every external call ([adr](adr)).
-4. **Tests first where practical.** 44 automated tests, including concurrency, restarts and kill-switch timing against a real local D1 database. Regressions were written to fail before each fix.
+4. **Tests first where practical.** 52 automated tests at the final integration, including concurrency, restarts and kill-switch timing against a real local D1 database. Regressions were written to fail before each fix.
 5. **Handover documents.** A progress log and handover note let either agent resume after the other stopped ([IMPLEMENTATION_PROGRESS.md](../.scratch/smogshift-mvp/IMPLEMENTATION_PROGRESS.md)).
 
 ## Guardrails the agents worked under
@@ -42,11 +42,14 @@ Deterministic code owns every fact: forecast retrieval and freshness, place rank
 - **Clock bugs:** time windows were evaluated with a clock read after the forecast fetch, making "start now" look past; and an accepted start time could expire during the forecast lookup. Both fixed with failing regressions first (commits d758e75, fcd0761).
 - **Model context vs validator conflict:** the Outdoor context contained digits that the output validator forbids, a plausible cause of an early unavailable result; the context was made digit-free.
 - **Quality, not just schema:** a live waste-burning advisory passed schema checks but was only a warning, so it was marked failed and the prompt was tightened to require a polite, concrete request.
+- **Malformed successful responses:** the browser accepted any JSON with a `generation` field, so a broken success could replace a good result. A shared response validator now checks every field the screen uses before replacing anything (commit 3fc4894).
+- **Travel impact without overclaiming:** after an alignment review against the official problem statement, Outdoor context gained qualitative travel-impact facts (walking produces no vehicle exhaust; a car's power source is unknown; less pollution generated is not lower exposure), tested to reach the counted prompt unchanged (commit cdff9ad). Review: [ROBUSTNESS_ALIGNMENT_REVIEW.md](../.scratch/smogshift-mvp/ROBUSTNESS_ALIGNMENT_REVIEW.md).
 - **Deployment checks:** Wrangler's default sign-in requests broad scopes, recorded with a recommendation to sign out after deployment; database creation was done without Wrangler's automatic config edit, which would have written to the local section.
 
 ## Honest status at submission
 
-- Working in production: all three features, persistent quotas, two-gate kill switch, labelled fallbacks, live Gemini results.
+- Working in production (version fd8d6e90, from merge d8d9fb9): all three features, persistent quotas, two-gate kill switch, labelled fallbacks, live Gemini results. Each release was deployed with the kill switch off, smoke-tested with the real demo scripts, then re-enabled.
+- The alignment review rates two official requirements as only partially addressed: severe-smog classification and broader low-emission daily routines.
 - Live acceptance is partial for some scenarios because the agents would not bypass their own quota limits to finish sooner (see tickets 05, 10, 11).
 - Three accessibility verifications were deferred by the owner until after submission and are not claimed as passed (Ticket 12).
 - Station observations and in-app routing are disabled until their terms and accuracy are verified.
