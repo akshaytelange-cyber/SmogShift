@@ -33,7 +33,8 @@ SmogShift uses **Google Gemini (`gemini-3.5-flash-lite`, Free tier)** for the pa
 ```
 1. Browser  ── explicit submit (signed session, same origin) ──▶ Worker
 2. Worker   validates input (activity, area, ≤500 characters)       ── invalid: 400, nothing sent
-3. Worker   gets regional forecast (D1 cache, 3 h; else Open-Meteo, quota reserved first)
+3. Worker   Outdoor/Home: gets regional forecast (D1 cache, 3 h; else Open-Meteo, quota reserved first)
+            Community: skips forecast retrieval and environmental provider calls
 4. Worker   builds server-owned context: eligible reviewed action IDs, places (straight-line),
             time window, forecast limits, travel impact, user choices (as untrusted data)
 5. Gateway  reserves 1 request in D1 ──▶ Gemini countTokens (full request, schema included)
@@ -121,6 +122,10 @@ Production runs on Cloudflare Workers Free with D1 Free. Owner steps, kill switc
 
 Specification-driven, vertical-slice development with test-driven checks, by the project owner working with AI coding agents (OpenAI Codex as primary, Claude Code for review, deployment and documentation). Product brief, specification, tickets and decisions are in [docs](docs) and [.scratch/smogshift-mvp](.scratch/smogshift-mvp).
 
+See the [AI development journey](docs/AI_DEVELOPMENT_JOURNEY.md) for human and AI responsibilities, prompt evolution and verified limitations.
+
 ## Licence
 
-_Licence to be chosen by the owner before publication._ Destination data is ODbL (see above); forecast data is CC BY 4.0 via Open-Meteo and Copernicus.
+Original SmogShift project code is licensed under the [MIT License](LICENSE), copyright 2026 Akshay Telange.
+
+Third-party materials retain their own licences: destination data is ODbL 1.0 ([data notice](public/data/NOTICE.md)); forecast data is CC BY 4.0 via Open-Meteo and Copernicus; Bricolage Grotesque and Figtree fonts retain their SIL Open Font License notices ([font licences](docs/design/FONT-LICENSES.txt)). The MIT licence does not relicense these materials.

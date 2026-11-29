@@ -56,4 +56,6 @@ Deterministic code owns every fact: forecast retrieval and freshness, place rank
 
 ## Demo video
 
-The video was recorded by script against the deployed app using local Chrome only ([demo/README.md](../demo/README.md)): real mouse and keyboard input, real responses, no edited results. Captions in the side panel are chosen from what each result actually shows, so a fallback is never described as AI.
+The video workflow records the deployed app using local Chrome only ([demo/README.md](../demo/README.md)): real mouse and keyboard input, real responses, no edited results. Captions in the side panel are chosen from what each result actually shows, so a fallback is never described as AI.
+
+Recording completion, final playback review, upload and public access must be confirmed in [SUBMISSION_PACKAGE.md](SUBMISSION_PACKAGE.md) before submission. This workflow description does not certify that those steps are complete.

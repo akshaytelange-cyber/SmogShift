@@ -83,12 +83,12 @@ Check before posting: every claim matches the deployed build; replace `<link>`s;
 
 ## 6. Repository publication checklist (owner approval required)
 
-- [ ] Choose a licence (for example MIT for the code). Data notices for ODbL and CC BY 4.0 stay as they are. The agent will add the `LICENSE` file once the owner names one.
-- [ ] Decide which branch becomes `main` on GitHub (Codex's `master` plus this branch's deployment and documentation commits). Merging is the owner's step.
+- [ ] Verify the owner-approved MIT `LICENSE` for original code (copyright 2026 Akshay Telange) is included in the publication commit. Preserve third-party data attribution and font notices.
+- [ ] Publish only the final integrated local `claude-deployment` tip as remote `main`. Preserve both local branches and their history. Do not publish local `master`, other branches, tags or internal Codex refs.
 - [ ] Re-run the secret scan on the exact commit to be pushed (runbook "Preflight" section lists the patterns), and Codex's exact-match audit against the real `.dev.vars` if any secret was rotated.
-- [ ] Size: tracked files about 0.84 MB; reachable Git objects about 2.1 MB loose (under 10 MB).
-- [ ] Create the repository and push (for example `gh repo create smogshift --public --source . --push`, from the release branch). This publishes; it needs explicit approval.
-- [ ] Open the repository signed out: README renders, links work, no `.dev.vars` or `.wrangler`.
+- [ ] Verify the exact final publication is strictly below 10,000,000 bytes, including relevant Git history; remeasure after final documentation changes. See the publication handoff for the prior snapshot audit and final checks.
+- [ ] Only after separate publication approval, create an empty public repository and push the explicit refspec `refs/heads/claude-deployment:refs/heads/main`; set GitHub default branch to `main`. Never use `--all`, `--mirror`, `--tags`, automatic source pushes or force pushes.
+- [ ] Verify repository visibility is PUBLIC and the default branch is `main`; `git ls-remote --heads <publication-remote>` must return exactly one branch, `refs/heads/main`, at the approved commit. Open signed out: README renders, links work, no `.dev.vars` or `.wrangler`.
 
 ## 7. Evidence index (for reviewers and the hand-off)
 
@@ -117,7 +117,7 @@ Check before posting: every claim matches the deployed build; replace `<link>`s;
 - [ ] Owner approves live recording; take 1, then take 2 at least 65 minutes later; render; review stills.
 - [ ] Phone check of the deployed app (incognito).
 - [ ] Video uploaded (unlisted YouTube or public Drive) with captions or transcript; plays in incognito.
-- [ ] Licence chosen; repository published (owner approval); under 10 MB; README links filled in.
+- [ ] Owner-approved MIT licence included; repository PUBLIC (owner approval), strictly below 10 MB, exactly one remote branch (`main`); README links filled in.
 - [ ] LinkedIn post published by the owner.
 - [ ] Competition form submitted before 23:59 IST; confirmation recorded in Ticket 14 (no secrets).
 - [ ] Afterwards: `npx wrangler logout`; decide whether to keep live AI on or use the kill switch.
@@ -199,4 +199,24 @@ Source: `src/server/gemini.ts` (`requestCaps`, `tokenCaps`), `src/server/gateway
 
 Earliest sequence: take 1 as soon as the owner approves. Take 2 may start once take 1's **second** AI submission is more than 60 minutes old (take 2 submits twice within about 45 seconds, and the session's rolling hour allows 5 requests). The recorder logs that time (`marks` in `demo/output/take1/timeline.json`); start take 2 at that time + 61 minutes. A recovery pair, if needed, follows the same rule after take 2's second submission. Do not create other sessions to gain allowance.
 
-Flags for the owner before publication: choose a licence; check the competition's rules on permitted AI tools and disclosure (the journey document names Codex, Claude Code and Gemini); repository publication, video upload, LinkedIn post and portal submission each need explicit approval.
+Flags for the owner before publication: verify the approved MIT licence and preserved third-party notices; check the competition's rules on permitted AI tools and disclosure (the journey document names Codex, Claude Code and Gemini); repository publication, video upload, LinkedIn post and portal submission each need explicit approval.
+
+## Submission attempt control (owner-confirmed official rules)
+
+Maximum three submission attempts. Only the final submission score counts, not the best attempt. Record the number already used before submitting; do not use a submission as a rehearsal. Before each approved attempt, verify the public repository is strictly below 10 MB, has exactly one branch (`main`) at the approved integrated commit, and all final links work signed out. No publication or submission is authorised by this checklist.
+
+## Live recording record (production version fd8d6e90, one recording session)
+
+All results below were recorded by script in one browser profile (`recording`) against the deployed app; no response was edited. Gemini requests are counted in production D1.
+
+| Time (IST) | Take | Input | Result | Session requests after |
+|---|---|---|---|---|
+| 09:01 | 1 | Outdoor, no activity, submit | Refused in the browser; no request | 0 |
+| 09:01 | 1 | Outdoor, Bandra West, Walking, 5 km | **Labelled fallback** ("Reviewed general guidance"): Gemini count and generation were sent and charged, but no AI result was shown (output rejected by validation or a provider error; model output is not logged, so the cause is not inferred) | 2 |
+| 09:01 | 1 | Same, activity changed to Children's play | **AI-generated advice**: names Rajwanti Modi Children's Park, states walking produces no vehicle exhaust without implying lower exposure, notes a comparatively better regional evening window | 4 |
+| 10:04 | 2 | Home, Airing out | **AI-generated advice** with a real lower-estimate airing window; explanation links necessary ventilation, regional context and source control | 6 |
+| 10:05 | 2 | Community, 501-character report | Refused in the browser; no request | 6 |
+| 10:05 | 2 | Community, Construction dust, short description | **AI-generated advice** with an input-specific advisory and contractor containment action | 8 |
+| ~11:05 | recovery | Outdoor, Walking, 5 km (single attempt) | _pending_ | — |
+
+Video edit: take 2 ends on the genuine unedited advisory frame (held 5.5 s, caption "A draft you control"). The scripted edit-and-copy step inserted the sign-off mid-text (End key moved to the end of the visual line, an agent script fault, not an app defect) and is omitted; it was not re-recorded because results are held only in browser memory and repeating it would need another AI request.

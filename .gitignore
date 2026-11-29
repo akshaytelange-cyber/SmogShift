@@ -17,3 +17,7 @@ playwright-report/
 # Demo recording outputs and browser profiles (large, contain session cookies)
 demo/output/
 demo/.profiles/
+
+# Local agent configuration and installed skills
+/.agents/
+/.claude/
