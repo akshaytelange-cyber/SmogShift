@@ -1,9 +1,9 @@
 {
-  "commit": "919c5da",
+  "commit": "3d66b2b",
   "areas": {
     "src": {
       "files": 25,
-      "lines": 4048,
+      "lines": 4054,
       "maxLength": 1222,
       "over120": 44,
       "over160": 19
@@ -16,11 +16,11 @@
       "over160": 1
     },
     "scripts": {
-      "files": 11,
-      "lines": 1010,
+      "files": 12,
+      "lines": 1195,
       "maxLength": 639,
-      "over120": 7,
-      "over160": 3
+      "over120": 15,
+      "over160": 5
     },
     "demo": {
       "files": 15,
@@ -82,10 +82,10 @@
       ]
     },
     "tooling": {
-      "complexityOver10": 3,
+      "complexityOver10": 4,
       "maxComplexity": 15,
       "multiStatementLines": 4,
-      "functionsOver60Lines": 4,
+      "functionsOver60Lines": 5,
       "depthOver4": 1,
       "errors": 0,
       "worst": [
@@ -98,6 +98,11 @@
           "file": "demo/lib/cdp.mjs",
           "line": 10,
           "value": 15
+        },
+        {
+          "file": "scripts/compare-rendering.mjs",
+          "line": 45,
+          "value": 14
         },
         {
           "file": "scripts/browser-fixture.ts",
