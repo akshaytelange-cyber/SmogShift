@@ -94,7 +94,8 @@ export function connect(url) {
       if (msg.id && pending.has(msg.id)) {
         const { res, rej } = pending.get(msg.id);
         pending.delete(msg.id);
-        msg.error ? rej(new Error(`${msg.error.message}`)) : res(msg.result);
+        if (msg.error) rej(new Error(`${msg.error.message}`));
+        else res(msg.result);
       } else if (msg.method) (listeners.get(msg.method) || []).forEach((fn) => fn(msg.params));
     };
     ws.onerror = reject;

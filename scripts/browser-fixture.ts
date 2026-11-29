@@ -169,7 +169,7 @@ const server = createServer(async (request, response) => {
               return new Response('not found', { status: 404 });
             const target = existsSync(path) && path !== root ? path : resolve(root, 'index.html');
             const type = extname(target);
-            let bytes: Uint8Array | string = readFileSync(target);
+            let bytes: Uint8Array<ArrayBuffer> | string = new Uint8Array(readFileSync(target));
             if (type === '.html')
               bytes = Buffer.from(bytes)
                 .toString('utf8')

@@ -8,12 +8,14 @@
     "dev:worker": "wrangler dev --local",
     "build": "tsc --noEmit && vite build && node scripts/verify-ui-build.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src tests",
+    "lint": "eslint src tests scripts demo vite.config.ts eslint.config.js",
     "test": "node --test tests/*.test.ts",
     "db:migrate": "wrangler d1 migrations apply smogshift-local --local",
     "preview": "wrangler dev --local",
     "format": "prettier --write src tests scripts demo vite.config.ts eslint.config.js",
-    "format:check": "prettier --check src tests scripts demo vite.config.ts eslint.config.js"
+    "format:check": "prettier --check src tests scripts demo vite.config.ts eslint.config.js",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-exclude=tests/** --test-coverage-exclude=scripts/** tests/*.test.ts",
+    "quality": "node scripts/quality-metrics.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

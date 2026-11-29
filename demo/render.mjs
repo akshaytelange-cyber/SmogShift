@@ -11,7 +11,8 @@ if (!name) {
   process.exit(2);
 }
 const root = resolve('demo');
-const edit = JSON.parse(readFileSync(join(root, 'edits', `${name}.json`), 'utf8'));
+// Fail early if the edit list is missing or malformed; the page loads it itself.
+JSON.parse(readFileSync(join(root, 'edits', `${name}.json`), 'utf8'));
 const types = {
   '.html': 'text/html',
   '.json': 'application/json',
