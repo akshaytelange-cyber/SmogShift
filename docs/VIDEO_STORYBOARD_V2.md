@@ -2,7 +2,7 @@
 
 Goal: a product story for a first-time viewer, built only from the genuine production recordings of 29 November (takes 1, 2 and 1b, version fd8d6e90). No new Gemini requests, no app change. `demo/output/final-vo.mp4` stays as the backup. Layout, panel design and fonts unchanged (80:20). "Riya" is an illustrative resident; every input and result shown is the real recording.
 
-Total ≈ **3:03** (under 4:00). Holds are genuine frames held still so results can be read; nothing on screen is edited.
+Total ≈ **3:09.3** (under 4:00). Holds are genuine frames held still so results can be read; nothing on screen is edited.
 
 ## 1. Scene-by-scene timeline and 4. footage mapping
 
@@ -10,60 +10,66 @@ Take times are seconds within the original recording (`demo/output/<take>/timeli
 
 | # | Out time | Dur | Footage | What the viewer sees |
 |---|---|---|---|---|
-| 1 | 0:00 | 9.0 | Card (new headline card) | The problem: three everyday decisions |
+| 1 | 0:00.0 | 9.0 | Card (new headline card) | The problem: three everyday decisions |
 | 2 | 0:09.0 | 7.6 | take1 1.0–8.6 | Home screen; Bandra West chosen |
-| 3 | 0:16.6 | 6.5 | take1 12.1–18.6 | Outdoor: Walking, Time and travel (rest of today), 5 km |
+| 3 | 0:16.6 | 6.5 | take1 12.1–18.6 | Outdoor: Walking, Time and travel (default rest of today, walking), 5 km |
 | 4 | 0:23.1 | 3.4 | take1 18.6–22.0 | "Preparing your plan…" |
 | 5a | 0:26.5 | 5.0 | take1 22.0–27.0 | Activity window: around 29 Nov, 8:30 pm IST (model time step) |
-| 5b | 0:31.5 | 5.0 | take1 27.0–32.0 | Places: Joggers' Park, under 0.1 km straight-line, hours/access unknown, Google Maps |
-| 6 | 0:36.5 | 9.0 | take1 32.0–37.0 + hold 36.5 for 4.0 | Precautions; "Regional forecast included — modeled, not a station or indoor measurement" (stops before the evidence panel opens) |
-| 7 | 0:45.5 | 4.7 | take1 42.2–46.9 | Activity changed to Children's play; Update plan |
-| 8a | 0:50.2 | 6.0 | take1 46.9–52.9 | **AI-generated advice**: AI explanation block |
-| 8b | 0:56.2 | 5.9 | take1 52.9–58.8 | Same frame (static): travel impact sentence readable |
-| 8c | 1:02.1 | 9.0 | hold take1 58.0 | Same frame: evening window and options |
-| 9 | 1:11.1 | 5.6 | take2 1.0–6.6 | Home → Breathe easier at home → Airing out → submit |
-| 10 | 1:16.7 | 2.5 | take2 6.6–9.1 | **AI-generated advice** appears |
-| 11 | 1:19.2 | 10.4 | take2 9.1–14.5 + hold 13.5 for 5.0 | "If you can choose when to air out: around 29 Nov, 8:30 pm IST" |
-| 12 | 1:29.6 | 6.8 | take2 14.5–21.3 | AI explanation (ventilation, coarse context, lower period, source control) |
-| 13 | 1:36.4 | 6.8 | take2 21.3–25.6 + hold 25.0 for 2.5 | "Reduce avoidable indoor pollution sources first · No purchase needed" |
-| 14 | 1:43.2 | 3.0 | take2 31.0–34.0 | Clean up your street → Construction dust |
-| 15 | 1:46.2 | 6.7 | take2 43.2–49.9 | Description typed: "An uncovered sand pile at the corner site blows dust across the lane every afternoon." |
-| 16 | 1:52.9 | 3.0 | take2 49.9–52.9 | Submit → **AI-generated advice** |
-| 17 | 1:55.9 | 6.0 | take2 52.9–58.9 | AI explanation; "Ask the contractor to contain dusty materials · Who can act: contractor" |
-| 18a | 2:01.9 | 3.9 | take2 58.9–62.8 | Mechanism: covering and controlled dampening |
-| 18b | 2:05.8 | 10.0 | hold take2 63.95 | The AI advisory, unedited, in the editor |
-| 19 | 2:15.8 | 4.0 | Card (headline) | "Responsible by design" |
-| 20 | 2:19.8 | 4.0 | take1 8.1–12.1 | Submit with no activity → "Choose a Mumbai area above and an activity first." |
-| 21 | 2:23.8 | 5.8 | take2 34.2–40.0 | 501-character report → refused, counter over limit |
-| 22 | 2:29.6 | 5.8 | take1b 13.0–18.8 | Walking request (recovery take) → places and window shown; status "mapped places and reviewed guidance are ready"; no AI block |
-| 23 | 2:35.4 | 5.4 | take2 25.6–31.0 | Cooking selected without updating → "Previous choices: update advice to use your changes." |
-| 24 | 2:40.8 | 14.0 | Card (headline) | How it works |
-| 25 | 2:54.8 | 7.0 | Card (closing) | smogshift · URL |
-| end | 3:01.8 | | | |
+| 5b | 0:31.5 | 7.0 | take1 27.0–32.0 + hold 31.9 for 2.0 | Places: Joggers' Park, under 0.1 km straight-line, hours/access unknown, Google Maps |
+| 6 | 0:38.5 | 11.5 | take1 32.0–37.0 + hold 36.5 for 6.5 | Precautions; "Regional forecast included — modeled, not a station or indoor measurement"; status "mapped places and reviewed guidance are ready" |
+| 7 | 0:50.0 | 4.7 | take1 42.2–46.9 | Activity changed to Children's play; Update plan |
+| 8a | 0:54.7 | 6.0 | take1 46.9–52.9 | **AI-generated advice**: AI explanation block |
+| 8b | 1:00.7 | 5.9 | take1 52.9–58.8 | Same frame (static): travel impact sentence readable |
+| 8c | 1:06.6 | 9.0 | hold take1 58.0 | Same frame: precautions in the explanation |
+| 9 | 1:15.6 | 5.6 | take2 1.0–6.6 | Home → Breathe easier at home → Airing out → submit |
+| 10 | 1:21.2 | 2.5 | take2 6.6–9.1 | **AI-generated advice** appears |
+| 11 | 1:23.7 | 10.4 | take2 9.1–14.5 + hold 13.5 for 5.0 | "If you can choose when to air out: around 29 Nov, 8:30 pm IST" |
+| 12 | 1:34.1 | 6.8 | take2 14.5–21.3 | AI explanation (ventilation, coarse context, lower period, source control) |
+| 13 | 1:40.9 | 6.8 | take2 21.3–25.6 + hold 25.0 for 2.5 | "Reduce avoidable indoor pollution sources first · No purchase needed" |
+| 14 | 1:47.7 | 3.0 | take2 31.0–34.0 | Clean up your street → Construction dust |
+| 15 | 1:50.7 | 6.7 | take2 43.2–49.9 | Description typed: "An uncovered sand pile at the corner site blows dust across the lane every afternoon." |
+| 16 | 1:57.4 | 3.0 | take2 49.9–52.9 | Submit → **AI-generated advice** |
+| 17 | 2:00.4 | 6.0 | take2 52.9–58.9 | AI explanation; "Ask the contractor to contain dusty materials · Who can act: contractor" |
+| 18a | 2:06.4 | 3.9 | take2 58.9–62.8 | Mechanism: covering and controlled dampening |
+| 18b | 2:10.3 | 10.0 | hold take2 63.95 | The AI advisory, unedited, in the editor |
+| 19 | 2:20.3 | 4.0 | Card (headline) | "Responsible by design" |
+| 20 | 2:24.3 | 4.0 | take1 8.1–12.1 | Submit with no activity → "Choose a Mumbai area above and an activity first." |
+| 21 | 2:28.3 | 5.8 | take2 34.2–40.0 | 501-character report → refused, counter over limit |
+| 22 | 2:34.1 | 5.8 | take1b 13.0–18.8 | Walking request (recovery take) → places and window; status "mapped places and reviewed guidance are ready"; no AI block |
+| 23 | 2:39.9 | 5.4 | take2 25.6–31.0 | Cooking selected without updating → "Previous choices: update advice to use your changes." |
+| 24 | 2:45.3 | 14.0 | Card (headline) | How it works |
+| 25 | 2:59.3 | 10.0 | Card (closing) | smogshift · URL |
+| end | 3:09.3 | | | |
 
 Renderer work needed (presentation only): a card variant with a headline instead of the wordmark; per-scene panel captions via the existing `cue` override; holds via the existing `holdAt`.
 
-## 2. Voice-over script (15 paragraphs, Speaker Ludo, same style as before)
+## 2. Voice-over script (16 paragraphs, Speaker Ludo, same style as before)
 
-Revised 29 November after owner review: Outdoor narration separates data and code (window, places, distances) from Gemini (explanation, choice among listed options and reviewed actions), acknowledges the Walking fallback when it appears, explains what changed when switching to Children's play, and keeps regional estimates distinct from personal exposure. Durations assume about 2.5 words per second; no paragraph overlaps the next at that pace.
+Final owner revision, 29 November: Outdoor narration leads with the user benefit (paragraphs 3–7, owner wording with the accuracy adjustments below); the code-versus-Gemini distinction stays in the panel captions (scenes 4–8), paragraph 14 and the How it works card; a summary line is added before the tagline. Durations assume about 2.5 words per second; no paragraph overlaps the next. Outdoor holds lengthened (5b +2.0 s, 6 +2.5 s) and the closing card to 10 s.
+
+Accuracy adjustments to the owner's proposed wording:
+- Paragraph 3: "selects her activity, preferred time, travel mode and distance" became "selects walking, keeps today's default time and sets a five-kilometre distance": in the footage only the activity and radius are changed; time and travel mode stay at their defaults.
+- Paragraph 5: "Even when Gemini is unavailable, SmogShift provides useful forecast-based recommendations" became "Here, Gemini's explanation was unavailable, yet SmogShift still provides a forecast-based time window, nearby places and reviewed precautions, clearly labelled": it states that this request had no AI explanation (as required), and place ranking uses activity fit and proximity, not the forecast.
+- Summary line: "to cleaner homes" became "to home air": the app gives advice and does not show that homes became cleaner.
 
 | VO | Start–end | Length | Scenes | Narration |
 |---|---|---|---|---|
 | 1 | 0:00.5–0:12.1 | 29 words, ~11.6 s | 1–2 | In Mumbai's winter smog, families decide every day when and where to go outside, how to keep the air cleaner at home, and what to do about pollution nearby. |
 | 2 | 0:12.4–0:18.0 | 14 words, ~5.6 s | 2 | SmogShift is a GenAI assistant for all three. Choose your area once; no sign-up. |
-| 3 | 0:18.2–0:28.6 | 26 words, ~10.4 s | 3–4 | Riya in Bandra West wants a walk later today, on foot, within five kilometres. The app's own code checks the regional air forecast and mapped places. |
-| 4 | 0:28.8–0:38.0 | 23 words, ~9.2 s | 5a–5b | From that data, code finds a comparatively lower regional window around eight thirty tonight, and nearby places like Joggers' Park, by straight-line distance. |
-| 5 | 0:38.3–0:47.1 | 22 words, ~8.8 s | 6 | For this walk request, Gemini's explanation was unavailable, so it's labelled reviewed guidance. And the forecast is regional, not her exact exposure. |
-| 6 | 0:47.4–0:54.6 | 18 words, ~7.2 s | 7–8a | Riya switches the activity to children's play. The code's shortlist changes, and this time Gemini adds its explanation. |
-| 7 | 0:54.8–1:10.8 | 40 words, ~16.0 s | 8a–8c | Gemini names a place from that shortlist, Rajwanti Modi Children's Park, and says hours and access need checking. It notes that walking itself produces no vehicle exhaust, without claiming lower exposure, and that evening is comparatively better across the region. |
-| 8 | 1:12.4–1:20.8 | 21 words, ~8.4 s | 9–11 | At home, the question is when to open the windows. Riya chooses airing out, and her area's forecast is added automatically. |
-| 9 | 1:21.0–1:32.2 | 28 words, ~11.2 s | 11–12 | Gemini picks from reviewed actions. Regional estimates are comparatively lower around eight thirty tonight, but essential ventilation should continue whenever needed. The forecast is context, not a command. |
-| 10 | 1:33.2–1:39.6 | 16 words, ~6.4 s | 13 | And it starts with the source: cut avoidable indoor smoke and emitting products. No purchase needed. |
-| 11 | 1:43.6–1:52.8 | 23 words, ~9.2 s | 14–16 | Near her building, an uncovered sand pile at a construction site blows dust across the lane. Riya describes it in her own words. |
-| 12 | 1:53.6–2:10.0 | 41 words, ~16.4 s | 16–18b | Gemini identifies who can act, the contractor, and the practical fix: covering materials and controlled dampening can reduce dust becoming airborne. It drafts a polite advisory based on her report, which she can edit and share herself. Nothing is sent automatically. |
-| 13 | 2:16.2–2:38.6 | 56 words, ~22.4 s | 19–23 | SmogShift is built to be trusted. Requests without an activity, or reports over five hundred characters, are stopped before anything is sent. When a Gemini answer isn't available, as in the earlier walking request, you still get the places and the time window, clearly marked as reviewed guidance. And changed inputs are flagged until you update. |
-| 14 | 2:41.4–2:53.0 | 29 words, ~11.6 s | 24 | Under the hood: a Cloudflare Worker and D1 on free plans. Every Gemini call is reserved against persistent quotas first. Code owns the forecast, places and distances; Gemini explains. |
-| 15 | 2:55.6–2:57.6 | 5 words, ~2.0 s | 25 | SmogShift. Better decisions, cleaner surroundings. |
+| 3 | 0:17.0–0:28.2 | 28 words, ~11.2 s | 3–4 | Riya in Bandra West wants to go for a walk. She selects walking, keeps today's default time and sets a five-kilometre distance. SmogShift combines these with environmental data. |
+| 4 | 0:28.4–0:38.4 | 25 words, ~10.0 s | 5a–5b | SmogShift helps her decide when and where to go. It identifies a comparatively lower-pollution window around eight thirty tonight and nearby places like Joggers' Park. |
+| 5 | 0:38.6–0:49.8 | 28 words, ~11.2 s | 6 | Here, Gemini's explanation was unavailable, yet SmogShift still provides a forecast-based time window, nearby places and reviewed precautions, clearly labelled. Remember, regional forecasts cannot determine her exact exposure. |
+| 6 | 0:50.0–0:58.0 | 20 words, ~8.0 s | 7–8a | Now Riya changes her activity to children's play. SmogShift adapts its recommendations, and this time Gemini explains why they fit. |
+| 7 | 0:58.2–1:13.8 | 39 words, ~15.6 s | 8a–8c | Gemini suggests Rajwanti Modi Children's Park, while advising her to check access and opening hours. Walking itself produces no vehicle exhaust, but doesn't guarantee lower exposure. She can consider a shorter outing, postponing it, or choosing an indoor activity. |
+| 8 | 1:16.9–1:25.3 | 21 words, ~8.4 s | 9–11 | At home, the question is when to open the windows. Riya chooses airing out, and her area's forecast is added automatically. |
+| 9 | 1:25.5–1:36.7 | 28 words, ~11.2 s | 11–12 | Gemini picks from reviewed actions. Regional estimates are comparatively lower around eight thirty tonight, but essential ventilation should continue whenever needed. The forecast is context, not a command. |
+| 10 | 1:37.7–1:44.1 | 16 words, ~6.4 s | 13 | And it starts with the source: cut avoidable indoor smoke and emitting products. No purchase needed. |
+| 11 | 1:48.1–1:57.3 | 23 words, ~9.2 s | 14–16 | Near her building, an uncovered sand pile at a construction site blows dust across the lane. Riya describes it in her own words. |
+| 12 | 1:58.1–2:14.5 | 41 words, ~16.4 s | 16–18b | Gemini identifies who can act, the contractor, and the practical fix: covering materials and controlled dampening can reduce dust becoming airborne. It drafts a polite advisory based on her report, which she can edit and share herself. Nothing is sent automatically. |
+| 13 | 2:20.7–2:43.1 | 56 words, ~22.4 s | 19–23 | SmogShift is built to be trusted. Requests without an activity, or reports over five hundred characters, are stopped before anything is sent. When a Gemini answer isn't available, as in the earlier walking request, you still get the places and the time window, clearly marked as reviewed guidance. And changed inputs are flagged until you update. |
+| 14 | 2:45.9–2:57.5 | 29 words, ~11.6 s | 24 | Under the hood: a Cloudflare Worker and D1 on free plans. Every Gemini call is reserved against persistent quotas first. Code owns the forecast, places and distances; Gemini explains. |
+| 15 | 2:59.6–3:06.4 | 17 words, ~6.8 s | 25 | From outdoor plans to home air and community action, SmogShift helps make everyday air-quality decisions more informed. |
+| 16 | 3:06.8–3:08.8 | 5 words, ~2.0 s | 25 | SmogShift. Better decisions, cleaner surroundings. |
 
 ## 3. Right-panel captions (section · step · heading · body)
 
@@ -97,13 +103,13 @@ Revised 29 November after owner review: Outdoor narration separates data and cod
 | 22 | Responsible AI | Labelled fallback | Useful even without AI | No Gemini answer for this walking request, so places and the window are shown as reviewed guidance. |
 | 23 | Responsible AI | Honest results | Previous choices flagged | Change an input without updating and the old result is labelled. |
 | 24 | — | card | How it works | Cloudflare Worker + D1 on free plans · Gemini calls reserved against persistent quotas first · Code owns forecasts, places and distances; Gemini 3.5 Flash Lite explains · Kill switch, no paid fallback |
-| 25 | — | closing card | smogshift | Better decisions. Cleaner surroundings. · smogshift.akshaytelange.workers.dev |
+| 25 | — | closing card | smogshift | From outdoor plans to home air and community action · Better decisions. Cleaner surroundings. · smogshift.akshaytelange.workers.dev |
 
 ## 5. Official video checklist (docs/DEMO_SUBMISSION_GUIDE.md)
 
 | Req | Status in v2 | Where |
 |---|---|---|
-| V1 under 4 minutes | Met (≈3:02) | — |
+| V1 under 4 minutes | Met (≈3:09.3) | — |
 | V2 all three core features | Met | Scenes 3–8, 9–13, 14–18 |
 | V3 visible live inputs, real results | Met | Inputs typed/selected on screen; production results only |
 | V4 success and invalid/edge cases | Met | Successes 8, 10–13, 16–18; edge cases 20, 21, 22, 23 |

@@ -1,0 +1,31 @@
+In Mumbai's winter smog, families decide every day when and where to go outside, how to keep the air cleaner at home, and what to do about pollution nearby.
+
+SmogShift is a GenAI assistant for all three. Choose your area once; no sign-up.
+
+Riya in Bandra West wants to go for a walk. She selects walking, keeps today's default time and sets a five-kilometre distance. SmogShift combines these with environmental data.
+
+SmogShift helps her decide when and where to go. It identifies a comparatively lower-pollution window around eight thirty tonight and nearby places like Joggers' Park.
+
+Here, Gemini's explanation was unavailable, yet SmogShift still provides a forecast-based time window, nearby places and reviewed precautions, clearly labelled. Remember, regional forecasts cannot determine her exact exposure.
+
+Now Riya changes her activity to children's play. SmogShift adapts its recommendations, and this time Gemini explains why they fit.
+
+Gemini suggests Rajwanti Modi Children's Park, while advising her to check access and opening hours. Walking itself produces no vehicle exhaust, but doesn't guarantee lower exposure. She can consider a shorter outing, postponing it, or choosing an indoor activity.
+
+At home, the question is when to open the windows. Riya chooses airing out, and her area's forecast is added automatically.
+
+Gemini picks from reviewed actions. Regional estimates are comparatively lower around eight thirty tonight, but essential ventilation should continue whenever needed. The forecast is context, not a command.
+
+And it starts with the source: cut avoidable indoor smoke and emitting products. No purchase needed.
+
+Near her building, an uncovered sand pile at a construction site blows dust across the lane. Riya describes it in her own words.
+
+Gemini identifies who can act, the contractor, and the practical fix: covering materials and controlled dampening can reduce dust becoming airborne. It drafts a polite advisory based on her report, which she can edit and share herself. Nothing is sent automatically.
+
+SmogShift is built to be trusted. Requests without an activity, or reports over five hundred characters, are stopped before anything is sent. When a Gemini answer isn't available, as in the earlier walking request, you still get the places and the time window, clearly marked as reviewed guidance. And changed inputs are flagged until you update.
+
+Under the hood: a Cloudflare Worker and D1 on free plans. Every Gemini call is reserved against persistent quotas first. Code owns the forecast, places and distances; Gemini explains.
+
+From outdoor plans to home air and community action, SmogShift helps make everyday air-quality decisions more informed.
+
+SmogShift. Better decisions, cleaner surroundings.
