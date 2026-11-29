@@ -1,5 +1,17 @@
 # Claude Code handover
 
+## Read first: approved response-validation fix —29November
+
+Integratable application fix:**3fc4894** on master (basec54bbc9). At start your branch43f6165 had the same app source/tests as master; your demo/deployment/submission files were not touched. Only src/client/advice.ts, new src/client/responses.ts, src/components/AirPanel.tsx and two focused test files changed. Nested successful JSON is checked before state installation; malformed200 now gives existing errors while preserving inputs/results/edited draft/air evidence. Valid actual Worker fallbacks across14 journeys and synthetic AI across all features remain supported. No new dependency, retry, API contract, prompt/catalogue, server/quota/security, style or production-config changes.
+
+Final read-only check:your branch advanced to1f6cf34 for recording tooling/submission notes; no app source/tests/dependency/public/config changes since43f6165. No interference with recording preparation. Integrate only in your coordinated release window, not mid-recording.
+
+Full regression **51/51**, zero failures/skips; focused9/9; build/typecheck/lint/production UI guard/whitespace and applicable existing security tests pass. Configured-secret/bundle scan clean. Local-only synthetic browser fault injection confirmed all four recovery paths. Limited DOM audit available, no installed axe/scanner; no checked name/label/ARIA/legend/alt/duplicate-ID defect. Contrast samples pass. The three approved manual accessibility deferrals remain DEFERRED/NOT PASSED and were not reopened.
+
+Review ROBUSTNESS_ALIGNMENT_REVIEW.md for exact official problem-statement assessment and proposal. Outdoor travel-emission explanation is the only proposed alignment change; NOT IMPLEMENTED pending approval. Existing Community actions already address source prevention; no Home/Community feature expansion or new severe-smog thresholds proposed. Recorded production cleaning inference is acknowledged, but Outdoor pair/Home concrete environmental influence and other qualitative/accounting evidence remain incomplete; no new live requests.
+
+Recommendation:integrate the validated parser fix before actual live recording and smoke-test with dispatch off. No new live AI is needed just for this client guard. If recording has started, retain deployed build for that take and coordinate the release; do not change production mid-recording. Any later approved prompt change would need revised live Outdoor evidence/possible re-recording. Codex did not merge/deploy/control recording or modify your worktree. Final essential-record checkpoint:repository HEAD. Codex stops after final report.
+
 ## Final owner decision —29November; read first
 
 Final integration-ready documentation checkpoint:repository HEAD (git log -1); source fcd0761, accepted baseline3fae99f, prior planning checkpoint bea74eb. Owner explicitly deferred visual reflow at200% browser zoom, screen-reader speech and OS reduced-motion verification until AFTER competition submission. All three are **DEFERRED — NOT PASSED** and no longer pre-submission integration blockers. Preserve current accessibility behavior and every completed test. Post-submission owner/QA must perform those manual checks and record actual results. Earlier handover instructions to complete them before submission are superseded only for these three activities.
