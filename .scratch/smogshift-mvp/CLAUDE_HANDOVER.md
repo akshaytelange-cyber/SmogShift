@@ -1,5 +1,13 @@
 # Claude Code handover
 
+## Final approved application checkpoint —29November; read first
+
+**Outdoor application patch:cdff9ad. Final essential-record checkpoint:repository HEAD.** Owner approved the single travel-impact change. Source change only src/server/outdoor.ts; focused test in tests/journeys.test.ts. Internal prompt context varies walking/driving exhaust implications, qualifies combustion/unknown vehicle power source, separates generation from exposure, preserves unknown mobility/route suitability and explicitly prohibits switching-to-walking advice/invented numerical savings. Existing response schema, UI, deterministic precautions/window/ranks/Maps/preferences, Home/Community prompts and all financial/security controls unchanged.
+
+Final **52/52**, zero failures/skips; targeted journeys5/5; build, typecheck, lint, production UI guard, whitespace and existing security/D1 tests pass. Configured-secret/built-client scan clean. No external provider request/inference, quota reset/change, deployment, merge, new dependency or modification of your worktree/recording/submission files. No browser/server launched. ROBUSTNESS_ALIGNMENT_REVIEW.md now records the approved implementation; earlier pending-proposal text is historical and superseded. No more optional work is proposed.
+
+Your branch04f792e currently lacks robustness fix3fc4894:integrate the approved MASTER checkpoint including3fc4894 andcdff9ad, not just the final Outdoor commit. Preserve your deployment configuration and recording tooling. Integration should precede actual live takes; do not update production midway through recording. Revised-prompt Outdoor outputs still need genuine qualitative preference/emissions/exposure review under unchanged budgets. The existing planned Outdoor pair can supply evidence without new recording inputs; older-prompt footage is not proof of the revision. Home/Community live gaps and deferred200%/speech/OS-motion checks remain as recorded. Codex stops after this handover.
+
 ## Read first: approved response-validation fix —29November
 
 Integratable application fix:**3fc4894** on master (basec54bbc9). At start your branch43f6165 had the same app source/tests as master; your demo/deployment/submission files were not touched. Only src/client/advice.ts, new src/client/responses.ts, src/components/AirPanel.tsx and two focused test files changed. Nested successful JSON is checked before state installation; malformed200 now gives existing errors while preserving inputs/results/edited draft/air evidence. Valid actual Worker fallbacks across14 journeys and synthetic AI across all features remain supported. No new dependency, retry, API contract, prompt/catalogue, server/quota/security, style or production-config changes.

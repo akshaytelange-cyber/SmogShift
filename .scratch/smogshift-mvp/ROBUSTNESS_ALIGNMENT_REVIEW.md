@@ -1,5 +1,26 @@
 # Final robustness and official problem-statement review — 29 November 2026
 
+## Final approved Outdoor improvement — implemented29November
+
+Owner approved the single travel-impact proposal below. Application commit:**cdff9ad** (includes prior approved robustness fix3fc4894 through master ancestry). This section supersedes the historical proposal's NOT IMPLEMENTED/pending-approval status; no further improvement is proposed.
+
+Only src/server/outdoor.ts and tests/journeys.test.ts changed. prepareOutdoor now includes internal travelImpact context, not a new response field or UI component:
+
+- Walking pollutionGeneration:"Walking itself produces no vehicle exhaust. This is not a route suitability claim."
+- Driving pollutionGeneration:"Combustion-powered driving produces exhaust. The vehicle power source is unknown, so do not assume this trip has tailpipe emissions."
+- Both personalExposure:"Lower pollution generation does not establish lower personal exposure or safe travel."
+- Both suitability:"Mobility needs, route distance and route exposure are unknown. Straight-line proximity is not route distance."
+
+Review basis:existing EPA engine-exhaust/source-control rationale referenced in guidance.ts sources.idling and idling-engine. The combustion qualification avoids falsely assuming electric/unknown vehicles emit tailpipe exhaust. Existing Outdoor instruction now requests relevant qualitative explanation of the SELECTED mode, distinguishes generation from exposure, prohibits switching-to-walking recommendations/inferred mobility/route exposure/safety and forbids numerical savings. Prior regional timing, uncertainty, ranking and safety instructions remain intact. Home/Community prompts, shared Gemini schema, providers, quotas, sessions, deterministic plans, UI and dependencies unchanged.
+
+The new Worker/D1/Gemini-transport regression first failed because travelImpact was absent. It now verifies both modes reach the separately counted/generation prompt unchanged; existing activity/radius/start/end/mode, precaution text, window, destination order and Maps mode remain correct; response required fields remain feature/actionIds/explanation; no travelImpact response field; prompt context remains digit-free. All provider transports are synthetic; no live requests or persistent validation-ledger access.
+
+Final checks:**52 passed,0 failed,0 skipped**; targeted journeys5/5. Build, explicit typecheck, ESLint, production UI guard and whitespace pass. Initial test-only TypeScript narrowing error was corrected before the final successful checks. Existing security/D1 tests pass. Configured-secret/current-bundle scan:zero matches; no server configuration/provider host in client; normal local dispatchfalse. Built browser asset hashes match the prior robustness build, consistent with no UI change. No external provider call, inference, quota reset/change, deployment, merge or Claude-worktree/recording/submission modification.
+
+Live readiness:context propagation is tested, NOT actual new Gemini wording. Review the revised prompt's real Outdoor material-preference outputs after owner/Claude integration, under existing quotas. Existing planned Outdoor takes can supply evidence without changing recording inputs; no extra calls executed/authorised by Codex. Older-prompt recordings cannot prove this new instruction. If actual recording has begun, coordinate a consistent release/take window; never change production mid-take. Home environmental influence and pending Community qualitative/accounting evidence remain open as previously recorded. Three manual accessibility deferrals remain DEFERRED/NOT PASSED.
+
+Final read-only coordination check:claude-deployment04f792e still lacks the prior robustness parser fix3fc4894. Integrate the approved master checkpoint including BOTH robustness and this final Outdoor patch; taking cdff9ad alone would omit the parser fix on that branch. Preserve Claude's production configuration and recording work. Codex did not integrate or deploy. This completes the final approved application improvement; stop after handover.
+
 ## Scope and checkpoints
 
 Owner supplied the exact official statement and authorised only the malformed-successful-response fix. Starting master:c54bbc9; reviewed integrated application:3c59095. At implementation start claude-deployment was43f6165 (demo tooling added); Git comparison found no differences in application source/tests/package/public assets. Claude's deployment worktree, recording scripts, README and submission documentation were not modified. Application fix: **3fc4894**. Final essential-record checkpoint:repository HEAD. No deployment or branch merge by Codex.
@@ -54,9 +75,9 @@ Community directly covers pollution generation/release:avoiding burning prevents
 - claude-deployment@43f6165:evidence/production-enable-check.json records cleaning-dust AI explanation/advisory,382 reserved input,2048 output/thinking reservation, two requests and a kill-switch rehearsal. Text is contextual and actionable; actual output usage was not captured, so this is not complete end-to-end accounting evidence.
 - Outdoor saved attempt is reviewed guidance/unavailable, not accepted live AI. No inference/retry or production query was made during this review.
 
-### One proposed improvement — NOT IMPLEMENTED; approval required
+### Historical proposal — subsequently approved and implemented in cdff9ad
 
-Requirement:low-emission routines/direct impact. Gap:Outdoor includes travel mode but does not explicitly explain its pollution-generation consequence. Smallest proposal:in prepareOutdoor, add one reviewed, digit-free context fact explaining that walking itself produces no vehicle exhaust whereas a vehicle trip produces exhaust; ask the existing explanation field to relate that fact to the USER-SELECTED mode. Explicitly state mobility/route exposure are unknown and DO NOT recommend switching to walking merely for emissions. Retain all precautions, regional uncertainty and unknown distances/routes/times; no quantified savings or AQI guarantee. Suggested wording for review:
+The following records the original pre-approval proposal; the final implemented/qualified wording and verification are in the section at the top of this report. Requirement:low-emission routines/direct impact. Gap at review time:Outdoor included travel mode but did not explicitly explain its pollution-generation consequence. The proposed change was an internal reviewed, digit-free travel-impact fact and instruction for the existing explanation field, with unknown mobility/route exposure and no walking-mode switch, numerical savings or AQI guarantee. Suggested wording at review time:
 
 “Explain the qualitative emissions implication of the selected travel mode using the supplied fact. Do not recommend a mode switch:mobility needs and route exposure are unknown. Lower emissions do not establish lower exposure or suitability during smog.”
 

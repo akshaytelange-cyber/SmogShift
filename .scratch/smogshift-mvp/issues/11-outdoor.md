@@ -44,6 +44,8 @@ Acceptance criteria and relevant automated/manual tests have recorded outcomes. 
 
 ## Comments
 
+29November final owner-approved application patchcdff9ad adds reviewed qualitative selected-mode travelImpact to the existing Outdoor context/instruction only. Walking vehicle-exhaust fact and combustion/unknown-power-source qualification remain distinct from personal exposure; mobility/route suitability unknown; no switch-to-walking or numerical savings. No response/UI change. Focused counted-prompt regression first failed, now passes both modes and preserved precautions/preferences/window/ranks/Maps/schema; full52/52 plus build/typecheck/lint/UI guard/security checks pass. No provider calls or quota changes. Actual revised-prompt live output remains unverified:keep mandatory live acceptance open. Owner/Claude integrate the final master including prior robustness fix before consistent live recording; no further optional enhancement proposed.
+
 Created as a reviewable draft. Implementation has not started. Blocking edges are execution dependencies, separate from the triage label.
 
 
