@@ -419,12 +419,14 @@ button:disabled {
 }
 
 /* Refined Companion journeys: task controls first, evidence on demand. */
+/* Spelling kept byte-identical to V1.0 so the built CSS, and therefore rendering, is unchanged. */
+/* prettier-ignore */
 :root {
-  --ink: #1b2140;
-  --secondary: #3e4562;
-  --sky: #eaf1fa;
-  --rule: #d5dae6;
-  --accent: #c9431d;
+  --ink:#1b2140;
+  --secondary:#3e4562;
+  --sky:#eaf1fa;
+  --rule:#d5dae6;
+  --accent:#c9431d;
 }
 ::selection {
   background: #eaf1fa;
@@ -1037,7 +1039,8 @@ textarea::placeholder {
   }
   .features picture {
     grid-column: 1;
-    grid-row: 1 / span 2;
+    /* prettier-ignore */
+    grid-row: 1/span 2;
   }
   .features h2 {
     grid-column: 2;

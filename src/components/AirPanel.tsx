@@ -137,7 +137,7 @@ export function AirPanel({ locality, resetVersion }: { locality: string; resetVe
       {nextWindow?.kind === 'comparative-window' && (
         <p className="air-window">
           <strong>
-            Comparatively lower next: around{' '}
+            {'Comparatively lower next: around '}
             <time dateTime={nextWindow.step}>{time(nextWindow.step)}</time>
           </strong>{' '}
           <span>Regional estimate over the next 12 hours, not a local reading.</span>
@@ -160,7 +160,8 @@ export function AirPanel({ locality, resetVersion }: { locality: string; resetVe
         <details>
           <summary>Sources and forecast limits</summary>
           <p>
-            Retrieved {time(evidence.forecast.retrievedAt)}. Valid sample range:{' '}
+            Retrieved {time(evidence.forecast.retrievedAt)}
+            {'. Valid sample range: '}
             {time(evidence.forecast.validFrom)} to {time(evidence.forecast.validUntil)}.
           </p>
           <p>
@@ -173,15 +174,15 @@ export function AirPanel({ locality, resetVersion }: { locality: string; resetVe
             location.
           </p>
           <p>
-            Data:{' '}
+            {'Data: '}
             <a href={evidence.forecast.sourceUrl} target="_blank" rel="noreferrer">
               Open-Meteo
-            </a>{' '}
-            /{' '}
+            </a>
+            {' / '}
             <a href={evidence.forecast.attributionUrl} target="_blank" rel="noreferrer">
               Copernicus CAMS
-            </a>{' '}
-            ·{' '}
+            </a>
+            {' · '}
             <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
               CC BY 4.0
             </a>

@@ -229,7 +229,8 @@ export function Outdoor({ locality, resetVersion }: { locality: string; resetVer
                     straight-line <span>from your area anchor</span>
                   </p>
                   <p className="form-note">
-                    Opening hours {place.hours.status}.{' '}
+                    Opening hours {place.hours.status}
+                    {'. '}
                     {place.access === 'unknown' ? 'Access unverified. ' : ''}Check facilities and
                     the entrance before visiting.
                   </p>
@@ -252,8 +253,9 @@ export function Outdoor({ locality, resetVersion }: { locality: string; resetVer
                     <p>
                       <a href={place.sourceUrl} target="_blank" rel="noreferrer">
                         OpenStreetMap source
-                      </a>{' '}
-                      · retrieved {new Date(place.retrievedAt).toLocaleDateString('en-IN')} · ODbL.
+                      </a>
+                      {' · retrieved '}
+                      {new Date(place.retrievedAt).toLocaleDateString('en-IN')} · ODbL.
                     </p>
                   </details>
                 </li>

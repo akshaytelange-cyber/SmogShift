@@ -49,13 +49,13 @@ export function ResultHeader({
         )}
         {preparedAt && (
           <time dateTime={preparedAt}>
-            Prepared{' '}
+            {'Prepared '}
             {new Date(preparedAt).toLocaleString('en-IN', {
               timeZone: 'Asia/Kolkata',
               dateStyle: 'medium',
               timeStyle: 'short',
-            })}{' '}
-            IST
+            })}
+            {' IST'}
           </time>
         )}
       </div>
