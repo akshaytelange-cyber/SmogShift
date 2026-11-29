@@ -15,7 +15,8 @@
     "format": "prettier --write src tests scripts demo vite.config.ts eslint.config.js",
     "format:check": "prettier --check src tests scripts demo vite.config.ts eslint.config.js",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-exclude=tests/** --test-coverage-exclude=scripts/** tests/*.test.ts",
-    "quality": "node scripts/quality-metrics.mjs"
+    "quality": "node scripts/quality-metrics.mjs",
+    "test:ui": "npm run build && node --test --test-concurrency=1 tests/ui/*.ui.test.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
@@ -25,6 +26,7 @@
     "@types/node": "^26.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "axe-core": "4.14.1",
     "eslint": "^10.0.0",
     "miniflare": "5.20261127.0-beta",
     "prettier": "3.10.1",
