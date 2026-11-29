@@ -26,7 +26,12 @@ export async function launchChrome({ profileDir, headless = true, width = 1280, 
   const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
   const page = targets.find(t => t.type === 'page');
   const client = await connect(page.webSocketDebuggerUrl);
-  return { proc, port, client, async close() { try { await client.send('Browser.close'); } catch { proc.kill(); } } };
+  const exited = new Promise(r => proc.once('exit', r));
+  return { proc, port, client, async close() {
+    try { await client.send('Browser.close'); } catch { proc.kill(); }
+    // Wait for Chrome to release the profile so the next run with the same profile starts cleanly.
+    await Promise.race([exited, sleep(10000).then(() => proc.kill())]);
+  } };
 }
 
 export function connect(url) {

@@ -27,9 +27,13 @@ export default async function take1(d) {
   if (first === 'ai') {
     d.panel({ section: S, step: '03 / Result', title: 'Make an informed decision', body: 'Precautions come first. The labelled AI explanation names places that suit walking.' });
     await d.scrollTo('text=AI explanation for your choices', 0.3); await d.sleep(7000);
+    if (await d.has('exhaust')) {
+      d.panel({ section: S, step: 'Travel impact', title: 'Walking adds no exhaust', body: 'As the AI explanation notes, walking itself produces no vehicle exhaust. That is not a claim about your exposure or the route.' });
+      await d.sleep(5000);
+    }
   } else { d.panel(fallbackCue(S, first)); await d.sleep(4000); }
   if (await d.has('Places to consider')) {
-    d.panel({ section: S, step: '03 / Result', title: 'Nearby, on foot', body: 'Walking mode ranks mapped places within walking range: a low-emission way to get there. Distances are straight-line; unknown hours and access are flagged.' });
+    d.panel({ section: S, step: '03 / Result', title: 'Real places, honest distances', body: 'Ranked by activity fit and straight-line proximity, not route distance or walking suitability. Unknown hours and access are flagged.' });
     await d.scrollTo('text=Places to consider', 0.25); await d.sleep(5000);
   }
   if (await d.has('Consider a shorter outing, postponement or an appropriate indoor activity')) {
