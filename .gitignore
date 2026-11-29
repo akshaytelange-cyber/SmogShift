@@ -21,3 +21,4 @@ demo/.profiles/
 # Local agent configuration and installed skills
 /.agents/
 /.claude/
+demo/audio/
