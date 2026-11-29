@@ -5,6 +5,7 @@ const S = 'Outdoor planner';
 
 export default async function take1b(d) {
   await d.goto('/outdoor');
+  await d.select('header select', 'Bandra West');
   d.panel({ section: S, step: '04 / Change one input', title: 'Back to walking', body: 'Same area, radius and time range. Only the activity changes from children\'s play to walking.' });
   await d.click('text=Walking', { after: 600 });
   await d.click('text=Time and travel', { after: 400 });
