@@ -20,8 +20,23 @@ export async function submitAndWait(d, button, apiPath) {
 /** Honest panel copy for a non-AI outcome. */
 export function fallbackCue(section, outcome) {
   return outcome === 'limit'
-    ? { section, step: 'Limit reached', title: 'Quota protection working', body: 'The session limit was reached, so no AI request was sent. Choices are kept and reviewed guidance is shown.' }
+    ? {
+        section,
+        step: 'Limit reached',
+        title: 'Quota protection working',
+        body: 'The session limit was reached, so no AI request was sent. Choices are kept and reviewed guidance is shown.',
+      }
     : outcome === 'error'
-      ? { section, step: 'Not available', title: 'Request did not complete', body: 'No result was returned. Choices and earlier results are kept.' }
-      : { section, step: 'Labelled fallback', title: 'Reviewed guidance, not AI', body: 'AI was unavailable for this request, so the app shows clearly labelled reviewed guidance instead.' };
+      ? {
+          section,
+          step: 'Not available',
+          title: 'Request did not complete',
+          body: 'No result was returned. Choices and earlier results are kept.',
+        }
+      : {
+          section,
+          step: 'Labelled fallback',
+          title: 'Reviewed guidance, not AI',
+          body: 'AI was unavailable for this request, so the app shows clearly labelled reviewed guidance instead.',
+        };
 }

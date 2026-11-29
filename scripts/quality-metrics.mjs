@@ -47,7 +47,14 @@ async function complexity(patterns) {
     },
   });
   const results = await eslint.lintFiles(patterns);
-  const counts = { complexityOver10: 0, maxComplexity: 0, multiStatementLines: 0, functionsOver60Lines: 0, depthOver4: 0, errors: 0 };
+  const counts = {
+    complexityOver10: 0,
+    maxComplexity: 0,
+    multiStatementLines: 0,
+    functionsOver60Lines: 0,
+    depthOver4: 0,
+    errors: 0,
+  };
   const worst = [];
   for (const result of results) {
     for (const message of result.messages) {
@@ -56,7 +63,11 @@ async function complexity(patterns) {
         counts.complexityOver10 += 1;
         const value = Number(/complexity of (\d+)/.exec(message.message)?.[1] ?? 0);
         counts.maxComplexity = Math.max(counts.maxComplexity, value);
-        worst.push({ file: relative(root, result.filePath).replaceAll('\\', '/'), line: message.line, value });
+        worst.push({
+          file: relative(root, result.filePath).replaceAll('\\', '/'),
+          line: message.line,
+          value,
+        });
       }
       if (message.ruleId === 'max-statements-per-line') counts.multiStatementLines += 1;
       if (message.ruleId === 'max-lines-per-function') counts.functionsOver60Lines += 1;
@@ -70,7 +81,10 @@ async function complexity(patterns) {
 function typeProbe(flags) {
   const tsc = join(root, 'node_modules', 'typescript', 'bin', 'tsc');
   try {
-    execFileSync(process.execPath, [tsc, '--noEmit', '-p', '.', ...flags], { stdio: 'pipe', encoding: 'utf8' });
+    execFileSync(process.execPath, [tsc, '--noEmit', '-p', '.', ...flags], {
+      stdio: 'pipe',
+      encoding: 'utf8',
+    });
     return 0;
   } catch (error) {
     return (String(error.stdout).match(/error TS\d+/g) ?? []).length;
@@ -81,7 +95,12 @@ function typeProbe(flags) {
 function typeAssertions(dir) {
   let count = 0;
   for (const file of walk(join(root, dir)).filter((name) => /\.tsx?$/.test(name))) {
-    const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
+    const source = ts.createSourceFile(
+      file,
+      readFileSync(file, 'utf8'),
+      ts.ScriptTarget.Latest,
+      true,
+    );
     const visit = (node) => {
       const isConst = ts.isAsExpression(node) && node.type.getText(source) === 'const';
       if ((ts.isAsExpression(node) || ts.isTypeAssertionExpression(node)) && !isConst) count += 1;
@@ -92,7 +111,9 @@ function typeAssertions(dir) {
   return count;
 }
 
-const areas = Object.fromEntries(['src', 'tests', 'scripts', 'demo'].map((dir) => [dir, lineStats(dir)]));
+const areas = Object.fromEntries(
+  ['src', 'tests', 'scripts', 'demo'].map((dir) => [dir, lineStats(dir)]),
+);
 const metrics = {
   commit: execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(),
   areas,
@@ -102,7 +123,12 @@ const metrics = {
   },
   typescript: {
     baseline: typeProbe([]),
-    unusedAndReturns: typeProbe(['--noUnusedLocals', '--noUnusedParameters', '--noImplicitReturns', '--noFallthroughCasesInSwitch']),
+    unusedAndReturns: typeProbe([
+      '--noUnusedLocals',
+      '--noUnusedParameters',
+      '--noImplicitReturns',
+      '--noFallthroughCasesInSwitch',
+    ]),
     exactOptionalPropertyTypes: typeProbe(['--exactOptionalPropertyTypes']),
     noUncheckedIndexedAccess: typeProbe(['--noUncheckedIndexedAccess']),
     typeAssertionsInSrc: typeAssertions('src'),
@@ -114,7 +140,9 @@ if (process.argv.includes('--json')) {
 } else {
   console.log(`commit ${metrics.commit}`);
   for (const [dir, stats] of Object.entries(areas)) {
-    console.log(`${dir.padEnd(8)} files ${stats.files}  lines ${stats.lines}  max ${stats.maxLength}  >120 ${stats.over120}  >160 ${stats.over160}`);
+    console.log(
+      `${dir.padEnd(8)} files ${stats.files}  lines ${stats.lines}  max ${stats.maxLength}  >120 ${stats.over120}  >160 ${stats.over160}`,
+    );
   }
   for (const [scope, value] of Object.entries(metrics.complexity)) {
     const { worst, ...counts } = value;
