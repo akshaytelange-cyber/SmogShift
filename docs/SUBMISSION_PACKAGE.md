@@ -9,7 +9,7 @@ Deadline: **29 November 2026, 11:59 PM IST.** Aim to submit by 22:30 IST.
 | Item | Value | Who | Check |
 |---|---|---|---|
 | Deployed app | https://smogshift.akshaytelange.workers.dev (deployed 29 Nov, dispatch off) | Done; enable AI at step 8 | Opens in incognito on desktop and phone |
-| Public GitHub repository | `https://github.com/<owner>/smogshift` | Owner creates and pushes | Opens signed out; README renders; under 10 MB |
+| Public GitHub repository | https://github.com/akshaytelange-cyber/SmogShift | Published 29 Nov | Verified: one branch, public, about 1.6 MB |
 | Demo video | unlisted YouTube or public Google Drive link | Owner uploads | Plays in incognito (V9); captions on |
 | LinkedIn post | post URL | Owner publishes | Visible signed out or to the reviewers |
 
@@ -75,7 +75,7 @@ If any result shows "Reviewed general guidance" instead of AI, say: "This is the
 >
 > **What I'd do next.** Official station observations and in-app routing, once their data terms and accuracy are verified, and more cities beyond Mumbai.
 >
-> App: https://smogshift.akshaytelange.workers.dev · Code: <GitHub link> · Demo: <video link> · How it was built: docs/AI_DEVELOPMENT_JOURNEY.md
+> App: https://smogshift.akshaytelange.workers.dev · Code: https://github.com/akshaytelange-cyber/SmogShift · Demo: <video link> · How it was built: docs/AI_DEVELOPMENT_JOURNEY.md
 >
 > #GenAI #Gemini #CloudflareWorkers #AirQuality #Mumbai
 
@@ -133,7 +133,7 @@ All seven fields are mandatory. The LinkedIn post and fields 5 and 6 are prepare
 | # | Field | Value or source | Status |
 |---|---|---|---|
 | 1 | Challenge | Challenge 6: Urban Air Quality Assistant | Ready |
-| 2 | Public GitHub repository link | Exactly one branch (`main`), public, strictly below 10 MB | Pending publication approval |
+| 2 | Public GitHub repository link | https://github.com/akshaytelange-cyber/SmogShift (one branch `main`, public, about 1.6 MB clone) | Published and verified signed out |
 | 3 | Project deployed link | https://smogshift.akshaytelange.workers.dev (version fd8d6e90) | Ready |
 | 4 | Project demo video | Unlisted YouTube or publicly accessible Google Drive; plays signed out | Pending recording, render, upload |
 | 5 | Changes/updates in the deployed version (max 1,024 characters) | Owner-prepared | Owner: check length and that claims match the deployed build |
