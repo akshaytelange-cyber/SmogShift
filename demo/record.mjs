@@ -24,7 +24,12 @@ const outDir = join(root, 'output', take);
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(join(outDir, 'frames'), { recursive: true });
 
-const chrome = await launchChrome({ profileDir: join(root, '.profiles', profile), width: VIEW.width, height: VIEW.height, extraArgs: [`--force-device-scale-factor=${VIEW.scale}`] });
+// Launch failures happen before any page loads, so retrying cannot send an API request.
+let chrome;
+for (let attempt = 1; !chrome; attempt++) {
+  try { chrome = await launchChrome({ profileDir: join(root, '.profiles', profile), width: VIEW.width, height: VIEW.height, extraArgs: [`--force-device-scale-factor=${VIEW.scale}`] }); }
+  catch (error) { if (attempt >= 3) throw error; console.log(`Chrome launch attempt ${attempt} failed (${error.message}); retrying`); await sleep(2000); }
+}
 const cdp = chrome.client;
 const t0 = Date.now();
 const now = () => Date.now() - t0;

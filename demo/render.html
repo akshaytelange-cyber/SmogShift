@@ -22,7 +22,9 @@ for (const item of edit.items) if (item.type === 'take' && !takes[item.take]) {
 }
 let total = 0;
 for (const item of edit.items) {
-  if (item.type === 'take') { const tl = takes[item.take].tl; item.from ??= 0; item.to ??= tl.durationMs; item.ms = item.to - item.from; }
+  // holdAt: show the genuine frame at that take time, unchanged, for item.ms (a freeze frame).
+  if (item.type === 'take' && item.holdAt != null) { item.from = item.holdAt; }
+  else if (item.type === 'take') { const tl = takes[item.take].tl; item.from ??= 0; item.to ??= tl.durationMs; item.ms = item.to - item.from; }
   item.start = total; total += item.ms;
 }
 log(`total ${(total / 1000).toFixed(1)} s`);
@@ -91,11 +93,11 @@ function draw(T) {
   const local = T - item.start;
   if (item.type === 'title') card(item);
   else {
-    const take = takes[item.take], t = item.from + local, tl = take.tl, s = APP.w / tl.view.width;
+    const take = takes[item.take], t = item.holdAt ?? item.from + local, tl = take.tl, s = APP.w / tl.view.width;
     g.fillStyle = '#fff'; g.fillRect(APP.x, APP.y, APP.w, APP.h);
     const bmp = frameFor(take, t); if (bmp) g.drawImage(bmp, APP.x, APP.y, APP.w, APP.w * bmp.height / bmp.width);
     const c = lastAt(tl.cursor, t);
-    if (c) { for (const k of tl.clicks) if (t >= k.t && t - k.t < 300) ring(k.x * s, k.y * s, t - k.t); cursor(c.x * s, c.y * s); }
+    if (c) { if (item.holdAt == null) for (const k of tl.clicks) if (t >= k.t && t - k.t < 300) ring(k.x * s, k.y * s, t - k.t); cursor(c.x * s, c.y * s); }
     const cue = item.cue || lastAt(tl.cues, t);
     panel(cue, item.cue ? 1 : Math.min(1, (t - (cue?.t ?? 0)) / 250));
   }
