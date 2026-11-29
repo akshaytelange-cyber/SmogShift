@@ -55,12 +55,12 @@ Accuracy adjustments to the owner's proposed wording:
 | VO | Start–end | Length | Scenes | Narration |
 |---|---|---|---|---|
 | 1 | 0:00.5–0:12.1 | 29 words, ~11.6 s | 1–2 | In Mumbai's winter smog, families decide every day when and where to go outside, how to keep the air cleaner at home, and what to do about pollution nearby. |
-| 2 | 0:12.4–0:18.0 | 14 words, ~5.6 s | 2 | SmogShift is a GenAI assistant for all three. Choose your area once; no sign-up. |
-| 3 | 0:17.0–0:28.2 | 28 words, ~11.2 s | 3–4 | Riya in Bandra West wants to go for a walk. She selects walking, keeps today's default time and sets a five-kilometre distance. SmogShift combines these with environmental data. |
-| 4 | 0:28.4–0:38.4 | 25 words, ~10.0 s | 5a–5b | SmogShift helps her decide when and where to go. It identifies a comparatively lower-pollution window around eight thirty tonight and nearby places like Joggers' Park. |
-| 5 | 0:38.6–0:49.8 | 28 words, ~11.2 s | 6 | Here, Gemini's explanation was unavailable, yet SmogShift still provides a forecast-based time window, nearby places and reviewed precautions, clearly labelled. Remember, regional forecasts cannot determine her exact exposure. |
-| 6 | 0:50.0–0:58.0 | 20 words, ~8.0 s | 7–8a | Now Riya changes her activity to children's play. SmogShift adapts its recommendations, and this time Gemini explains why they fit. |
-| 7 | 0:58.2–1:13.8 | 39 words, ~15.6 s | 8a–8c | Gemini suggests Rajwanti Modi Children's Park, while advising her to check access and opening hours. Walking itself produces no vehicle exhaust, but doesn't guarantee lower exposure. She can consider a shorter outing, postponing it, or choosing an indoor activity. |
+| 2 | 0:12.2–0:17.8 | 14 words, ~5.6 s | 2 | SmogShift is a GenAI assistant for all three. Choose your area once; no sign-up. |
+| 3 | 0:18.0–0:29.2 | 28 words, ~11.2 s | 3–4 | Riya in Bandra West wants to go for a walk. She selects walking, keeps today's default time and sets a five-kilometre distance. SmogShift combines these with environmental data. |
+| 4 | 0:29.4–0:39.4 | 25 words, ~10.0 s | 5a–5b | SmogShift helps her decide when and where to go. It identifies a comparatively lower-pollution window around eight thirty tonight and nearby places like Joggers' Park. |
+| 5 | 0:39.6–0:50.8 | 28 words, ~11.2 s | 6 | Here, Gemini's explanation was unavailable, yet SmogShift still provides a forecast-based time window, nearby places and reviewed precautions, clearly labelled. Remember, regional forecasts cannot determine her exact exposure. |
+| 6 | 0:51.0–0:59.0 | 20 words, ~8.0 s | 7–8a | Now Riya changes her activity to children's play. SmogShift adapts its recommendations, and this time Gemini explains why they fit. |
+| 7 | 0:59.2–1:14.8 | 39 words, ~15.6 s | 8a–8c | Gemini suggests Rajwanti Modi Children's Park, while advising her to check access and opening hours. Walking itself produces no vehicle exhaust, but doesn't guarantee lower exposure. She can consider a shorter outing, postponing it, or choosing an indoor activity. |
 | 8 | 1:16.9–1:25.3 | 21 words, ~8.4 s | 9–11 | At home, the question is when to open the windows. Riya chooses airing out, and her area's forecast is added automatically. |
 | 9 | 1:25.5–1:36.7 | 28 words, ~11.2 s | 11–12 | Gemini picks from reviewed actions. Regional estimates are comparatively lower around eight thirty tonight, but essential ventilation should continue whenever needed. The forecast is context, not a command. |
 | 10 | 1:37.7–1:44.1 | 16 words, ~6.4 s | 13 | And it starts with the source: cut avoidable indoor smoke and emitting products. No purchase needed. |
