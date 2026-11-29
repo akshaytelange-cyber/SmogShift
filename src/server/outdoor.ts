@@ -5,6 +5,7 @@ import {
   type OutdoorActivity,
 } from '../domain/places.ts';
 import { localities } from '../domain/localities.ts';
+import { isOneOf } from '../domain/choices.ts';
 import { guidanceFor } from '../domain/guidance.ts';
 import {
   environmentalContext,
@@ -25,18 +26,23 @@ function proximity(km: number) {
 }
 import { routeFallback } from './routing.ts';
 const places = parseDestinationDataset(dataset);
+const OUTDOOR_ACTIVITIES: readonly OutdoorActivity[] = [
+  'walking',
+  'jogging',
+  'children-play',
+  'sports',
+  'family-outing',
+];
+const TRAVEL_MODES = ['walking', 'driving'] as const;
 export function outdoorInput(value: unknown, now = Date.now()) {
   if (!value || typeof value !== 'object') throw new Error('Invalid outing');
   const data = value as Record<string, unknown>;
   if (
     !localities.some((item) => item.id === data.locality) ||
-    !['walking', 'jogging', 'children-play', 'sports', 'family-outing'].includes(
-      String(data.activity),
-    )
+    !isOneOf(OUTDOOR_ACTIVITIES, data.activity)
   )
     throw new Error('Choose location and activity');
-  if (data.mode !== undefined && !['walking', 'driving'].includes(String(data.mode)))
-    throw new Error('Invalid mode');
+  if (data.mode !== undefined && !isOneOf(TRAVEL_MODES, data.mode)) throw new Error('Invalid mode');
   if (
     data.radiusKm !== undefined &&
     (typeof data.radiusKm !== 'number' || ![1, 3, 5].includes(data.radiusKm))
@@ -65,8 +71,8 @@ export function outdoorInput(value: unknown, now = Date.now()) {
     throw new Error('Choose a future interval within the next day');
   return {
     locality: data.locality as string,
-    activity: data.activity as OutdoorActivity,
-    mode: (data.mode ?? 'walking') as 'walking' | 'driving',
+    activity: data.activity,
+    mode: data.mode ?? 'walking',
     radiusKm: Number(data.radiusKm ?? 3),
     start: new Date(start).toISOString(),
     end: new Date(end).toISOString(),

@@ -128,7 +128,10 @@ test('all feature response boundaries reject missing properties and malformed ne
       [[plan, 'actions'], {}],
       [[plan, 'actions', '0', 'title'], {}],
       [[plan, 'actions', '0', 'cost'], 'invented'],
+      // Arrays that coerce to a valid option with String() must still be rejected.
+      [[plan, 'kind'], ['general-guidance']],
     );
+    if (action !== 'community') faults.push([['environment', 'status'], ['unavailable']]);
     if (action === 'outdoor')
       faults.push(
         [['destinations'], {}],
@@ -136,6 +139,8 @@ test('all feature response boundaries reject missing properties and malformed ne
         [['destinations', '0', 'name'], {}],
         [['destinations', '0', 'straightLineKm'], 'nearby'],
         [['destinations', '0', 'mapsUrl'], 'javascript:alert(1)'],
+        [['destinations', '0', 'access'], ['public']],
+        [['destinations', '0', 'hours', 'status'], ['unknown']],
         [['window'], null],
       );
     if (action === 'home-advice')

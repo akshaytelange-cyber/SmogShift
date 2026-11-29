@@ -1,4 +1,5 @@
 import { sources } from '../domain/guidance.ts';
+import { isOneOf } from '../domain/choices.ts';
 import type { AirEvidence } from '../server/environment.ts';
 
 // Check fields consumed by the UI before installing JSON into component state.
@@ -32,16 +33,17 @@ function https(value: unknown) {
 }
 function guidance(value: unknown) {
   const plan = record(value);
-  requireValue(['general-guidance', 'precaution'].includes(String(plan.kind)));
+  requireValue(isOneOf(['general-guidance', 'precaution'], plan.kind));
   textFields(plan, ['limitation']);
   requireValue(Array.isArray(plan.actions));
   for (const value of plan.actions) {
     const action = record(value);
     textFields(action, ['id', 'title', 'reason', 'condition', 'actor', 'cost', 'source']);
     requireValue(
-      ['you', 'management', 'contractor', 'maintenance', 'driver'].includes(String(action.actor)) &&
-        ['no-purchase', 'existing-equipment', 'may-cost'].includes(String(action.cost)) &&
-        Object.hasOwn(sources, String(action.source)),
+      isOneOf(['you', 'management', 'contractor', 'maintenance', 'driver'], action.actor) &&
+        isOneOf(['no-purchase', 'existing-equipment', 'may-cost'], action.cost) &&
+        typeof action.source === 'string' &&
+        Object.hasOwn(sources, action.source),
     );
   }
   requireValue(plan.advisory === undefined || typeof plan.advisory === 'string');
@@ -49,7 +51,7 @@ function guidance(value: unknown) {
 function environment(value: unknown) {
   const context = record(value);
   textFields(context, ['limitation']);
-  requireValue(['available', 'stale', 'unavailable'].includes(String(context.status)));
+  requireValue(isOneOf(['available', 'stale', 'unavailable'], context.status));
   if (context.status === 'available' || 'source' in context) {
     textFields(context, ['locality', 'source']);
     requireValue(
@@ -117,8 +119,8 @@ export function validateAdviceResult(
             date(place.retrievedAt) &&
             https(place.sourceUrl) &&
             https(place.mapsUrl) &&
-            ['public', 'restricted', 'unknown'].includes(String(place.access)) &&
-            ['open', 'closed', 'unknown'].includes(String(hours.status)) &&
+            isOneOf(['public', 'restricted', 'unknown'], place.access) &&
+            isOneOf(['open', 'closed', 'unknown'], hours.status) &&
             (hours.raw === null || typeof hours.raw === 'string'),
         );
       }

@@ -1,5 +1,6 @@
 import dataset from '../../public/data/mumbai-places.json' with { type: 'json' };
 import { parseDestinationDataset, straightLineDistanceKm } from '../domain/places.ts';
+import { isOneOf } from '../domain/choices.ts';
 import type { Provider } from './gateway.ts';
 
 const places = parseDestinationDataset(dataset);
@@ -29,7 +30,7 @@ function validate(input: unknown): RouteInput {
     !Number.isFinite(origin.longitude) ||
     origin.longitude < 72.79 ||
     origin.longitude > 72.9 ||
-    !['walking', 'driving'].includes(String(value.mode)) ||
+    !isOneOf(['walking', 'driving'], value.mode) ||
     !Array.isArray(value.destinationIds) ||
     value.destinationIds.length < 1 ||
     value.destinationIds.length > 5 ||

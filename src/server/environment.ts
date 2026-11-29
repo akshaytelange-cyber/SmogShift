@@ -1,4 +1,5 @@
 import { localities } from '../domain/localities.ts';
+import { isOneOf } from '../domain/choices.ts';
 import { straightLineDistanceKm } from '../domain/places.ts';
 import type { Provider } from './gateway.ts';
 import { istDayPart, regionalWindow } from '../domain/forecast.ts';
@@ -16,7 +17,7 @@ function normalize(raw: unknown, locality: string, now: number) {
     data.error ||
     data.utc_offset_seconds !== 0 ||
     units.time !== 'unixtime' ||
-    !['μg/m³', 'µg/m³'].includes(String(units.pm2_5)) ||
+    !isOneOf(['μg/m³', 'µg/m³'], units.pm2_5) ||
     typeof data.latitude !== 'number' ||
     !Number.isFinite(data.latitude) ||
     data.latitude < 18 ||
