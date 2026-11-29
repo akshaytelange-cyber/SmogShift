@@ -9,6 +9,94 @@ SmogShift is a mobile-first web app for PromptWars Virtual Challenge 6. It helps
 - **LinkedIn post:** https://www.linkedin.com/feed/update/urn:li:activity:7532726272322527232/
 - **Status of each claim:** see [Verification status](#verification-status). Nothing below is described as working unless it has been checked.
 
+## Engineering quality and validation (V1.1)
+
+Measured on the release candidate; details, scope and raw numbers are in the [V1.1 quality report](docs/quality/V1.1_QUALITY_REPORT.md).
+
+| Check | Result |
+|---|---|
+| Automated tests | **68**: 56 Node tests ([tests/](tests)) and 12 browser/fixture tests ([tests/ui/](tests/ui)) |
+| Coverage of Node-tested modules | 99.92% lines; 93.31–93.42% branches (varies slightly by run). React components are exercised by the browser tests, not counted here |
+| Browser suite stability | 10 consecutive runs, all 12 tests passing |
+| Visual regression vs the submitted V1.0 | 22/22 states (11 desktop, 11 mobile) matched pixel-for-pixel in each of 3 strict comparison runs |
+| Accessibility (axe-core, WCAG 2.0–2.2 A/AA rules) | 0 violations across 10 page states, plus a settled scenario-chip audit |
+| TypeScript | `strict` plus 4 extra checks: `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, `noFallthroughCasesInSwitch` |
+| Formatting | Prettier; multi-statement source lines reduced from 105 to 0 |
+| Dependencies | No new runtime dependencies (runtime: React and React DOM only) |
+| Release checks | Format, typecheck, lint, production build and Worker dry run all pass |
+
+### Testing strategy
+
+| Layer | What is tested | Where |
+|---|---|---|
+| Domain logic | Forecast windows, place ranking, straight-line distance, reviewed guidance eligibility | [forecast](tests/forecast.test.ts), [places](tests/places.test.ts), [guidance](tests/guidance.test.ts), [routing](tests/routing.test.ts) |
+| Input and output validation | Request validation for all three features; Gemini output rejection (unknown actions, digits, medical or benefit claims); browser-side response shape checks | [input-validation](tests/input-validation.test.ts), [gemini](tests/gemini.test.ts), [response-validation](tests/response-validation.test.ts), [advice-client](tests/advice-client.test.ts) |
+| API and Worker integration | Full Worker requests against a real local D1, per feature | [journeys](tests/journeys.test.ts), [home-advisor](tests/home-advisor.test.ts), [outdoor](tests/outdoor.test.ts), [community](tests/community.test.ts), [worker-edges](tests/worker-edges.test.ts) |
+| Security and quotas | Signed sessions, origin checks, body limits, kill switch, persistent caps across restarts, concurrent reservations, UTC and rolling-day boundaries | [security](tests/security.test.ts), [foundation](tests/foundation.test.ts) |
+| Rendered browser interaction | Keyboard navigation and focus, validation messages, duplicate-submission prevention, stale responses discarded after reset, advisory editing | [app.ui.test.mjs](tests/ui/app.ui.test.mjs) via the [CDP harness](tests/ui/harness.mjs) |
+| Accessibility audits | axe-core on settled pages (after transitions finish), 320 px reflow check | [app.ui.test.mjs](tests/ui/app.ui.test.mjs) |
+| Visual regression | Baseline and candidate captured twice each in one browser; pass, fail or inconclusive with no pixel tolerance | [compare-rendering.mjs](scripts/compare-rendering.mjs) |
+| Fixture isolation and negative controls | Refuses a busy port and verifies that the served build matches the local build by SHA-256; impostor-server tests | [fixture-control.mjs](scripts/fixture-control.mjs), [fixture-isolation.ui.test.mjs](tests/ui/fixture-isolation.ui.test.mjs) |
+
+Reproduce (after `npm ci --ignore-scripts`):
+
+```powershell
+npm run format:check
+npm run typecheck
+npm run lint
+npm test                 # 56 Node tests
+npm run test:coverage    # Node built-in coverage
+npm run test:ui          # builds, then 12 browser/fixture tests in local headless Chrome
+npm run quality          # line density, complexity, TypeScript probes
+```
+
+Browser tests use a loopback fixture with synthetic data and a disposable database; they make no external API calls. The visual comparison takes two built checkouts: `node scripts/compare-rendering.mjs <baseline-dir> <candidate-dir> <output-dir>`.
+
+### Security
+
+- **Untrusted input:** every request field is validated on the server before any external call; request bodies are capped at 8 KB; user text is passed to the model as reported data, never as instructions.
+- **Sessions and origin:** HMAC-signed, `HttpOnly`, `Secure`, `SameSite=Strict` session cookies ([session.ts](src/server/session.ts)); writes require the exact same origin ([worker.ts](src/worker.ts)).
+- **Secrets:** server-side only (Cloudflare secret bindings); none are in the client bundle or Git history.
+- **Quota before calls:** each external call is reserved atomically in D1 first, with per-session, global and per-IP caps ([gateway.ts](src/server/gateway.ts), [ADR 0003](docs/adr/0003-persistent-reservation-before-external-calls.md)).
+- **Bounded providers:** Gemini output is capped at 2,048 tokens and requests at 16,000 bytes; redirects are not followed ([gemini.ts](src/server/gemini.ts)).
+- **Safe fallback:** a two-gate kill switch, fail-closed errors, and labelled reviewed guidance whenever AI is off, limited or returns invalid output.
+- **Headers:** strict Content Security Policy, `nosniff`, `no-referrer`, frame denial and a restrictive Permissions-Policy ([public/_headers](public/_headers)).
+- **V1.1 fix:** choice fields previously accepted values that merely *coerced* to a valid option (for example `activity: ["cooking"]`). [`isOneOf`](src/domain/choices.ts) now requires an actual string. Regression tests show that such input returns 400 with **zero provider calls and zero quota reservations** ([input-validation.test.ts](tests/input-validation.test.ts)).
+
+More detail: [docs/QUOTA_SECURITY.md](docs/QUOTA_SECURITY.md).
+
+### Code quality and maintainability
+
+- **Layered modules:** pure domain logic in [src/domain](src/domain); server features, providers, sessions and the quota gateway in [src/server](src/server); request orchestration in [src/worker.ts](src/worker.ts); browser API and response validation in [src/client](src/client); UI in [src/components](src/components).
+- **Configuration:** [tsconfig.json](tsconfig.json) (strict plus 4 extra checks, including `scripts/`), [eslint.config.js](eslint.config.js) (linting covers `src`, `tests`, `scripts` and `demo`), [.prettierrc.json](.prettierrc.json) (`npm run format:check`).
+- **Known limitation:** cyclomatic complexity is unchanged in V1.1. The Worker request handler and quota gateway were deliberately not refactored, to protect the security core.
+
+### Efficiency
+
+- **Lightweight runtime:** React and React DOM only, served as static assets; one Worker on the free plan.
+- **Measured build sizes:** client JS 270,368 B (85.05 kB gzip), CSS 18,208 B (4.52 kB gzip), Worker upload 79.37 KiB (20.24 KiB gzip).
+- **Bounded external use:** forecast responses cached in D1 for 3 hours; Community makes no forecast call; each AI result costs exactly two counted Gemini requests; persistent caps stop calls when limits are reached.
+- **No speed claim:** no runtime performance benchmark was run.
+
+### Accessibility
+
+- **Navigation:** a skip link; focus moves to the new heading on each route change; radio groups use native keyboard behaviour.
+- **Names and messages:** feature cards are named from their visible text; validation messages are linked to their fields (`aria-describedby`) and announced in live regions; over-length text is marked `aria-invalid`.
+- **Layout and motion:** responsive down to a 320 CSS px viewport without horizontal scrolling; reduced-motion preference respected.
+- **Automated checks:** axe-core audits in the browser suite.
+- **Not yet verified manually:** 200% browser zoom review, screen-reader speech and OS reduced-motion behaviour. No full WCAG conformance is claimed.
+
+### Problem statement alignment
+
+| Challenge need | How SmogShift addresses it |
+|---|---|
+| Location- and lifestyle-sensitive outdoor decisions | **Outdoor Activity Planner:** area, activity, time range, travel mode and radius produce precautions, a comparatively lower-PM2.5 window when the forecast supports one, and nearby mapped open spaces |
+| Indoor improvement actions | **Smart Home Air Advisor:** activity- and equipment-aware reviewed actions, plus an airing-out window from the regional forecast |
+| Community action and sustainable alternatives | **Community Clean Air Assistant:** reviewed actions and an editable advisory for construction dust, waste burning, vehicle idling and cleaning dust |
+| Genuine GenAI assistance with clear explanations | Gemini chooses from pre-reviewed actions and explains why they fit the user's inputs; deterministic code owns every number, and validated output falls back to labelled guidance |
+
+Partially addressed, and stated as such: severe-smog classification and broader low-emission routine planning ([alignment review](.scratch/smogshift-mvp/ROBUSTNESS_ALIGNMENT_REVIEW.md)).
+
 ## The three features
 
 | Feature | What you give it | What you get |
@@ -85,9 +173,8 @@ Details: [docs/QUOTA_SECURITY.md](docs/QUOTA_SECURITY.md).
 
 What has been checked, and how, is recorded in the repository rather than claimed here:
 
-- Automated tests (52 at the final integration, commit d8d9fb9: quota concurrency, restarts, kill switch, input, output and browser-side response validation, journeys), strict typecheck, lint and a production build guard. Run `npm test`.
-- V1.1 candidate (not yet deployed): 56 Node tests plus 12 rendered browser tests (axe-core accessibility checks and fixture-isolation checks), Prettier formatting and a defect fix for non-string choice values. Before/after measurements: [docs/quality/V1.1_QUALITY_REPORT.md](docs/quality/V1.1_QUALITY_REPORT.md).
-- Production: version fd8d6e90 deployed 29 November 2026 from that commit; non-live smoke of all three features passed before live AI was re-enabled ([docs/DEPLOYMENT_RUNBOOK.md](docs/DEPLOYMENT_RUNBOOK.md)).
+- V1.1 (current): 68 automated tests (56 Node, 12 browser/fixture), Prettier formatting, stricter TypeScript checks, and a defect fix for non-string choice values. Before/after measurements: [docs/quality/V1.1_QUALITY_REPORT.md](docs/quality/V1.1_QUALITY_REPORT.md).
+- V1.0 (submitted first): 52 automated tests at the final integration (commit d8d9fb9), deployed as Worker version fd8d6e90; non-live smoke of all three features passed before live AI was re-enabled ([docs/DEPLOYMENT_RUNBOOK.md](docs/DEPLOYMENT_RUNBOOK.md)).
 - Alignment with the official problem statement, requirement by requirement, including the parts only partially addressed (severe-smog classification, broader low-emission routines): [.scratch/smogshift-mvp/ROBUSTNESS_ALIGNMENT_REVIEW.md](.scratch/smogshift-mvp/ROBUSTNESS_ALIGNMENT_REVIEW.md).
 - **Not claimed:** some live acceptance scenarios remain open because the agents did not bypass quota limits (Tickets 05, 10, 11), and three accessibility verifications were deferred by the owner until after submission (Ticket 12).
 - Live Gemini and forecast evidence, with token accounting: [docs/GEMINI_VALIDATION.md](docs/GEMINI_VALIDATION.md), [docs/FUNCTIONAL_AI_VALIDATION.md](docs/FUNCTIONAL_AI_VALIDATION.md), [docs/ENVIRONMENT_VALIDATION.md](docs/ENVIRONMENT_VALIDATION.md) and `.scratch/smogshift-mvp/evidence/`.
@@ -112,7 +199,7 @@ npm run dev:worker               # http://localhost:8787
 
 External APIs are off by default, so a fresh checkout shows labelled reviewed guidance. To try live AI locally, add your own Gemini key to `.dev.vars` and follow [docs/QUOTA_SECURITY.md](docs/QUOTA_SECURITY.md). Never commit `.dev.vars`.
 
-Checks: `npm run format:check`, `npm run typecheck`, `npm run lint`, `npm test`, `npm run test:coverage` and `npm run test:ui` (builds, then drives local Chrome against the synthetic fixture). `npm run quality` prints the engineering measurements. For UI hot reload, also run `npm run dev`.
+Checks: see [Testing strategy](#testing-strategy). For UI hot reload, also run `npm run dev`.
 
 `scripts/browser-fixture.ts` is a synthetic test server with a visible TEST FIXTURE banner. It is for regression testing only and is never deployed.
 
@@ -122,7 +209,7 @@ Production runs on Cloudflare Workers Free with D1 Free. Owner steps, kill switc
 
 ## How it was built
 
-Specification-driven, vertical-slice development with test-driven checks, by the project owner working with AI coding agents (OpenAI Codex as primary, Claude Code for review, deployment and documentation). Product brief, specification, tickets and decisions are in [docs](docs) and [.scratch/smogshift-mvp](.scratch/smogshift-mvp).
+Specification-driven, vertical-slice development with test-driven checks, by the project owner working with AI coding agents (OpenAI Codex as primary, Claude Code for review, deployment and documentation). For V1.1 the roles were reversed: Claude Code implemented the quality improvements and Codex validated them independently. Product brief, specification, tickets and decisions are in [docs](docs) and [.scratch/smogshift-mvp](.scratch/smogshift-mvp).
 
 See the [AI development journey](docs/AI_DEVELOPMENT_JOURNEY.md) for human and AI responsibilities, prompt evolution and verified limitations. The demo video was recorded by script against the deployed app with local Chrome ([demo/README.md](demo/README.md)); its narration was generated with Google AI Studio text-to-speech from an owner-approved script that matches the recorded results.
 
