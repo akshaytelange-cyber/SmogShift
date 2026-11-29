@@ -1,0 +1,13 @@
+# Formatting applies to code only. Documentation, evidence, data and generated output keep their exact bytes.
+dist/
+node_modules/
+.wrangler/
+.scratch/
+docs/
+public/
+migrations/
+demo/edits/
+**/*.md
+**/*.json
+**/*.html
+**/*.txt
