@@ -5,6 +5,56 @@ import { Miniflare,convertV4MiniflareOptions } from 'miniflare';
 import { createWorker } from '../src/worker.ts';
 import { createForecastProvider } from '../src/server/environment.ts';
 
+test('Outdoor counted prompts explain selected-mode emissions separately from exposure without changing preferences or precautions',async()=>{
+ const runtime=new Miniflare(convertV4MiniflareOptions({workers:[{modules:true,script:'export default {fetch(){return new Response("test");}}',compatibilityDate:'2026-11-28',d1Databases:['DB']}]}));
+ try{
+  const DB=await runtime.getD1Database('DB');
+  for(const file of ['0001-foundation.sql','0002-reservations.sql','0003-source-cache.sql'])await DB.exec(readFileSync('migrations/'+file,'utf8').replaceAll('\n',' '));
+  await DB.prepare("UPDATE app_settings SET value='true' WHERE key='external_api_enabled'").run();
+  const now=Date.UTC(2026,10,29,3),prompts:Record<string,unknown>[]=[],counted:Record<string,unknown>[]=[];let calls=0;
+  const air=createForecastProvider({now:()=>now,transport:async()=>Response.json({latitude:19.1,longitude:72.8,utc_offset_seconds:0,hourly_units:{time:'unixtime',pm2_5:'µg/m³'},hourly:{time:Array.from({length:25},(_,i)=>now/1000+i*3600),pm2_5:Array.from({length:25},(_,i)=>i<6?60:30)}})});
+  const app=createWorker({now:()=>now,providers:{air},gemini:{model:'gemini-3.5-flash-lite',apiKey:'fixture-only',prepare:()=>{throw new Error('Consumer owns prompt');},transport:async(url,init)=>{
+   calls++;const body=JSON.parse(String(init?.body));
+   if(String(url).endsWith(':countTokens')){counted.push(body.generateContentRequest);return Response.json({totalTokens:700});}
+   const task=JSON.parse(body.contents[0].parts[0].text);
+   const {model,...expected}=counted.at(-1)!;assert.equal(model,'models/gemini-3.5-flash-lite');assert.deepEqual(body,expected);
+   prompts.push(task.untrustedContext);
+   assert.equal(task.feature,'outdoor');assert.deepEqual(task.responseSchema.required,['feature','actionIds','explanation']);
+   return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify({feature:'outdoor',actionIds:['option-a'],explanation:'Synthetic fixture: respect the selected mode and confirm access without inferring route exposure.'})}]}}],usageMetadata:{promptTokenCount:700,candidatesTokenCount:30,totalTokenCount:730}});
+  }}});
+  const origin='https://smogshift.test',env={DB,SESSION_SECRET:'travel-impact-fixture-secret-at-least-32-characters',EXTERNAL_API_ENABLED:'true'};
+  const cookie=(await app.fetch(new Request(origin+'/api/session',{method:'POST',headers:{Origin:origin}}),env)).headers.get('Set-Cookie')!.split(';')[0];
+  const base={activity:'walking',locality:'bandra-west',radiusKm:5,start:new Date(now).toISOString(),end:new Date(now+12*3_600_000).toISOString()};
+  const send=async(mode:string)=>(await (await app.fetch(new Request(origin+'/api/outdoor',{method:'POST',headers:{Origin:origin,Cookie:cookie,'Content-Type':'application/json'},body:JSON.stringify({submissionId:crypto.randomUUID(),input:{...base,mode}})}),env)).json()).result;
+  const walking=await send('walking'),driving=await send('driving');
+  assert.equal(walking.generation,'ai');assert.equal(driving.generation,'ai');assert.equal(calls,4,'two separately counted request pairs, no retries');
+  for(const [index,result] of [walking,driving].entries()){
+   const prompt=prompts[index] as {input:{activity:string;mode:string;radius:string};travelImpact:{pollutionGeneration:string;personalExposure:string;suitability:string};instruction:string;precautions:unknown[]};
+   assert.deepEqual(result.input,{...base,mode:index===0?'walking':'driving'});
+   assert.deepEqual(prompt.input,{activity:'walking',mode:result.input.mode,radius:'wide'});
+   assert.ok(prompt.travelImpact,'reviewed impact reaches the generation prompt');
+   assert.match(prompt.travelImpact.personalExposure,/does not establish lower personal exposure or safe travel/i);
+   assert.match(prompt.travelImpact.suitability,/mobility needs, route distance and route exposure are unknown/i);
+   assert.match(prompt.travelImpact.suitability,/straight-line proximity is not route distance/i);
+   assert.match(prompt.instruction,/do not recommend switching to walking/i);
+   assert.match(prompt.instruction,/do not quantify emissions savings/i);
+   assert.match(prompt.instruction,/never claim a place has cleaner air/i);
+   assert.doesNotMatch(JSON.stringify(prompt),/\p{N}/u);
+   assert.deepEqual(prompt.precautions,[{id:'outdoor-options',title:'Consider a shorter outing, postponement or an appropriate indoor activity'}]);
+   assert.equal(result.precautions.actions[0].condition,'Indoor spaces are not automatically cleaner or accessible. Avoid assuming safety from any air-quality number; consider heat and necessary ventilation.');
+   assert.equal('travelImpact' in result,false,'response contract stays unchanged');
+  }
+  const walkingImpact=(prompts[0].travelImpact as {pollutionGeneration:string}).pollutionGeneration;
+  const drivingImpact=(prompts[1].travelImpact as {pollutionGeneration:string}).pollutionGeneration;
+  assert.match(walkingImpact,/walking itself produces no vehicle exhaust/i);
+  assert.match(drivingImpact,/combustion-powered driving produces exhaust/i);assert.match(drivingImpact,/power source is unknown/i);
+  assert.deepEqual(walking.precautions,driving.precautions);assert.deepEqual(walking.window,driving.window);
+  assert.deepEqual(walking.destinations.map((p:{id:string})=>p.id),driving.destinations.map((p:{id:string})=>p.id));
+  assert.ok(walking.destinations.every((p:{mapsUrl:string})=>p.mapsUrl.endsWith('travelmode=walking')));
+  assert.ok(driving.destinations.every((p:{mapsUrl:string})=>p.mapsUrl.endsWith('travelmode=driving')));
+ }finally{await runtime.dispose();}
+});
+
 test('Outdoor keeps an accepted start time when forecast retrieval advances the validation clock',async()=>{
  const runtime=new Miniflare(convertV4MiniflareOptions({workers:[{modules:true,script:'export default {fetch(){return new Response("test");}}',compatibilityDate:'2026-11-28',d1Databases:['DB']}]}));
  try{
