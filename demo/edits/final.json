@@ -1,0 +1,11 @@
+{
+  "footer": "Live deployed app\nsmogshift.akshaytelange.workers.dev",
+  "bitrate": 12000000,
+  "fadeMs": 350,
+  "items": [
+    { "type": "title", "ms": 3000, "subtitle": "Air-quality decisions for Mumbai. A live walkthrough of the deployed app." },
+    { "type": "take", "take": "take1", "from": 1000 },
+    { "type": "take", "take": "take2", "from": 1000 },
+    { "type": "title", "ms": 3500, "subtitle": "Gemini on Cloudflare Workers and D1, free plans, persistent quotas. smogshift.akshaytelange.workers.dev" }
+  ]
+}

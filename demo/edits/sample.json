@@ -1,0 +1,6 @@
+{
+  "footer": "Live deployed app\nsmogshift.akshaytelange.workers.dev",
+  "bitrate": 12000000,
+  "fadeMs": 350,
+  "items": [ { "type": "take", "take": "sample", "from": 1000 } ]
+}

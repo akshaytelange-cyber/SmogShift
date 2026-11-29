@@ -18,7 +18,7 @@ await chrome.client.send('Page.navigate', { url: `http://127.0.0.1:${server.addr
 await new Promise(r => setTimeout(r, 1500));
 console.log(await ev(`new Promise(r=>{const v=document.getElementById('v');const go=()=>{if(v.duration===Infinity){v.currentTime=1e9;v.ontimeupdate=()=>{v.ontimeupdate=null;r({duration:v.duration,w:v.videoWidth,h:v.videoHeight,fragmentedNoDuration:true});v.currentTime=0}}else r({duration:v.duration,w:v.videoWidth,h:v.videoHeight})};v.readyState>=1?go():v.onloadedmetadata=go})`));
 for (const t of times) {
-  const png = await ev(`new Promise(r=>{const v=document.getElementById('v');v.onseeked=()=>{const c=document.createElement('canvas');c.width=960;c.height=540;c.getContext('2d').drawImage(v,0,0,960,540);r(c.toDataURL('image/jpeg',0.85).split(',')[1])};v.currentTime=${t}})`);
+  const png = await ev(`new Promise(r=>{const v=document.getElementById('v');const grab=()=>{const c=document.createElement('canvas');c.width=960;c.height=540;c.getContext('2d').drawImage(v,0,0,960,540);r(c.toDataURL('image/jpeg',0.85).split(',')[1])};v.currentTime=0;v.play().then(()=>{const w=()=>v.currentTime>=${t}?(v.pause(),grab()):requestAnimationFrame(w);w()})})`);
   const out = join(resolve('demo/output'), `${basename(file).replace(/\.\w+$/, '')}-still-${t}s.jpg`); writeFileSync(out, Buffer.from(png, 'base64')); console.log(out);
 }
 await chrome.close(); server.close();

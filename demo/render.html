@@ -1,20 +1,24 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>SmogShift demo renderer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600;700&display=block">
 <style>html,body{margin:0;background:#000}canvas{display:block;width:960px;height:540px}</style></head>
 <body><canvas id="c" width="1920" height="1080"></canvas>
 <script type="module">
-// Plays recorded takes at their real timestamps onto a canvas, adds cursor, captions and cards,
-// and encodes with MediaRecorder. Frames are genuine screencast images; nothing is generated.
+// Plays recorded takes at their real timestamps into the left application area and draws a
+// contextual explanation panel on the right. App frames are genuine screencast images, scaled
+// uniformly; nothing is overlaid on the application except the cursor and a small click ring.
 const W = 1920, H = 1080, FPS = 30;
+const APP = { x: 0, y: 0, w: 1536, h: 1080 }, PANEL = { x: 1536, w: 384 };
+const C = { navy: '#1B2140', white: '#FFFFFF', body: 'rgba(255,255,255,0.86)', muted: 'rgba(255,255,255,0.55)', peach: '#F6B08E', tangerine: '#E8693F', rule: 'rgba(255,255,255,0.14)' };
 const canvas = document.getElementById('c'), g = canvas.getContext('2d');
 const edit = await (await fetch(new URLSearchParams(location.search).get('edit'))).json();
 const log = m => window.__log?.(String(m));
+await Promise.all(['700 40px "Bricolage Grotesque"', '400 26px Figtree', '600 18px Figtree', '700 18px Figtree'].map(f => document.fonts.load(f)));
 
-// Build the item list with absolute start times.
 const takes = {};
 for (const item of edit.items) if (item.type === 'take' && !takes[item.take]) {
   const tl = await (await fetch(`output/${item.take}/timeline.json`)).json();
-  takes[item.take] = { tl, scale: W / tl.view.width, cache: new Map() };
+  takes[item.take] = { tl, cache: new Map() };
 }
 let total = 0;
 for (const item of edit.items) {
@@ -39,42 +43,47 @@ function frameFor(take, t) {
 const lastAt = (list, t) => { let v = null; for (const e of list) { if (e.t <= t) v = e; else break; } return v; };
 
 function wrap(text, maxWidth) {
-  const words = text.split(' '), lines = []; let line = '';
-  for (const w of words) { const test = line ? line + ' ' + w : w; if (g.measureText(test).width > maxWidth && line) { lines.push(line); line = w; } else line = test; }
-  if (line) lines.push(line); return lines;
+  const out = [];
+  for (const para of String(text).split('\n')) {
+    let line = '';
+    for (const w of para.split(' ')) { const test = line ? line + ' ' + w : w; if (g.measureText(test).width > maxWidth && line) { out.push(line); line = w; } else line = test; }
+    out.push(line);
+  }
+  return out;
 }
-function caption(text) {
-  if (!text) return;
-  g.font = '600 40px "Segoe UI", system-ui, sans-serif';
-  const lines = wrap(text, W - 360), lh = 54, boxH = lines.length * lh + 44, y = H - boxH - 56;
-  g.fillStyle = 'rgba(17,24,39,0.86)'; roundRect(140, y, W - 280, boxH, 18); g.fill();
-  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'top';
-  lines.forEach((l, k) => g.fillText(l, W / 2, y + 22 + k * lh)); g.textAlign = 'left';
+function panel(cue, alpha = 1) {
+  const x = PANEL.x, pad = 40, tw = PANEL.w - pad * 2;
+  g.fillStyle = C.navy; g.fillRect(x, 0, PANEL.w, H);
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  // Wordmark
+  g.font = '700 30px "Bricolage Grotesque"'; g.fillStyle = C.white; g.fillText('smog', x + pad, 76);
+  g.fillStyle = C.peach; g.fillText('shift', x + pad + g.measureText('smog').width, 76);
+  g.fillStyle = C.rule; g.fillRect(x + pad, 104, tw, 1);
+  if (!cue) return;
+  g.globalAlpha = alpha;
+  let y = 168;
+  if (cue.section) { g.font = '700 17px Figtree'; g.fillStyle = C.muted; g.letterSpacing = '2px'; g.fillText(cue.section.toUpperCase(), x + pad, y); g.letterSpacing = '0px'; y += 54; }
+  if (cue.step) { g.font = '700 20px Figtree'; g.fillStyle = C.peach; g.letterSpacing = '2.5px'; g.fillText(cue.step.toUpperCase(), x + pad, y); g.letterSpacing = '0px'; y += 22; g.fillStyle = C.tangerine; g.fillRect(x + pad, y, 44, 4); y += 58; }
+  if (cue.title) { g.font = '700 42px "Bricolage Grotesque"'; g.fillStyle = C.white; for (const l of wrap(cue.title, tw)) { g.fillText(l, x + pad, y); y += 50; } y += 18; }
+  if (cue.body) { g.font = '400 26px Figtree'; g.fillStyle = C.body; for (const l of wrap(cue.body, tw)) { g.fillText(l, x + pad, y); y += 39; } }
+  g.globalAlpha = 1;
+  if (cue.footer !== false) { g.font = '500 17px Figtree'; g.fillStyle = C.muted; wrap(cue.footer || edit.footer || '', tw).forEach((l, k, a) => g.fillText(l, x + pad, H - 48 - (a.length - 1 - k) * 25)); }
 }
-function badge(text) {
-  if (!text) return;
-  g.font = '600 24px "Segoe UI", system-ui, sans-serif';
-  const w = g.measureText(text).width + 40;
-  g.fillStyle = 'rgba(17,24,39,0.78)'; roundRect((W - w) / 2, 22, w, 46, 23); g.fill();
-  g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(text, (W - w) / 2 + 20, 45);
-}
-function roundRect(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
 function cursor(x, y) {
-  g.save(); g.translate(x, y); g.scale(1.5, 1.5);
+  g.save(); g.translate(x, y); g.scale(1.25, 1.25);
   g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 24); g.lineTo(6.5, 18); g.lineTo(11, 28); g.lineTo(15, 26); g.lineTo(10.5, 16.5); g.lineTo(19, 16.5); g.closePath();
   g.fillStyle = '#111'; g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); g.fill(); g.restore();
 }
-function ripple(x, y, age) {
-  const k = age / 450; if (k < 0 || k > 1) return;
-  g.beginPath(); g.arc(x, y, 14 + 34 * k, 0, Math.PI * 2); g.strokeStyle = `rgba(234,88,12,${1 - k})`; g.lineWidth = 6; g.stroke();
+function ring(x, y, age) {
+  const k = age / 300; if (k < 0 || k > 1) return;
+  g.beginPath(); g.arc(x, y, 9 + 11 * k, 0, Math.PI * 2); g.strokeStyle = `rgba(232,105,63,${0.75 * (1 - k)})`; g.lineWidth = 3; g.stroke();
 }
 function card(item) {
-  g.fillStyle = '#f6f3ee'; g.fillRect(0, 0, W, H);
-  g.fillStyle = '#1b2440'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = '700 96px "Segoe UI", system-ui, sans-serif'; g.fillText(item.title || '', W / 2, H / 2 - 70);
-  g.font = '400 44px "Segoe UI", system-ui, sans-serif'; g.fillStyle = '#3d4663';
-  wrap(item.subtitle || '', W - 400).forEach((l, k) => g.fillText(l, W / 2, H / 2 + 40 + k * 60));
-  g.textAlign = 'left';
+  g.fillStyle = C.navy; g.fillRect(0, 0, W, H); g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.font = '700 110px "Bricolage Grotesque"'; const a = g.measureText('smog').width, b = g.measureText('shift').width;
+  g.fillStyle = C.white; g.textAlign = 'left'; g.fillText('smog', (W - a - b) / 2, H / 2 - 30); g.fillStyle = C.peach; g.fillText('shift', (W - a - b) / 2 + a, H / 2 - 30);
+  g.textAlign = 'center'; g.font = '400 40px Figtree'; g.fillStyle = C.body;
+  wrap(item.subtitle || '', 1300).forEach((l, k) => g.fillText(l, W / 2, H / 2 + 60 + k * 56)); g.textAlign = 'left';
 }
 
 function draw(T) {
@@ -82,24 +91,29 @@ function draw(T) {
   const local = T - item.start;
   if (item.type === 'title') card(item);
   else {
-    const take = takes[item.take], t = item.from + local, s = take.scale, tl = take.tl;
-    const bmp = frameFor(take, t); if (bmp) g.drawImage(bmp, 0, 0, W, H);
-    const c = lastAt(tl.cursor, t); if (c) { for (const k of tl.clicks) if (t >= k.t && t - k.t < 450) ripple(k.x * s, k.y * s, t - k.t); cursor(c.x * s, c.y * s); }
-    badge(item.badge ?? edit.badge);
-    caption(item.caption ?? lastAt(tl.captions, t)?.text);
+    const take = takes[item.take], t = item.from + local, tl = take.tl, s = APP.w / tl.view.width;
+    g.fillStyle = '#fff'; g.fillRect(APP.x, APP.y, APP.w, APP.h);
+    const bmp = frameFor(take, t); if (bmp) g.drawImage(bmp, APP.x, APP.y, APP.w, APP.w * bmp.height / bmp.width);
+    const c = lastAt(tl.cursor, t);
+    if (c) { for (const k of tl.clicks) if (t >= k.t && t - k.t < 300) ring(k.x * s, k.y * s, t - k.t); cursor(c.x * s, c.y * s); }
+    const cue = item.cue || lastAt(tl.cues, t);
+    panel(cue, item.cue ? 1 : Math.min(1, (t - (cue?.t ?? 0)) / 250));
   }
-  const fade = 300, edge = Math.min(local, item.ms - local);
-  if (edit.fades !== false && edge < fade) { g.fillStyle = `rgba(0,0,0,${0.6 * (1 - edge / fade)})`; g.fillRect(0, 0, W, H); }
+  const fade = edit.fadeMs ?? 350, edge = Math.min(local, item.ms - local);
+  if (edge < fade) { g.fillStyle = `rgba(0,0,0,${0.55 * (1 - edge / fade)})`; g.fillRect(0, 0, W, H); }
 }
 
-// Warm the first frames, then record in real time.
 for (const t of Object.values(takes)) for (let i = 0; i < 12; i++) want(t, i);
+const at = new URLSearchParams(location.search).get('at');
+if (at !== null) { for (const T of at.split(',').map(Number)) { draw(T); await new Promise(r => setTimeout(r, 1200)); draw(T); window.__still(canvas.toDataURL('image/jpeg', 0.85).split(',')[1]); } window.__done('stills'); throw new Error('stills only'); }
 await new Promise(r => setTimeout(r, 1500));
 const types = ['video/mp4;codecs=avc1.640028', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9'];
 const mimeType = types.find(t => MediaRecorder.isTypeSupported(t));
 log(`mime ${mimeType}`);
-const stream = canvas.captureStream(FPS);
-const rec = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: edit.bitrate || 12_000_000 });
+// Warm up the H.264 encoder (it drops roughly the first three seconds after its first start).
+await new Promise(res => { const warm = new MediaRecorder(canvas.captureStream(FPS), { mimeType }); let n = 0; const iv = setInterval(() => { draw(n++ * 33 % 500); }, 33); warm.onstop = () => { clearInterval(iv); res(); }; warm.start(); setTimeout(() => warm.stop(), 4000); });
+log('encoder warmed');
+const rec = new MediaRecorder(canvas.captureStream(FPS), { mimeType, videoBitsPerSecond: edit.bitrate || 12_000_000 });
 rec.ondataavailable = async e => { if (e.data.size) { const b = new Uint8Array(await e.data.arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); window.__chunk(btoa(s)); } };
 rec.onstop = () => setTimeout(() => window.__done(mimeType), 500);
 draw(0); rec.start(1000);

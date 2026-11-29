@@ -18,7 +18,7 @@ export async function launchChrome({ profileDir, headless = true, width = 1280, 
   const before = existsSync(portFile) ? readFileSync(portFile, 'utf8') : '';
   const proc = spawn(CHROME, args, { stdio: 'ignore' });
   let port;
-  for (let i = 0; i < 100 && !port; i++) {
+  for (let i = 0; i < 300 && !port; i++) {
     await sleep(100);
     if (existsSync(portFile)) { const text = readFileSync(portFile, 'utf8'); if (text && text !== before) port = Number(text.split('\n')[0]); }
   }

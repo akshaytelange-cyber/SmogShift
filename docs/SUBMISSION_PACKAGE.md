@@ -126,3 +126,19 @@ Why 65 minutes: the session allows 5 requests per rolling 60 minutes and each re
 Narration: use section 4 of SUBMISSION_PACKAGE.md, dropping the Home cooking update and saying the Previous choices line over the unsubmitted change.
 
 Before take 1 (owner-approved step 8 only): enable both gates; `/api/health` → `enabled`; one live check and a kill-switch rehearsal from a **different** browser (the agent's in-app browser), which spends 2 global requests and none of the recording session's allowance.
+
+## Automated recording (owner accepted the proof of concept, 29 November)
+
+Tooling: `demo/` (local Chrome and Node only; see demo/README.md). Layout 80:20: the app at its desktop width (1088 CSS px, the tablet layout starts below 1041) scaled uniformly into 1536×1080, and a contextual navy panel (#1B2140, peach accents, Bricolage Grotesque/Figtree) in the right 384 px. 85:15 would leave a 288 px panel (about 18 characters a line at readable size) or force the tablet layout, so 80:20 is used for readability. Nothing is overlaid on the app except the cursor and a small click ring.
+
+Scripts: `demo/scenarios/take1-outdoor.mjs` (intro, empty-activity refusal, Walking at 5 km, evidence and limits, Children's play update) and `take2-home-community.mjs` (Home airing out, Previous choices label, 501-character refusal, construction dust advisory edit and copy, closing panel). Panel copy is chosen from what the page actually shows (AI, labelled fallback, limit or error). Both were rehearsed end to end on 29 November against a local Worker with dispatch off (fresh local secret, no provider key): no errors; both edge cases sent no request.
+
+Live run (owner approval required for each take; same profile for both):
+
+```powershell
+node demo/record.mjs take1-outdoor take1 --profile=recording --allow-ai
+node demo/record.mjs take2-home-community take2 --profile=recording --allow-ai
+node demo/render.mjs final
+```
+
+Take 2 starts at least 65 minutes after take 1's first submission. Output: `demo/output/final.mp4` (1920×1080 H.264, expected about 2.5 minutes). Quota at preparation: production reservations are the 2 requests of the 07:21 IST live check in the agent's in-app browser session; the `recording` profile has made no request, so it has its full 5 per hour and 10 per rolling 24 hours (takes use 4 + 4, leaving one recovery pair), and the global ledger has 98 of 100 left for the UTC day.
