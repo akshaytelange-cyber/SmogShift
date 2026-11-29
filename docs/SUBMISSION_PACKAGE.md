@@ -124,6 +124,22 @@ Check before posting: every claim matches the deployed build; replace `<link>`s;
 
 Latest safe times, if Codex finishes late: start take 1 by about 19:00 IST, so take 2 can start by about 20:05 and rendering and review finish by about 21:00, leaving time to upload, publish and submit. The session allows only 5 requests (2 AI results) per hour, so all four AI results cannot be recorded in one take. If take 1 starts too late for take 2, the owner decides on a fallback, for example the live Outdoor pair plus Home and Community shown with their labelled reviewed guidance.
 
+## Official submission form (owner-verified, 29 November)
+
+All seven fields are mandatory. The LinkedIn post and fields 5 and 6 are prepared by the owner; the agent does not redraft them.
+
+| # | Field | Value or source | Status |
+|---|---|---|---|
+| 1 | Challenge | Challenge 6: Urban Air Quality Assistant | Ready |
+| 2 | Public GitHub repository link | Exactly one branch (`main`), public, strictly below 10 MB | Pending publication approval |
+| 3 | Project deployed link | https://smogshift.akshaytelange.workers.dev (version fd8d6e90) | Ready |
+| 4 | Project demo video | Unlisted YouTube or publicly accessible Google Drive; plays signed out | Pending recording, render, upload |
+| 5 | Changes/updates in the deployed version (max 1,024 characters) | Owner-prepared | Owner: check length and that claims match the deployed build |
+| 6 | GenAI services used and where (max 1,024 characters) | Owner-prepared | Owner: check length and claims (Gemini 3.5 Flash Lite at runtime; AI coding agents during development) |
+| 7 | LinkedIn post URL | Owner-prepared and published | Pending owner publication |
+
+Attempts: maximum three, 0 used (owner-confirmed). Only the final submission counts; never submit as a test. Before submitting: repository public with exactly one branch, size check passed, deployed link and video open signed out, LinkedIn post visible.
+
 ## Owner decision, 29 November about 07:20 IST: record earlier today (supersedes the evening schedule)
 
 Production, not the local validation ledger, supplies the recording, finishing well before Codex resumes local live validation at 19:31 IST so the two never run live AI at the same time. Content follows docs/FINAL_ACCEPTANCE_PLAN.md: **four AI results = 8 Gemini requests**, leaving one recovery pair inside the session's 10 per rolling 24 h. Times are relative to T, the first AI submission in take 1 (suggested T about 10:00 IST, after step 8 and its checks).
