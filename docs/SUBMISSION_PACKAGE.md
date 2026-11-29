@@ -71,9 +71,13 @@ If any result shows "Reviewed general guidance" instead of AI, say: "This is the
 >
 > **Thought process.** I designed for honesty and zero cost: a 45 km model estimate is labelled as one, not a station reading; no invented travel times or indoor AQI; persistent per-user and global caps, a kill switch and no paid fallback.
 >
-> **Building with AI agents.** I worked spec-first in vertical slices with OpenAI Codex as the main coding agent and Claude Code for review, deployment and documentation, with tests guarding quotas, security and AI output.
+> **Building with AI agents.** I worked spec-first in vertical slices with OpenAI Codex as the main coding agent and Claude Code for review, deployment, documentation and a scripted demo recording. The agents worked under written guardrails: no spend, no fabricated data, explicit approval before deploying or using live AI, and never bypassing their own quota limits, even when that left some live tests unfinished.
 >
-> App: <link> · Code: <link> · Demo: <link>
+> **What I'd do next.** Official station observations and in-app routing, once their data terms and accuracy are verified, and more cities beyond Mumbai.
+>
+> App: https://smogshift.akshaytelange.workers.dev · Code: <GitHub link> · Demo: <video link> · How it was built: docs/AI_DEVELOPMENT_JOURNEY.md
+>
+> #GenAI #Gemini #CloudflareWorkers #AirQuality #Mumbai
 
 Check before posting: every claim matches the deployed build; replace `<link>`s; add a screenshot or the video.
 
@@ -90,24 +94,34 @@ Check before posting: every claim matches the deployed build; replace `<link>`s;
 
 | Claim | Evidence |
 |---|---|
-| Persistent quotas, kill switch, fail closed | `tests/` (43 tests), [QUOTA_SECURITY.md](QUOTA_SECURITY.md), ADR 0003 |
+| Persistent quotas, kill switch, fail closed | `tests/` (44 tests), [QUOTA_SECURITY.md](QUOTA_SECURITY.md), ADR 0003 |
 | Gemini token accounting and structured output | [GEMINI_VALIDATION.md](GEMINI_VALIDATION.md), `.scratch/smogshift-mvp/evidence/gemini-validation.json` |
 | Live AI results per feature | `.scratch/smogshift-mvp/evidence/home-live.json`, `community-*.json`, `outdoor-live.json` (see each file's review status) |
 | Real regional forecast | [ENVIRONMENT_VALIDATION.md](ENVIRONMENT_VALIDATION.md), `evidence/forecast-validation.json` |
 | Real places data and licence | [DESTINATION_VALIDATION.md](DESTINATION_VALIDATION.md), `public/data/` |
 | Browser, mobile and accessibility checks | [BROWSER_VALIDATION.md](BROWSER_VALIDATION.md), [QUALITY_VALIDATION.md](QUALITY_VALIDATION.md) |
 | No secrets in source or history | `evidence/privacy-audit.json`, runbook preflight section |
-| Deployment and operations | [DEPLOYMENT_RUNBOOK.md](DEPLOYMENT_RUNBOOK.md) (production smoke results to be added after deploy) |
+| Deployment and operations | [DEPLOYMENT_RUNBOOK.md](DEPLOYMENT_RUNBOOK.md) (deployment record, smoke results, kill switch, rollback) |
+| Production live AI and kill switch | `.scratch/smogshift-mvp/evidence/production-enable-check.json` |
+| How AI agents built it | [AI_DEVELOPMENT_JOURNEY.md](AI_DEVELOPMENT_JOURNEY.md) |
+| Demo recording method | [demo/README.md](../demo/README.md) |
 
-## 8. Final pre-submit checks
+## 8. Final pre-submit checks (status 29 November, 08:30 IST)
 
-- [ ] App URL works in incognito on desktop and phone; `/api/health` shows `database: ready`.
-- [ ] Video under 4:00, all three features, at least one AI change shown, edge cases shown, captions or transcript.
-- [ ] Video link plays in incognito.
-- [ ] Repository public and under 10 MB; README links filled in.
-- [ ] LinkedIn post live.
-- [ ] Competition form submitted; confirmation recorded in Ticket 14 (no secrets).
-- [ ] After the competition: consider running the kill switch (runbook step 9) to stop external calls.
+- [x] App deployed on Workers Free with D1 Free; `/api/health` ready; live AI enabled under existing caps; kill switch rehearsed.
+- [x] README, AI development journey, runbook, LinkedIn draft and evidence index prepared.
+- [x] Recording tooling, frozen video design and both take scripts rehearsed locally (no production requests).
+- [ ] Codex's response-validation fix and assessment complete; owner approves the final application version.
+- [ ] If the app changed: owner-approved merge and redeploy, then dispatch-off smoke and health check.
+- [ ] Owner approves live recording; take 1, then take 2 at least 65 minutes later; render; review stills.
+- [ ] Phone check of the deployed app (incognito).
+- [ ] Video uploaded (unlisted YouTube or public Drive) with captions or transcript; plays in incognito.
+- [ ] Licence chosen; repository published (owner approval); under 10 MB; README links filled in.
+- [ ] LinkedIn post published by the owner.
+- [ ] Competition form submitted before 23:59 IST; confirmation recorded in Ticket 14 (no secrets).
+- [ ] Afterwards: `npx wrangler logout`; decide whether to keep live AI on or use the kill switch.
+
+Latest safe times, if Codex finishes late: start take 1 by about 19:00 IST, so take 2 can start by about 20:05 and rendering and review finish by about 21:00, leaving time to upload, publish and submit. The session allows only 5 requests (2 AI results) per hour, so all four AI results cannot be recorded in one take. If take 1 starts too late for take 2, the owner decides on a fallback, for example the live Outdoor pair plus Home and Community shown with their labelled reviewed guidance.
 
 ## Owner decision, 29 November about 07:20 IST: record earlier today (supersedes the evening schedule)
 

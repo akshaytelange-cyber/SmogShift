@@ -28,6 +28,11 @@ export default async function take2(d) {
     d.panel({ section: H, step: '03 / Result', title: 'Practical steps, explained', body: 'Reviewed steps with a labelled AI explanation. Indoor air is never claimed as measured.' });
     await d.scrollTo('text=AI explanation for your choices', 0.3); await d.sleep(6500);
   } else { d.panel(fallbackCue(H, home)); await d.sleep(4000); }
+  if (await d.has('Reduce avoidable indoor pollution sources first')) {
+    const free = await d.has('No purchase needed');
+    d.panel({ section: H, step: 'Indoor air', title: 'Start with the source', body: `Cut avoidable indoor sources and keep necessary ventilation${free ? '. No purchase needed.' : '.'}` });
+    await d.scrollTo('text=Reduce avoidable indoor pollution sources first', 0.35); await d.sleep(4000);
+  }
 
   d.panel({ section: H, step: 'Inputs changed', title: 'Results stay honest', body: 'Changing an input without updating labels the earlier result as previous choices.' });
   await d.click('text=Cooking', { after: 400 });
@@ -58,6 +63,10 @@ export default async function take2(d) {
     d.panel({ section: C, step: '03 / Result', title: 'Who can act', body: 'Actions you can take and requests for the responsible party, with an AI explanation.' });
     await d.scrollTo('text=AI explanation for your choices', 0.3); await d.sleep(5500);
   } else { d.panel(fallbackCue(C, community)); await d.sleep(4000); }
+  if (await d.has('Ask the contractor to contain dusty materials')) {
+    d.panel({ section: C, step: 'Direct impact', title: 'Fix it at the source', body: 'Covering materials and controlled dampening can reduce dust becoming airborne. The request goes to the party who can act.' });
+    await d.scrollTo('text=Ask the contractor to contain dusty materials', 0.35); await d.sleep(4000);
+  }
   if (await d.has('Advisory — edit before sharing')) {
     d.panel({ section: C, step: '03 / Result', title: 'Edit, copy, share yourself', body: 'The advisory is editable. Copy it and send it through your own channel.' });
     await d.scrollTo('label=Advisory', 0.4);
