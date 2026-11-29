@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useId } from 'react';
 import type { outdoorPlan } from '../server/outdoor.ts';
 import { sources } from '../domain/guidance.ts';
 import { requestAdvice, adviceError } from '../client/advice.ts';
@@ -31,7 +31,9 @@ export function Outdoor({ locality, resetVersion }: { locality: string; resetVer
     [status, setStatus] = useState(''),
     [result, setResult] = useState<Result | null>(null),
     [submitted, setSubmitted] = useState(''),
-    [expanded, setExpanded] = useState(false);
+    [expanded, setExpanded] = useState(false),
+    [checked, setChecked] = useState(false);
+  const statusId = useId();
   const lock = useRef(false),
     sequence = useRef(0);
   useEffect(() => {
@@ -47,6 +49,7 @@ export function Outdoor({ locality, resetVersion }: { locality: string; resetVer
     setStatus('');
     setSubmitted('');
     setExpanded(false);
+    setChecked(false);
   }, [resetVersion]);
   const input = {
     locality,
@@ -60,6 +63,7 @@ export function Outdoor({ locality, resetVersion }: { locality: string; resetVer
     event.preventDefault();
     if (lock.current) return;
     if (!activity || !locality) {
+      setChecked(true);
       setStatus('Choose a Mumbai area above and an activity first.');
       return;
     }
@@ -95,7 +99,10 @@ export function Outdoor({ locality, resetVersion }: { locality: string; resetVer
       image={park}
     >
       <form className="journey-form" onSubmit={submit} aria-busy={busy}>
-        <fieldset className="choice-grid">
+        <fieldset
+          className="choice-grid"
+          aria-describedby={checked && !activity ? statusId : undefined}
+        >
           <legend>What would you like to do?</legend>
           {activities.map(([id, label]) => (
             <label className="scenario-choice" key={id}>
@@ -160,7 +167,7 @@ export function Outdoor({ locality, resetVersion }: { locality: string; resetVer
         <button type="submit" className="primary" disabled={busy}>
           {busy ? 'Preparing your plan…' : result ? 'Update plan' : 'Find places and times'}
         </button>
-        <p className="request-status" role="status">
+        <p className="request-status" role="status" id={statusId}>
           {status}
         </p>
       </form>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useId } from 'react';
 import type { GuidancePlan } from '../domain/guidance.ts';
 import { requestAdvice, adviceError } from '../client/advice.ts';
 import { Journey, ResultHeader, ActionList, EmptyAdvice, AiExplanation } from './Journey.tsx';
@@ -37,7 +37,9 @@ export function Community({ resetVersion }: { resetVersion: number }) {
     [edited, setEdited] = useState(false),
     [busy, setBusy] = useState(false),
     [status, setStatus] = useState(''),
-    [copyStatus, setCopyStatus] = useState('');
+    [copyStatus, setCopyStatus] = useState(''),
+    [checked, setChecked] = useState(false);
+  const statusId = useId();
   const editedLatest = useRef(false),
     lock = useRef(false),
     sequence = useRef(0),
@@ -56,6 +58,7 @@ export function Community({ resetVersion }: { resetVersion: number }) {
     setReplacement(null);
     setEdited(false);
     setStatus('');
+    setChecked(false);
   }, [resetVersion]);
   const normalized = description.replace(/\r\n?/g, '\n'),
     count = [...normalized].length;
@@ -64,10 +67,12 @@ export function Community({ resetVersion }: { resetVersion: number }) {
     (result.input.scenario !== scenario ||
       result.input.description !== normalized ||
       result.input.role !== (role || null));
+  const descriptionMissing = checked && !normalized.trim();
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (lock.current) return;
     if (!scenario || !normalized.trim() || count > 500) {
+      setChecked(true);
       setStatus('Choose a scenario and describe it in up to 500 characters.');
       return;
     }
@@ -124,7 +129,10 @@ export function Community({ resetVersion }: { resetVersion: number }) {
       image={noticeboard}
     >
       <form className="journey-form" onSubmit={submit} aria-busy={busy}>
-        <fieldset className="choice-grid">
+        <fieldset
+          className="choice-grid"
+          aria-describedby={checked && !scenario ? statusId : undefined}
+        >
           <legend>What is happening?</legend>
           {scenarios.map(([id, label]) => (
             <label className="scenario-choice" key={id}>
@@ -145,7 +153,9 @@ export function Community({ resetVersion }: { resetVersion: number }) {
             value={description}
             onChange={(event) => setDescription(event.target.value.replace(/\r\n?/g, '\n'))}
             rows={4}
-            aria-describedby="description-count"
+            aria-describedby={
+              descriptionMissing ? `description-count ${statusId}` : 'description-count'
+            }
             aria-invalid={count > 500}
             placeholder={
               prompts[scenario] ?? 'Choose a scenario, then briefly describe the concern.'
@@ -172,7 +182,7 @@ export function Community({ resetVersion }: { resetVersion: number }) {
         <button className="primary" disabled={busy} type="submit">
           {busy ? 'Creating your plan…' : result ? 'Update action plan' : 'Create an action plan'}
         </button>
-        <p className="request-status" role="status">
+        <p className="request-status" role="status" id={statusId}>
           {status}
         </p>
       </form>

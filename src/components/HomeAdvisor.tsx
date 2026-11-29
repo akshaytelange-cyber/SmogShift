@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useId } from 'react';
 import type { GuidancePlan } from '../domain/guidance.ts';
 import type { environmentalContext, forecastWindow } from '../server/environment.ts';
 import { requestAdvice, adviceError } from '../client/advice.ts';
@@ -53,7 +53,9 @@ export function HomeAdvisor({
     [sensitivity, setSensitivity] = useState('unknown'),
     [result, setResult] = useState<Result | null>(null),
     [status, setStatus] = useState(''),
-    [busy, setBusy] = useState(false);
+    [busy, setBusy] = useState(false),
+    [checked, setChecked] = useState(false);
+  const statusId = useId();
   const lock = useRef(false),
     sequence = useRef(0);
   useEffect(() => {
@@ -65,6 +67,7 @@ export function HomeAdvisor({
     setSensitivity('unknown');
     setResult(null);
     setStatus('');
+    setChecked(false);
   }, [resetVersion]);
   const equipment = household[activity]?.items ?? [],
     equipmentKnown = household[activity]?.known ?? false;
@@ -88,6 +91,7 @@ export function HomeAdvisor({
     event.preventDefault();
     if (lock.current) return;
     if (!activity) {
+      setChecked(true);
       setStatus('Choose a household activity first.');
       return;
     }
@@ -120,7 +124,10 @@ export function HomeAdvisor({
       image={kitchen}
     >
       <form className="journey-form" onSubmit={submit} aria-busy={busy}>
-        <fieldset className="choice-grid">
+        <fieldset
+          className="choice-grid"
+          aria-describedby={checked && !activity ? statusId : undefined}
+        >
           <legend>What would you like help with?</legend>
           {activities.map(([id, label]) => (
             <label className="scenario-choice" key={id}>
@@ -188,7 +195,7 @@ export function HomeAdvisor({
         <button type="submit" className="primary" disabled={busy}>
           {busy ? 'Preparing advice…' : result ? 'Update advice' : 'Get home air advice'}
         </button>
-        <p className="request-status" role="status">
+        <p className="request-status" role="status" id={statusId}>
           {status}
         </p>
       </form>
