@@ -1,5 +1,5 @@
 {
-  "commit": "3d66b2b",
+  "commit": "d28bb68",
   "areas": {
     "src": {
       "files": 25,
@@ -9,18 +9,18 @@
       "over160": 19
     },
     "tests": {
-      "files": 18,
-      "lines": 3750,
+      "files": 19,
+      "lines": 3897,
       "maxLength": 161,
       "over120": 28,
       "over160": 1
     },
     "scripts": {
-      "files": 12,
-      "lines": 1195,
+      "files": 13,
+      "lines": 1431,
       "maxLength": 639,
-      "over120": 15,
-      "over160": 5
+      "over120": 18,
+      "over160": 6
     },
     "demo": {
       "files": 15,
@@ -82,7 +82,7 @@
       ]
     },
     "tooling": {
-      "complexityOver10": 4,
+      "complexityOver10": 5,
       "maxComplexity": 15,
       "multiStatementLines": 4,
       "functionsOver60Lines": 5,
@@ -100,14 +100,19 @@
           "value": 15
         },
         {
-          "file": "scripts/compare-rendering.mjs",
-          "line": 45,
-          "value": 14
-        },
-        {
           "file": "scripts/browser-fixture.ts",
           "line": 163,
           "value": 12
+        },
+        {
+          "file": "scripts/compare-rendering.mjs",
+          "line": 78,
+          "value": 11
+        },
+        {
+          "file": "scripts/fixture-control.mjs",
+          "line": 112,
+          "value": 11
         }
       ]
     }

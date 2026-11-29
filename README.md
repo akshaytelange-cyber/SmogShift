@@ -86,7 +86,7 @@ Details: [docs/QUOTA_SECURITY.md](docs/QUOTA_SECURITY.md).
 What has been checked, and how, is recorded in the repository rather than claimed here:
 
 - Automated tests (52 at the final integration, commit d8d9fb9: quota concurrency, restarts, kill switch, input, output and browser-side response validation, journeys), strict typecheck, lint and a production build guard. Run `npm test`.
-- V1.1 candidate (not yet deployed): 56 Node tests plus 8 rendered browser tests with axe-core accessibility checks, Prettier formatting and a defect fix for non-string choice values. Before/after measurements: [docs/quality/V1.1_QUALITY_REPORT.md](docs/quality/V1.1_QUALITY_REPORT.md).
+- V1.1 candidate (not yet deployed): 56 Node tests plus 12 rendered browser tests (axe-core accessibility checks and fixture-isolation checks), Prettier formatting and a defect fix for non-string choice values. Before/after measurements: [docs/quality/V1.1_QUALITY_REPORT.md](docs/quality/V1.1_QUALITY_REPORT.md).
 - Production: version fd8d6e90 deployed 29 November 2026 from that commit; non-live smoke of all three features passed before live AI was re-enabled ([docs/DEPLOYMENT_RUNBOOK.md](docs/DEPLOYMENT_RUNBOOK.md)).
 - Alignment with the official problem statement, requirement by requirement, including the parts only partially addressed (severe-smog classification, broader low-emission routines): [.scratch/smogshift-mvp/ROBUSTNESS_ALIGNMENT_REVIEW.md](.scratch/smogshift-mvp/ROBUSTNESS_ALIGNMENT_REVIEW.md).
 - **Not claimed:** some live acceptance scenarios remain open because the agents did not bypass quota limits (Tickets 05, 10, 11), and three accessibility verifications were deferred by the owner until after submission (Ticket 12).
