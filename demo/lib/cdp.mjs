@@ -1,0 +1,49 @@
+// Minimal Chrome DevTools Protocol client using Node's built-in WebSocket.
+// Launches the locally installed Google Chrome; no third-party packages.
+import { spawn } from 'node:child_process';
+import { existsSync, readFileSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
+
+export const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+
+export async function launchChrome({ profileDir, headless = true, width = 1280, height = 720, extraArgs = [] }) {
+  mkdirSync(profileDir, { recursive: true });
+  const portFile = join(profileDir, 'DevToolsActivePort');
+  const args = [
+    `--user-data-dir=${profileDir}`, '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check',
+    '--disable-extensions', '--disable-sync', '--disable-background-networking', '--metrics-recording-only',
+    '--hide-scrollbars', `--window-size=${width},${height}`, ...(headless ? ['--headless=new'] : []), ...extraArgs, 'about:blank',
+  ];
+  const before = existsSync(portFile) ? readFileSync(portFile, 'utf8') : '';
+  const proc = spawn(CHROME, args, { stdio: 'ignore' });
+  let port;
+  for (let i = 0; i < 100 && !port; i++) {
+    await sleep(100);
+    if (existsSync(portFile)) { const text = readFileSync(portFile, 'utf8'); if (text && text !== before) port = Number(text.split('\n')[0]); }
+  }
+  if (!port) { proc.kill(); throw new Error('Chrome did not expose a DevTools port'); }
+  const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+  const page = targets.find(t => t.type === 'page');
+  const client = await connect(page.webSocketDebuggerUrl);
+  return { proc, port, client, async close() { try { await client.send('Browser.close'); } catch { proc.kill(); } } };
+}
+
+export function connect(url) {
+  return new Promise((resolve, reject) => {
+    const ws = new WebSocket(url);
+    let id = 0; const pending = new Map(); const listeners = new Map();
+    ws.onmessage = event => {
+      const msg = JSON.parse(event.data);
+      if (msg.id && pending.has(msg.id)) {
+        const { res, rej } = pending.get(msg.id); pending.delete(msg.id);
+        msg.error ? rej(new Error(`${msg.error.message}`)) : res(msg.result);
+      } else if (msg.method) (listeners.get(msg.method) || []).forEach(fn => fn(msg.params));
+    };
+    ws.onerror = reject;
+    ws.onopen = () => resolve({
+      send(method, params = {}) { return new Promise((res, rej) => { const n = ++id; pending.set(n, { res, rej }); ws.send(JSON.stringify({ id: n, method, params })); }); },
+      on(method, fn) { if (!listeners.has(method)) listeners.set(method, []); listeners.get(method).push(fn); },
+    });
+  });
+}

@@ -1,0 +1,9 @@
+{
+  "badge": "Live deployed app · proof of concept, no forms submitted",
+  "bitrate": 12000000,
+  "items": [
+    { "type": "title", "ms": 3500, "title": "SmogShift", "subtitle": "Recording proof of concept: home screen and feature navigation on the deployed app" },
+    { "type": "take", "take": "poc" },
+    { "type": "title", "ms": 3000, "title": "End of proof of concept", "subtitle": "No form was submitted and no AI request was made" }
+  ]
+}

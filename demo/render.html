@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SmogShift demo renderer</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:960px;height:540px}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+// Plays recorded takes at their real timestamps onto a canvas, adds cursor, captions and cards,
+// and encodes with MediaRecorder. Frames are genuine screencast images; nothing is generated.
+const W = 1920, H = 1080, FPS = 30;
+const canvas = document.getElementById('c'), g = canvas.getContext('2d');
+const edit = await (await fetch(new URLSearchParams(location.search).get('edit'))).json();
+const log = m => window.__log?.(String(m));
+
+// Build the item list with absolute start times.
+const takes = {};
+for (const item of edit.items) if (item.type === 'take' && !takes[item.take]) {
+  const tl = await (await fetch(`output/${item.take}/timeline.json`)).json();
+  takes[item.take] = { tl, scale: W / tl.view.width, cache: new Map() };
+}
+let total = 0;
+for (const item of edit.items) {
+  if (item.type === 'take') { const tl = takes[item.take].tl; item.from ??= 0; item.to ??= tl.durationMs; item.ms = item.to - item.from; }
+  item.start = total; total += item.ms;
+}
+log(`total ${(total / 1000).toFixed(1)} s`);
+
+const frameIndex = (tl, t) => { let lo = 0, hi = tl.frames.length - 1, best = 0; while (lo <= hi) { const mid = (lo + hi) >> 1; if (tl.frames[mid].t <= t) { best = mid; lo = mid + 1; } else hi = mid - 1; } return best; };
+function want(take, i) {
+  const { tl, cache } = take; if (i < 0 || i >= tl.frames.length || cache.has(i)) return;
+  const entry = { bmp: null }; cache.set(i, entry);
+  fetch(`output/${tl.take}/frames/${tl.frames[i].file}`).then(r => r.blob()).then(createImageBitmap).then(b => { entry.bmp = b; });
+}
+function frameFor(take, t) {
+  const i = frameIndex(take.tl, t);
+  for (let k = 0; k < 12; k++) want(take, i + k);
+  for (const key of take.cache.keys()) if (key < i - 2) { take.cache.get(key).bmp?.close(); take.cache.delete(key); }
+  for (let k = i; k >= Math.max(0, i - 2); k--) { const e = take.cache.get(k); if (e?.bmp) return e.bmp; }
+  return null;
+}
+const lastAt = (list, t) => { let v = null; for (const e of list) { if (e.t <= t) v = e; else break; } return v; };
+
+function wrap(text, maxWidth) {
+  const words = text.split(' '), lines = []; let line = '';
+  for (const w of words) { const test = line ? line + ' ' + w : w; if (g.measureText(test).width > maxWidth && line) { lines.push(line); line = w; } else line = test; }
+  if (line) lines.push(line); return lines;
+}
+function caption(text) {
+  if (!text) return;
+  g.font = '600 40px "Segoe UI", system-ui, sans-serif';
+  const lines = wrap(text, W - 360), lh = 54, boxH = lines.length * lh + 44, y = H - boxH - 56;
+  g.fillStyle = 'rgba(17,24,39,0.86)'; roundRect(140, y, W - 280, boxH, 18); g.fill();
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'top';
+  lines.forEach((l, k) => g.fillText(l, W / 2, y + 22 + k * lh)); g.textAlign = 'left';
+}
+function badge(text) {
+  if (!text) return;
+  g.font = '600 24px "Segoe UI", system-ui, sans-serif';
+  const w = g.measureText(text).width + 40;
+  g.fillStyle = 'rgba(17,24,39,0.78)'; roundRect((W - w) / 2, 22, w, 46, 23); g.fill();
+  g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(text, (W - w) / 2 + 20, 45);
+}
+function roundRect(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function cursor(x, y) {
+  g.save(); g.translate(x, y); g.scale(1.5, 1.5);
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 24); g.lineTo(6.5, 18); g.lineTo(11, 28); g.lineTo(15, 26); g.lineTo(10.5, 16.5); g.lineTo(19, 16.5); g.closePath();
+  g.fillStyle = '#111'; g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); g.fill(); g.restore();
+}
+function ripple(x, y, age) {
+  const k = age / 450; if (k < 0 || k > 1) return;
+  g.beginPath(); g.arc(x, y, 14 + 34 * k, 0, Math.PI * 2); g.strokeStyle = `rgba(234,88,12,${1 - k})`; g.lineWidth = 6; g.stroke();
+}
+function card(item) {
+  g.fillStyle = '#f6f3ee'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#1b2440'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '700 96px "Segoe UI", system-ui, sans-serif'; g.fillText(item.title || '', W / 2, H / 2 - 70);
+  g.font = '400 44px "Segoe UI", system-ui, sans-serif'; g.fillStyle = '#3d4663';
+  wrap(item.subtitle || '', W - 400).forEach((l, k) => g.fillText(l, W / 2, H / 2 + 40 + k * 60));
+  g.textAlign = 'left';
+}
+
+function draw(T) {
+  const item = edit.items.find(it => T >= it.start && T < it.start + it.ms) || edit.items.at(-1);
+  const local = T - item.start;
+  if (item.type === 'title') card(item);
+  else {
+    const take = takes[item.take], t = item.from + local, s = take.scale, tl = take.tl;
+    const bmp = frameFor(take, t); if (bmp) g.drawImage(bmp, 0, 0, W, H);
+    const c = lastAt(tl.cursor, t); if (c) { for (const k of tl.clicks) if (t >= k.t && t - k.t < 450) ripple(k.x * s, k.y * s, t - k.t); cursor(c.x * s, c.y * s); }
+    badge(item.badge ?? edit.badge);
+    caption(item.caption ?? lastAt(tl.captions, t)?.text);
+  }
+  const fade = 300, edge = Math.min(local, item.ms - local);
+  if (edit.fades !== false && edge < fade) { g.fillStyle = `rgba(0,0,0,${0.6 * (1 - edge / fade)})`; g.fillRect(0, 0, W, H); }
+}
+
+// Warm the first frames, then record in real time.
+for (const t of Object.values(takes)) for (let i = 0; i < 12; i++) want(t, i);
+await new Promise(r => setTimeout(r, 1500));
+const types = ['video/mp4;codecs=avc1.640028', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9'];
+const mimeType = types.find(t => MediaRecorder.isTypeSupported(t));
+log(`mime ${mimeType}`);
+const stream = canvas.captureStream(FPS);
+const rec = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: edit.bitrate || 12_000_000 });
+rec.ondataavailable = async e => { if (e.data.size) { const b = new Uint8Array(await e.data.arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); window.__chunk(btoa(s)); } };
+rec.onstop = () => setTimeout(() => window.__done(mimeType), 500);
+draw(0); rec.start(1000);
+const t0 = performance.now();
+const tick = () => { const T = performance.now() - t0; if (T >= total) { draw(total - 1); rec.stop(); return; } draw(T); setTimeout(tick, 1000 / FPS / 2); };
+tick();
+</script></body></html>

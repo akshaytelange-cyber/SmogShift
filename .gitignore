@@ -13,3 +13,7 @@ playwright-report/
 *.sqlite*
 *.db
 *.log
+
+# Demo recording outputs and browser profiles (large, contain session cookies)
+demo/output/
+demo/.profiles/
