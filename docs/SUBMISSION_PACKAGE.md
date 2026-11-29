@@ -10,8 +10,8 @@ Deadline: **29 November 2026, 11:59 PM IST.** Aim to submit by 22:30 IST.
 |---|---|---|---|
 | Deployed app | https://smogshift.akshaytelange.workers.dev (deployed 29 Nov, dispatch off) | Done; enable AI at step 8 | Opens in incognito on desktop and phone |
 | Public GitHub repository | https://github.com/akshaytelange-cyber/SmogShift | Published 29 Nov | Verified: one branch, public, about 1.6 MB |
-| Demo video | unlisted YouTube or public Google Drive link | Owner uploads | Plays in incognito (V9); captions on |
-| LinkedIn post | post URL | Owner publishes | Visible signed out or to the reviewers |
+| Demo video | https://youtu.be/-GhyKEbHlys (v2, 3:21) | Uploaded by owner, unlisted YouTube | Owner verified in incognito; signed-out oEmbed check passes |
+| LinkedIn post | https://www.linkedin.com/feed/update/urn:li:activity:7532726272322527232/ | Published by owner (with a technical architecture comment) | Page returns 200 signed out |
 
 ## 2. Timeline for 29 November (IST)
 
@@ -75,7 +75,7 @@ If any result shows "Reviewed general guidance" instead of AI, say: "This is the
 >
 > **What I'd do next.** Official station observations and in-app routing, once their data terms and accuracy are verified, and more cities beyond Mumbai.
 >
-> App: https://smogshift.akshaytelange.workers.dev · Code: https://github.com/akshaytelange-cyber/SmogShift · Demo: <video link> · How it was built: docs/AI_DEVELOPMENT_JOURNEY.md
+> App: https://smogshift.akshaytelange.workers.dev · Code: https://github.com/akshaytelange-cyber/SmogShift · Demo: https://youtu.be/-GhyKEbHlys · How it was built: docs/AI_DEVELOPMENT_JOURNEY.md
 >
 > #GenAI #Gemini #CloudflareWorkers #AirQuality #Mumbai
 
@@ -116,11 +116,11 @@ Check before posting: every claim matches the deployed build; replace `<link>`s;
 - [x] Recording tooling, frozen video design and both take scripts rehearsed locally (no production requests).
 - [x] Codex final checkpoint d4c8afb merged (d8d9fb9); 52 tests pass; deployed as fd8d6e90 with non-live smoke; live AI restored. Owner approval of this final version pending.
 - [x] Merge, redeploy, kill-switch-off smoke with both take scripts, health check.
-- [ ] Owner approves live recording; take 1, then take 2 at least 65 minutes later; render; review stills.
+- [x] Live recording (take 1, take 2, one recovery attempt), renders and review completed; v2 approved.
 - [ ] Phone check of the deployed app (incognito).
-- [ ] Video uploaded (unlisted YouTube or public Drive) with captions or transcript; plays in incognito.
+- [x] Video uploaded unlisted to YouTube (https://youtu.be/-GhyKEbHlys) with transcript; owner verified playback in incognito.
 - [ ] Owner-approved MIT licence included; repository PUBLIC (owner approval), strictly below 10 MB, exactly one remote branch (`main`); README links filled in.
-- [ ] LinkedIn post published by the owner.
+- [x] LinkedIn post published by the owner (https://www.linkedin.com/feed/update/urn:li:activity:7532726272322527232/).
 - [ ] Competition form submitted before 23:59 IST; confirmation recorded in Ticket 14 (no secrets).
 - [ ] Afterwards: `npx wrangler logout`; decide whether to keep live AI on or use the kill switch.
 
@@ -135,10 +135,10 @@ All seven fields are mandatory. The LinkedIn post and fields 5 and 6 are prepare
 | 1 | Challenge | Challenge 6: Urban Air Quality Assistant | Ready |
 | 2 | Public GitHub repository link | https://github.com/akshaytelange-cyber/SmogShift (one branch `main`, public, about 1.6 MB clone) | Published and verified signed out |
 | 3 | Project deployed link | https://smogshift.akshaytelange.workers.dev (version fd8d6e90) | Ready |
-| 4 | Project demo video | `final-v2.mp4` (3:21.2, approved) as unlisted YouTube or public Google Drive, with DEMO_TRANSCRIPT_V2.md; plays signed out | Rendered and approved; pending owner upload |
+| 4 | Project demo video | https://youtu.be/-GhyKEbHlys (final-v2.mp4, 3:21.2) with DEMO_TRANSCRIPT_V2.md | Uploaded unlisted; owner verified in incognito |
 | 5 | Changes/updates in the deployed version (max 1,024 characters) | Owner-prepared | Owner: check length and that claims match the deployed build |
 | 6 | GenAI services used and where (max 1,024 characters) | Owner-prepared | Owner: check length and claims (Gemini 3.5 Flash Lite at runtime; AI coding agents during development) |
-| 7 | LinkedIn post URL | Owner-prepared and published | Pending owner publication |
+| 7 | LinkedIn post URL | https://www.linkedin.com/feed/update/urn:li:activity:7532726272322527232/ | Published |
 
 Attempts: maximum three, 0 used (owner-confirmed). Only the final submission counts; never submit as a test. Before submitting: repository public with exactly one branch, size check passed, deployed link and video open signed out, LinkedIn post visible.
 
@@ -221,7 +221,7 @@ All results below were recorded by script in one browser profile (`recording`) a
 | 10:05 | 2 | Community, Construction dust, short description | **AI-generated advice** with an input-specific advisory and contractor containment action | 8 |
 | 11:10 | recovery | Outdoor, Walking, 5 km (single owner-approved attempt; two earlier launch failures happened before any page loaded and sent nothing) | **Labelled fallback** again: count and generation sent and charged; not used in the video | 10 (session allowance exhausted; no further attempts) |
 
-**Owner-approved competition video (29 November): `demo/output/final-v2.mp4`** (not committed), 3:21.2, 1920×1080, H.264 + AAC narration; product-story edit of the same genuine footage per [VIDEO_STORYBOARD_V2.md](VIDEO_STORYBOARD_V2.md); transcript [DEMO_TRANSCRIPT_V2.md](DEMO_TRANSCRIPT_V2.md). Backup v1: `demo/output/final-vo.mp4` (not committed), 2:15.2, 1920×1080 H.264 with AAC narration, 22.8 MB, verified playable in Chrome; narration generated by the owner in Google AI Studio text-to-speech from demo/VOICEOVER_SCRIPT.md, split into 11 clips at measured pauses and placed on the timeline (decoded onsets within 0.06 s of plan). The silent version `demo/output/final.mp4` (2:13.7) is kept. Sequence: title, take 1 (input check, Walking labelled fallback, Children's play AI), take 2 (Home AI, Previous choices label, 501-character refusal, Community AI), held advisory frame, closing card. Transcript of all on-screen text: [DEMO_TRANSCRIPT.md](DEMO_TRANSCRIPT.md). Within Outdoor, only Children's play produced an AI explanation; the input-dependence shown is fallback-to-AI plus the changed shortlist, and AI results that differ by feature input across Home and Community.
+**Owner-approved competition video (29 November): `demo/output/final-v2.mp4`** (not committed), 3:21.2, 1920×1080, H.264 + AAC narration; product-story edit of the same genuine footage per [VIDEO_STORYBOARD_V2.md](VIDEO_STORYBOARD_V2.md); transcript [DEMO_TRANSCRIPT_V2.md](DEMO_TRANSCRIPT_V2.md). Official requirement V6 (AI responses change with inputs) is **partly demonstrated**: the Walking-to-Children's-play change alters the shortlist and yields an input-specific Gemini explanation, and the Community advisory reflects the typed report, but no two Gemini explanations for the same feature are compared because Walking returned labelled fallback. Backup v1: `demo/output/final-vo.mp4` (not committed), 2:15.2, 1920×1080 H.264 with AAC narration, 22.8 MB, verified playable in Chrome; narration generated by the owner in Google AI Studio text-to-speech from demo/VOICEOVER_SCRIPT.md, split into 11 clips at measured pauses and placed on the timeline (decoded onsets within 0.06 s of plan). The silent version `demo/output/final.mp4` (2:13.7) is kept. Sequence: title, take 1 (input check, Walking labelled fallback, Children's play AI), take 2 (Home AI, Previous choices label, 501-character refusal, Community AI), held advisory frame, closing card. Transcript of all on-screen text: [DEMO_TRANSCRIPT.md](DEMO_TRANSCRIPT.md). Within Outdoor, only Children's play produced an AI explanation; the input-dependence shown is fallback-to-AI plus the changed shortlist, and AI results that differ by feature input across Home and Community.
 
 Finding for follow-up (not changed before submission): Walking fell back twice in production (09:01, 11:10) while Children's play with the same walking mode succeeded, suggesting a systematic output-validation rejection specific to the Walking context rather than chance. Model output is not logged, so this needs a local investigation with fixtures after submission.
 

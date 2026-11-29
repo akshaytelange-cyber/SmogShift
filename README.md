@@ -5,7 +5,8 @@
 SmogShift is a mobile-first web app for PromptWars Virtual Challenge 6. It helps people in Mumbai decide *when and where* to be active outdoors, *what to do at home* about air, and *how to ask others* to fix a local pollution source. It needs no account and no daily schedule entry: pick an area, pick what you want to do, get an answer.
 
 - **Live app:** https://smogshift.akshaytelange.workers.dev
-- **Demo video:** _added at submission_
+- **Demo video (3:21, narrated):** https://youtu.be/-GhyKEbHlys · transcript: [docs/DEMO_TRANSCRIPT_V2.md](docs/DEMO_TRANSCRIPT_V2.md)
+- **LinkedIn post:** https://www.linkedin.com/feed/update/urn:li:activity:7532726272322527232/
 - **Status of each claim:** see [Verification status](#verification-status). Nothing below is described as working unless it has been checked.
 
 ## The three features
@@ -122,7 +123,7 @@ Production runs on Cloudflare Workers Free with D1 Free. Owner steps, kill switc
 
 Specification-driven, vertical-slice development with test-driven checks, by the project owner working with AI coding agents (OpenAI Codex as primary, Claude Code for review, deployment and documentation). Product brief, specification, tickets and decisions are in [docs](docs) and [.scratch/smogshift-mvp](.scratch/smogshift-mvp).
 
-See the [AI development journey](docs/AI_DEVELOPMENT_JOURNEY.md) for human and AI responsibilities, prompt evolution and verified limitations.
+See the [AI development journey](docs/AI_DEVELOPMENT_JOURNEY.md) for human and AI responsibilities, prompt evolution and verified limitations. The demo video was recorded by script against the deployed app with local Chrome ([demo/README.md](demo/README.md)); its narration was generated with Google AI Studio text-to-speech from an owner-approved script that matches the recorded results.
 
 ## Licence
 
