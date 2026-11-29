@@ -1,5 +1,15 @@
 # Claude Code handover
 
+## Read first: final acceptance planning — 29 November
+
+Application3fae99f accepted for integration review and unchanged. Read docs/FINAL_ACCEPTANCE_PLAN.md for the latest scoped accessibility findings and quota arithmetic. Production acceptance can supply real live evidence and recorded runs can simultaneously satisfy video requirements; no inference was performed by Codex in this pass.
+
+Recommended:four production results (Outdoor2/Home airing1/Community construction1)=8 requests, preserving2 request slots for one eligible recovery pair; existing local validation handles three remaining Community cases=6 requests after genuine expiry. Combined14, versus22 for six acceptance cases plus the original five-result video independently repeated. Original video with shared Outdoor/Home evidence totals16. All seven unique required production-only results would need14 requests and exceed one session's10/rolling24h cap; do not create extra sessions to evade that limit. No acceptance gate is waived.
+
+Suggested production18:00/18:03,19:08,20:15; local19:35/19:38 then20:42. All conditional on owner-handled deployment, integrated revision, actual persistent budgets, current Free status/shared provider allowance and qualitative success. Check input sums and2048 output/thinking reservation per generation, not requests alone. No counter reset/early cookie rotation/cap increase/key workaround. Same production browser session and approved hourly takes.
+
+Fresh ordinary-browser keyboard/labels/status/menu recovery,320/768 reflow and contrast checks passed with dispatch off; artifact guard passed; existing44/44/build/typecheck/lint/security evidence remains applicable. Native Chrome200% setting confirmed/restored100% and owned window closed, but native screenshot mismatched another window, so fresh visual200% reflow is not certified. Screen-reader speech/OS reduced-motion/real GPS remain untested. All non-live accessibility checks are NOT complete; owner/QA should finish those on the integrated app with dispatch off. Tickets05/10/11/12 remain partial. No source/design/deployment/worktree/branch change or provider quota consumed.
+
 Prepared 28 November 2026 at the owner's request to conserve Codex usage. Development stopped; no new implementation task is in progress.
 
 Latest application checkpoint: fcd0761 (29 November continuation; parent 4f8eff0). Earlier UI handover: e0e3762, parent0ff6f1f. Read the final continuation section first. Handover documentation checkpoint: repository HEAD (git log -1).

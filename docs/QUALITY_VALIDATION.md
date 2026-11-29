@@ -1,5 +1,11 @@
 # Local quality acceptance ledger — 28 November 2026
 
+## Latest scoped review — 29 November
+
+Application3fae99f unchanged. Fresh ordinary Worker/browser checks passed:skip-to-main, card Enter/route-heading focus, radio Space/Arrow/focus outline, three keyboard submissions,501-character Community invalid status/retained result, editor Tab exit, location menu Escape/focus restoration, labels,320/768px no horizontal overflow and sampled contrast4.88:1 primary CTA/9.41:1 status/8.78:1 safety. No checked console errors/warnings. Production artifact guard rechecked; existing44/44/build/typecheck/lint/security evidence remains current for unchanged source, not rerun here. No provider quota consumed.
+
+Native Chrome accessibility tree confirmed200% zoom; restored100% and owned window closed. Screenshot capture returned another window, so fresh visual200% reflow across journeys remains uncertified. Prior zoom evidence is separate. Screen-reader speech, OS reduced-motion operation and actual GPS remain untested; semantic/stylesheet coverage does not replace those checks. No critical defect found, but ALL non-live accessibility release checks are NOT complete. Ticket12 remains partial. See FINAL_ACCEPTANCE_PLAN.md for the proposed production/local live and recording sequence; no live criterion passed in this review.
+
 This records local evidence and open release gates, not production readiness. Impeccable critique/audit/layout/clarify/adapt/polish **text guidance only** informed the review. No native engine, detector, hook, download or formal dual-agent critique ran. The approved Companion typography, palette, artwork and navigation remain intact.
 
 ## Acceptance map
